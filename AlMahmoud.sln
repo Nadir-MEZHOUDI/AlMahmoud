@@ -1,5 +1,4 @@
-﻿
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -7,7 +6,21 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlMahmoud.Data", "src\AlMah
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AlMahmoud.Web", "src\AlMahmoud.Web\AlMahmoud.Web.csproj", "{22222222-2222-2222-2222-222222222222}"
 EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{9C4D6B21-3A17-4D12-B6F8-3A9B5F1C8E44}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B09CAD5A-A9AB-4447-8A11-BD22F1C9506D}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+		AGENTS.md = AGENTS.md
+		CLAUDE.md = CLAUDE.md
+		DeployToVPS.yml = DeployToVPS.yml
+		docker-compose.override.yml = docker-compose.override.yml
+		docker-compose.yml = docker-compose.yml
+		IMPLEMENTATION_PLAN.md = IMPLEMENTATION_PLAN.md
+		README.md = README.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -23,6 +36,10 @@ Global
 		{22222222-2222-2222-2222-222222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{22222222-2222-2222-2222-222222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{22222222-2222-2222-2222-222222222222}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C4D6B21-3A17-4D12-B6F8-3A9B5F1C8E44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C4D6B21-3A17-4D12-B6F8-3A9B5F1C8E44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C4D6B21-3A17-4D12-B6F8-3A9B5F1C8E44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C4D6B21-3A17-4D12-B6F8-3A9B5F1C8E44}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -30,5 +47,8 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{11111111-1111-1111-1111-111111111111} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{22222222-2222-2222-2222-222222222222} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {593C3AD8-3B74-4245-9832-F57FC0DF6DFD}
 	EndGlobalSection
 EndGlobal

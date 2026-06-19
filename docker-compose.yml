@@ -1,61 +1,30 @@
-# Production compose for the VPS. Use `docker compose -f docker-compose.yml up -d`.
-# Postgres data is kept in a named volume (not a bind mount) so it survives
-# container recreation and lives in /var/lib/docker/volumes/...
-#
-# Run order on the VPS host (one-time):
-#   1. copy .env.production next to this file and fill in the secrets
-#   2. docker network create almahmoud-net          # external, shared with nginx-proxy
-#   3. docker compose -f docker-compose.yml pull
-#   4. docker compose -f docker-compose.yml up -d
-#
-# Connection string (used by `almahmoud-web`) reaches `db` over the compose
-# internal DNS on port 5432; the `db` service is NOT exposed to the host.
-
-name: almahmoud
+name: AlMahmoud.Web
 
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: almahmoud-db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB:       ${POSTGRES_DB}
-      POSTGRES_USER:     ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - almahmoud-pgdata:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-    networks:
-      - almahmoud-net
-
   web:
-    image: ghcr.io/${GITHUB_REPOSITORY:-local/almahmoud}:${IMAGE_TAG:-latest}
-    container_name: almahmoud-web
-    restart: unless-stopped
-    depends_on:
-      db:
-        condition: service_healthy
-    environment:
-      ASPNETCORE_ENVIRONMENT: Production
-      ASPNETCORE_URLS: http://+:8080
-      # Overrides appsettings.json/ConnectionStrings:Default on startup.
-      ConnectionStrings__Default: Host=db;Port=5432;Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
-      # Admin user seeded on first run if it doesn't exist yet.
-      Admin__Email:    ${ADMIN_EMAIL}
-      Admin__Password: ${ADMIN_PASSWORD}
-    networks:
-      - almahmoud-net
-    # 5000 — Kestrel bound to loopback. Nginx on the host reverse-proxies 443 -> 5000.
+    image: ghcr.io/nadir-mezhoudi/almahmoud-web:latest
+    build:
+      context: .
+      dockerfile: src/AlMahmoud.Web/Dockerfile
+    container_name: almahmoud-web-app
     ports:
-      - "127.0.0.1:5000:8080"
+      - "127.0.0.1:8088:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - ConnectionStrings__Default=Host=postgres;Port=5432;Database=almahmoud;Username=postgres;Password=5512;
+      - Admin__Email=admin@al-mahmoud.net
+      - Admin__Password=ChangeMe123!
+    networks:
+      - shared-net
+    user: "0:0"
+    volumes:
+      - dpkeys:/app/dpkeys
+    restart: unless-stopped
 
 volumes:
-  almahmoud-pgdata:
+  dpkeys:
 
 networks:
-  almahmoud-net:
+  shared-net:
     external: true

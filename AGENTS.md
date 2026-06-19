@@ -66,15 +66,16 @@ Fonts: **Noto Naskh Arabic** (body) · **Noto Kufi Arabic** (headings) · **Noto
 
 ## Deployment
 
-`docs/DEPLOY.md` is the source of truth. Short version:
+Same pattern as A3lam / HHAscenseurs / Modawana / SmartPharm — Azure DevOps
++ docker compose + nginx. `docs/DEPLOY.md` is the source of truth. Short version:
 
-- `Dockerfile` (root) — multi-stage, downloads the **Linux x64 Tailwind v4 standalone CLI** from the official GitHub release into the build stage (the binary committed at `src/AlMahmoud.Web/tools/tailwindcss.exe` is Windows-only).
-- `docker-compose.yml` (root) — production: `web` (the GHCR image) + `db` (postgres:16-alpine) on external network `almahmoud-net`, `web` port-mapped to `127.0.0.1:5000`.
-- `docker-compose.override.yml` — local dev: rebuilds image from source, exposes `db:5432` on loopback, seeds a dev admin.
-- `.github/workflows/build-and-push.yml` — builds & pushes the image to `ghcr.io/<owner>/AlMahmoude` on push to `master` (tags: `latest`, branch, sha).
-- `.github/workflows/deploy-vps.yml` — runs after `build-and-push` succeeds, SSHes into the VPS, pulls the new image, recreates only the `web` container.
-- `.env.production.example` — template for `/opt/almahmoud/.env.production` on the VPS (gitignored).
+- `src/AlMahmoud.Web/Dockerfile` — multi-stage, downloads the **Linux x64 Tailwind v4 standalone CLI** from the official GitHub release (the binary committed at `src/AlMahmoud.Web/tools/tailwindcss.exe` is Windows-only).
+- `docker-compose.yml` (root) — single `web` service on external network `shared-net`, port-mapped to `127.0.0.1:8088` for Nginx. Connection string points at the Postgres container running on `shared-net`.
+- `docker-compose.override.yml` — local dev: `Development` environment, UserSecrets + ASP.NET dev cert bind-mounts.
+- `docker-compose.dcproj` — Visual Studio Docker Compose project (matches sibling solutions).
+- `DeployToVPS.yml` — Azure DevOps: `BuildAndPush` (build image → push to `ghcr.io/nadir-mezhoudi/almahmoud-web`) → `Deploy` (SSH to VPS, `docker compose pull && up -d`).
+- Nginx on the host reverse-proxies `https://www.al-mahmoud.net` → `127.0.0.1:8084` with WebSocket `Upgrade/Connection` headers (required for Blazor Server).
 
-Required GitHub repo secrets for the deploy workflow: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_DEPLOY_DIR`, `VPS_IMAGE_TAG`.
+Required Azure DevOps service connections: `ghcr-login` (Docker Registry) and `vps-ssh` (SSH). VPS deploy dir: `/opt/AlMahmoude`.
 
 Switching to PG requires regenerating migrations for Npgsql (keep separate migration sets or start a clean PG migration).
