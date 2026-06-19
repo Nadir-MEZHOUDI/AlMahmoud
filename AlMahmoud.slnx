@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="AGENTS.md" />
+    <File Path="CLAUDE.md" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/AlMahmoud.Data/AlMahmoud.Data.csproj" />
     <Project Path="src/AlMahmoud.Web/AlMahmoud.Web.csproj" />
