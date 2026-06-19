@@ -66,4 +66,15 @@ Fonts: **Noto Naskh Arabic** (body) · **Noto Kufi Arabic** (headings) · **Noto
 
 ## Deployment
 
-`dotnet publish -c Release` → Kestrel on `127.0.0.1:5000` behind Nginx (with WebSocket `Upgrade/Connection` headers for Blazor Server) on Ubuntu via systemd; PostgreSQL on same host; TLS via Certbot. Connection string and admin credentials via env vars. Switching to PG requires regenerating migrations for Npgsql (keep separate migration sets or start a clean PG migration).
+`docs/DEPLOY.md` is the source of truth. Short version:
+
+- `Dockerfile` (root) — multi-stage, downloads the **Linux x64 Tailwind v4 standalone CLI** from the official GitHub release into the build stage (the binary committed at `src/AlMahmoud.Web/tools/tailwindcss.exe` is Windows-only).
+- `docker-compose.yml` (root) — production: `web` (the GHCR image) + `db` (postgres:16-alpine) on external network `almahmoud-net`, `web` port-mapped to `127.0.0.1:5000`.
+- `docker-compose.override.yml` — local dev: rebuilds image from source, exposes `db:5432` on loopback, seeds a dev admin.
+- `.github/workflows/build-and-push.yml` — builds & pushes the image to `ghcr.io/<owner>/AlMahmoude` on push to `master` (tags: `latest`, branch, sha).
+- `.github/workflows/deploy-vps.yml` — runs after `build-and-push` succeeds, SSHes into the VPS, pulls the new image, recreates only the `web` container.
+- `.env.production.example` — template for `/opt/almahmoud/.env.production` on the VPS (gitignored).
+
+Required GitHub repo secrets for the deploy workflow: `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_DEPLOY_DIR`, `VPS_IMAGE_TAG`.
+
+Switching to PG requires regenerating migrations for Npgsql (keep separate migration sets or start a clean PG migration).

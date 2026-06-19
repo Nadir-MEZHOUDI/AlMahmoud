@@ -1,0 +1,59 @@
+// تمييز الفصل الحالي في الفهرس الجانبي أثناء التمرير (scroll-spy).
+// يعمل مع التصيير الساكن (SSR) والتنقّل المحسَّن في Blazor — بلا JS interop.
+(function () {
+  let handler = null;
+
+  function dispose() {
+    if (handler) {
+      window.removeEventListener('scroll', handler);
+      window.removeEventListener('resize', handler);
+      handler = null;
+    }
+  }
+
+  function init() {
+    dispose();
+
+    const links = Array.from(document.querySelectorAll('.toc-list .toc-link[href^="#"]'));
+    if (links.length === 0) return;
+
+    const linkFor = new Map();
+    for (const link of links) {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      linkFor.set(id, link);
+    }
+
+    const sections = Array.from(document.querySelectorAll('.section-card[id]'))
+      .filter(s => linkFor.has(s.id));
+    if (sections.length === 0) return;
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const line = window.innerHeight * 0.28;
+      let current = sections[0];
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top - line <= 0) current = s;
+        else break;
+      }
+      for (const l of links) l.classList.remove('toc-link-active');
+      linkFor.get(current.id)?.classList.add('toc-link-active');
+    };
+
+    handler = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    window.addEventListener('scroll', handler, { passive: true });
+    window.addEventListener('resize', handler, { passive: true });
+    update();
+  }
+
+  // التحميل الأول (السكربت في نهاية الصفحة، فالـ DOM جاهز).
+  init();
+  // إعادة التهيئة بعد كل تنقّل محسَّن في Blazor.
+  document.addEventListener('enhancedload', init);
+})();

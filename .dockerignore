@@ -1,0 +1,50 @@
+.git
+.gitignore
+.gitattributes
+
+# IDE / OS
+.vs
+.vscode
+.idea
+.claude
+.kilo
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db
+
+# Docs — not needed in the image
+*.md
+docs/
+AGENTS.md
+CLAUDE.md
+CONTEXT.md
+AI_SESSIONS.md
+IMPLEMENTATION_PLAN.md
+design-previews/
+
+# Build outputs (rebuilt inside the image)
+**/bin/
+**/obj/
+
+# Tailwind binary committed for local dev is Windows-only — fetched at build time
+src/AlMahmoud.Web/tools/
+
+# Local SQLite db (dev only)
+*.db
+*.db-shm
+*.db-wal
+
+# Tailwind generated artifact — regenerated during image build
+src/AlMahmoud.Web/wwwroot/app.css
+
+# CI / deployment files for the host, not the image
+.github/
+.git/workflows/
+
+# Compose files (used on the host, not the image)
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+Dockerfile

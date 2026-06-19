@@ -10,6 +10,11 @@ obj/
 ## Tailwind v4 build artifact — regenerate from Styles/app.tailwind.css
 wwwroot/app.css
 
+## Secrets — never commit
+.env
+.env.*
+!.env.production.example
+
 ## IDE / OS
 .vs/
 .vscode/

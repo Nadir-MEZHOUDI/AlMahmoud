@@ -1,0 +1,40 @@
+# Local development override. Used automatically by `docker compose up` (no -f)
+# so `docker compose up` runs the image built from this repo on :5000 with
+# a Postgres container, while `docker compose -f docker-compose.yml up` is
+# the production-shaped deploy that pulls the prebuilt GHCR image.
+#
+# SQLite is supported by AlMahmoud.Web when ASPNETCORE_ENVIRONMENT != Production,
+# but for parity with production we run the same Postgres image locally.
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: almahmoud-web:dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Default: Host=db;Port=5432;Database=almahmoud;Username=almahmoud;Password=almahmoud
+      Admin__Email:    admin@almahmoud.local
+      Admin__Password: Admin123!
+    ports:
+      - "5000:8080"
+    volumes:
+      # Live-reload the published app's content (wwwroot, appsettings, Razor pages)
+      # so editing source on the host reflects on the next container start.
+      # For full live-reload, run `dotnet run` on the host instead.
+      - ./src/AlMahmoud.Web/appsettings.Development.json:/app/appsettings.Development.json:ro
+
+  db:
+    environment:
+      POSTGRES_DB:       almahmoud
+      POSTGRES_USER:     almahmoud
+      POSTGRES_PASSWORD: almahmoud
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - almahmoud-pgdata-dev:/var/lib/postgresql/data
+
+volumes:
+  almahmoud-pgdata-dev:

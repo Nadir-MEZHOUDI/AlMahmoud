@@ -23,8 +23,9 @@
   --color-sage:        #dfe7df;
   --color-line:        #e5ddcd;
 
-  --font-naskh:    "Amiri", serif;            /* المتن */
-  --font-kufi:     "Reem Kufi", sans-serif;   /* العناوين والواجهة */
+  --font-naskh:    "Amiri", serif;                  /* المتن */
+  --font-kufi:     "Reem Kufi", sans-serif;         /* العناوين والاسم */
+  --font-noto:     "Noto Kufi Arabic", sans-serif;  /* واجهة التنقّل */
   --font-nastaliq: "Amiri", serif;
 
   --radius-card: 16px;
@@ -32,7 +33,10 @@
 
 /* ============ Base ============ */
 @layer base {
-  html { direction: rtl; }
+  html { direction: rtl; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
   body {
     @apply bg-paper text-ink font-naskh;
     font-size: 17px;
@@ -54,7 +58,7 @@
 
   /* شريط علوي رفيع */
   .topbar       { @apply bg-brand-dark text-paper/80; }
-  .topbar-inner { @apply flex items-center justify-between h-9 mx-auto w-full max-w-6xl px-4 md:px-6 font-kufi text-xs; }
+  .topbar-inner { @apply flex items-center justify-between h-9 mx-auto w-full max-w-6xl px-4 md:px-6 font-noto text-xs; }
 
   /* شريط التنقل */
   .navbar     { @apply sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur; }
@@ -62,9 +66,10 @@
   .nav-brand  { @apply flex items-center gap-3; }
   .nav-seal   { @apply inline-flex items-center justify-center w-11 h-11 rounded-xl border border-gold-soft font-kufi font-bold text-lg text-brand; background: radial-gradient(circle at 35% 30%, #fff, var(--color-gold-tint)); }
   .nav-title  { @apply font-kufi font-semibold text-lg text-brand-dark leading-tight; }
-  .nav-sub    { @apply font-kufi text-[11px] text-ink-faint tracking-wide; }
-  .nav-link   { @apply relative px-3.5 py-2.5 rounded-lg font-kufi text-sm text-ink-soft hover:bg-sage/60 hover:text-brand transition; }
+  .nav-sub    { @apply font-noto text-[11px] text-ink-faint tracking-wide; }
+  .nav-link   { @apply relative px-3.5 py-2.5 rounded-lg font-noto text-sm text-ink-soft hover:bg-sage/60 hover:text-brand transition; }
   .nav-link-active { @apply text-brand-dark font-bold bg-transparent; }
+  .nav-toggle { @apply relative inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line text-ink-soft hover:bg-sage/60 hover:text-brand hover:border-gold-soft transition cursor-pointer text-xl; background: var(--color-paper-soft); }
 
   /* بطاقة عنوان الصفحة (Hero فاتح أنيق) */
   .page-hero  { @apply relative overflow-hidden rounded-3xl border border-line bg-paper-soft px-6 py-12 md:py-14 text-center mb-10; }

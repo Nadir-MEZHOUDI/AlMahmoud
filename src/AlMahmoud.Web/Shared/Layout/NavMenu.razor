@@ -1,3 +1,5 @@
+@implements IDisposable
+@inject NavigationManager Nav
 @using Microsoft.AspNetCore.Components.Routing
 
 <div class="topbar">
@@ -17,36 +19,64 @@
       </span>
     </a>
     <div class="hidden lg:flex items-center gap-0.5">
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/" Match="NavLinkMatch.All">الرئيسية</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/biography">الترجمة</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/asaneed">الأسانيد</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/ijazat">الإجازات</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students">التلاميذ</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students/attest">إثبات التلقي</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/error">إبلاغ عن خطأ</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/suggest">اقتراح / إفادة</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/contact">تواصل معنا</NavLink>
+      @foreach (var item in _items)
+      {
+        <NavLink class="nav-link" ActiveClass="nav-link-active" href="@item.Href" Match="@item.Match">@item.Label</NavLink>
+      }
     </div>
-    <button class="lg:hidden nav-link text-xl" @onclick="() => _isOpen = !_isOpen" aria-label="القائمة">
-      ☰
+    <button type="button"
+            class="nav-toggle lg:hidden"
+            @onclick="Toggle"
+            @onclick:stopPropagation="true"
+            aria-label="القائمة"
+            aria-expanded="@_isOpen.ToString().ToLowerInvariant()"
+            aria-controls="mobile-nav">
+      <Icon Name="@(_isOpen ? "x" : "menu")" />
     </button>
   </div>
   @if (_isOpen)
   {
-    <div class="lg:hidden container-page pb-3 flex flex-col gap-1">
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/" Match="NavLinkMatch.All" @onclick="() => _isOpen = false">الرئيسية</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/biography" @onclick="() => _isOpen = false">الترجمة</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/asaneed" @onclick="() => _isOpen = false">الأسانيد</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/ijazat" @onclick="() => _isOpen = false">الإجازات</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students" @onclick="() => _isOpen = false">التلاميذ</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students/attest" @onclick="() => _isOpen = false">إثبات التلقي</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/error" @onclick="() => _isOpen = false">إبلاغ عن خطأ</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/suggest" @onclick="() => _isOpen = false">اقتراح / إفادة</NavLink>
-      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/contact" @onclick="() => _isOpen = false">تواصل معنا</NavLink>
+    <div id="mobile-nav" class="lg:hidden container-page pb-3 flex flex-col gap-1">
+      @foreach (var item in _items)
+      {
+        <NavLink class="nav-link" ActiveClass="nav-link-active" href="@item.Href" Match="@item.Match" @onclick="Close">@item.Label</NavLink>
+      }
     </div>
   }
 </nav>
 
 @code {
     private bool _isOpen;
+
+    private record NavItem(string Label, string Href, NavLinkMatch Match = NavLinkMatch.Prefix);
+
+    private readonly NavItem[] _items =
+    {
+        new("الرئيسية",       "/",                NavLinkMatch.All),
+        new("الترجمة",        "/biography"),
+        new("الأسانيد",       "/asaneed"),
+        new("الإجازات",       "/ijazat"),
+        new("التلاميذ",       "/students"),
+        new("إثبات التلقي",   "/students/attest"),
+        new("إبلاغ عن خطأ",   "/feedback/error"),
+        new("اقتراح / إفادة", "/feedback/suggest"),
+        new("تواصل معنا",     "/contact"),
+    };
+
+    protected override void OnInitialized()
+    {
+        Nav.LocationChanged += OnLocationChanged;
+    }
+
+    private void Toggle() => _isOpen = !_isOpen;
+
+    private void Close() => _isOpen = false;
+
+    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
+        => _isOpen = false;
+
+    public void Dispose()
+    {
+        Nav.LocationChanged -= OnLocationChanged;
+    }
 }
