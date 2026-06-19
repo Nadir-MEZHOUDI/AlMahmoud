@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "almahmoud", "runtimeExecutable": "dotnet", "runtimeArgs": ["run", "--project", "src/AlMahmoud.Web/AlMahmoud.Web.csproj"], "port": 5211 }
+  ]
+}
