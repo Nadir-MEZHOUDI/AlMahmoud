@@ -1,0 +1,119 @@
+@page "/admin/feedback"
+@layout AdminLayout
+@attribute [Authorize(Roles = "Admin")]
+@inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
+
+<PageTitle>الملاحظات والإفادات</PageTitle>
+
+<h1 class="section-title mb-6">الملاحظات والإفادات</h1>
+
+<div class="field max-w-xs mb-4">
+    <label class="field-label">التصفية بالنوع</label>
+    <select class="field-input" @onchange="OnTypeChanged">
+        <option value="">الكل</option>
+        <option value="ErrorReport">إبلاغ عن خطأ</option>
+        <option value="Suggestion">اقتراح</option>
+        <option value="Ifada">إفادة</option>
+    </select>
+</div>
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>التاريخ</th>
+                <th>النوع</th>
+                <th>الاسم/التواصل</th>
+                <th>الموضع/النص</th>
+                <th>المحتوى</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in _feedback)
+            {
+                <tr>
+                    <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@TypeLabel(item.Type)</td>
+                    <td>@(item.Name ?? "—")<br /><span class="text-xs text-ink-soft">@(item.Contact ?? "—")</span></td>
+                    <td>
+                        <div class="text-xs font-kufi text-brand">@(item.SectionRef ?? "—")</div>
+                        <div class="text-xs text-ink-soft">@(item.Quote ?? "—")</div>
+                    </td>
+                    <td>@item.Content</td>
+                    <td>
+                        @switch (item.Status)
+                        {
+                            case ReviewStatus.Pending:
+                                <span class="badge-pending">معلّق</span>
+                                break;
+                            case ReviewStatus.Accepted:
+                                <span class="badge-ok">مقبول</span>
+                                break;
+                            case ReviewStatus.Rejected:
+                                <span class="badge">مرفوض</span>
+                                break;
+                        }
+                    </td>
+                    <td class="space-y-2">
+                        @if (item.Status == ReviewStatus.Pending)
+                        {
+                            <div class="field mb-0">
+                                <InputTextArea class="field-textarea" @bind-Value="_notes[item.Id]" placeholder="ملاحظات الإدارة" />
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="btn-primary text-xs py-1 px-3" @onclick="() => SetStatus(item.Id, ReviewStatus.Accepted)">قبول</button>
+                                <button class="btn-outline text-xs py-1 px-3" @onclick="() => SetStatus(item.Id, ReviewStatus.Rejected)">رفض</button>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-xs text-ink-soft">@item.AdminNotes</p>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private IReadOnlyList<Data.Entities.Feedback> _feedback = [];
+    private FeedbackType? _selectedType;
+    private Dictionary<int, string?> _notes = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _feedback = await FeedbackService.GetByTypeAsync(_selectedType);
+        _notes = _feedback.ToDictionary(f => f.Id, f => f.AdminNotes);
+    }
+
+    private async Task OnTypeChanged(ChangeEventArgs e)
+    {
+        var value = e.Value?.ToString();
+        _selectedType = string.IsNullOrWhiteSpace(value)
+            ? null
+            : Enum.Parse<FeedbackType>(value);
+        await LoadAsync();
+    }
+
+    private async Task SetStatus(int id, ReviewStatus status)
+    {
+        await FeedbackService.SetStatusAsync(id, status, _notes.GetValueOrDefault(id));
+        await LoadAsync();
+    }
+
+    private static string TypeLabel(FeedbackType type) => type switch
+    {
+        FeedbackType.ErrorReport => "إبلاغ عن خطأ",
+        FeedbackType.Suggestion => "اقتراح",
+        FeedbackType.Ifada => "إفادة",
+        _ => type.ToString()
+    };
+}

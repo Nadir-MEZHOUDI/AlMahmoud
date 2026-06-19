@@ -1,0 +1,71 @@
+@page "/admin/messages"
+@layout AdminLayout
+@attribute [Authorize(Roles = "Admin")]
+@inject AlMahmoud.Web.Features.Contact.MessageService MessageService
+
+<PageTitle>الرسائل</PageTitle>
+
+<h1 class="section-title mb-6">الرسائل الواردة</h1>
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>التاريخ</th>
+                <th>الاسم</th>
+                <th>الموضوع</th>
+                <th>الرسالة</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in _messages)
+            {
+                <tr class="@(!m.IsRead ? "bg-gold/5" : "")">
+                    <td>@m.CreatedAt.ToString("yyyy-MM-dd HH:mm")]</td>
+                    <td>@m.Name<br /><span class="text-xs text-ink-soft">@m.Email</span></td>
+                    <td>@m.Subject</td>
+                    <td>@m.Body</td>
+                    <td>
+                        @if (m.IsRead)
+                        {
+                            <span class="badge-ok">مقروءة</span>
+                        }
+                        else
+                        {
+                            <span class="badge-pending">جديدة</span>
+                        }
+                    </td>
+                    <td>
+                        <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleRead(m)">
+                            @(m.IsRead ? "تعليم غير مقروء" : "تعليم مقروء")
+                        </button>
+                        <button class="btn-outline text-xs py-1 px-3" @onclick="() => Delete(m.Id)">حذف</button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private IReadOnlyList<Message> _messages = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _messages = await MessageService.GetAllAsync();
+    }
+
+    private async Task ToggleRead(Message message)
+    {
+        await MessageService.MarkReadAsync(message.Id, !message.IsRead);
+        _messages = await MessageService.GetAllAsync();
+    }
+
+    private async Task Delete(int id)
+    {
+        await MessageService.DeleteAsync(id);
+        _messages = await MessageService.GetAllAsync();
+    }
+}

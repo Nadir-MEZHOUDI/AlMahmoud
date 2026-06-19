@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+@attribute [Authorize(Roles = "Admin")]
+
+<NavMenu />
+<main class="container-page py-8 min-h-[70vh]">
+    <div class="grid lg:grid-cols-[220px_1fr] gap-8">
+        <aside class="card h-fit">
+            <nav class="flex flex-col gap-2">
+                <a class="nav-link" href="/admin">لوحة التحكم</a>
+                <a class="nav-link" href="/admin/messages">الرسائل</a>
+                <a class="nav-link" href="/admin/students">طلبات التلاميذ</a>
+                <a class="nav-link" href="/admin/feedback">الملاحظات والإفادات</a>
+                <a class="nav-link" href="/admin/logout">تسجيل الخروج</a>
+            </nav>
+        </aside>
+        <div>
+            @Body
+        </div>
+    </div>
+</main>
+<Footer />

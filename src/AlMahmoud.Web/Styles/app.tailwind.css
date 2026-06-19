@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@source "../Features/**/*.razor";
+@source "../Shared/**/*.razor";
+@source "../Components/**/*.razor";
+
+/* ============ Design Tokens ============ */
+@theme {
+  --color-paper:       #f7f1e6;
+  --color-paper-soft:  #fbf6ec;
+  --color-paper-card:  rgba(255,255,255,.45);
+  --color-ink:         #23170f;
+  --color-ink-soft:    #4a3826;
+  --color-brand:       #5a351f;
+  --color-brand-dark:  #332018;
+  --color-brand-light: #76502e;
+  --color-gold:        #c6a16b;
+  --color-gold-soft:   #d1b184;
+  --color-gold-deep:   #a36c37;
+  --color-line:        #d9c29c;
+
+  --font-naskh:    "Noto Naskh Arabic", serif;
+  --font-kufi:     "Noto Kufi Arabic", sans-serif;
+  --font-nastaliq: "Noto Nastaliq Urdu", serif;
+
+  --radius-card: 14px;
+}
+
+/* ============ Base ============ */
+@layer base {
+  html { direction: rtl; }
+  body {
+    @apply bg-paper text-ink font-naskh;
+    line-height: 1.9;
+    background-image: radial-gradient(rgba(198,161,107,.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  h1, h2, h3, h4 { @apply font-kufi text-brand; line-height: 1.5; }
+  a { @apply text-brand-light transition-colors; }
+  a:hover { @apply text-gold-deep; }
+  ::selection { background: var(--color-gold-soft); color: var(--color-brand-dark); }
+}
+
+/* ============ Components (الأصناف الدلالية الموحّدة) ============ */
+@layer components {
+
+  /* تخطيط */
+  .container-page { @apply mx-auto w-full max-w-6xl px-4 md:px-6; }
+  .stack { @apply flex flex-col gap-6; }
+
+  /* شريط التنقل */
+  .navbar     { @apply sticky top-0 z-40 border-b border-line/60 bg-paper-soft/85 backdrop-blur; }
+  .nav-inner  { @apply flex items-center justify-between h-16 mx-auto w-full max-w-6xl px-4 md:px-6; }
+  .nav-brand  { @apply font-kufi font-bold text-lg text-brand; }
+  .nav-link   { @apply px-3 py-2 rounded-lg font-kufi text-sm text-ink-soft hover:bg-gold/15 hover:text-brand; }
+  .nav-link-active { @apply bg-brand text-paper-soft hover:bg-brand hover:text-paper-soft; }
+
+  /* بطاقة عنوان الصفحة (Hero) */
+  .page-hero  { @apply relative overflow-hidden rounded-2xl px-6 py-12 md:py-16 text-center text-paper-soft mb-10; }
+  .page-hero  { background: linear-gradient(145deg,#332018,#7b4e31 55%,#e5c795); }
+  .page-hero h1 { @apply font-kufi text-3xl md:text-4xl font-bold text-paper-soft mb-3; }
+  .page-hero p  { @apply text-gold-soft/95 max-w-2xl mx-auto; }
+
+  /* البطاقات والأقسام */
+  .card         { border-radius: var(--radius-card); @apply border border-line bg-white/55 p-5 md:p-6 shadow-sm; }
+  .section-card { border-radius: var(--radius-card); @apply border border-line bg-white/55 p-5 md:p-6 shadow-sm scroll-mt-24; }
+  .section-head { @apply flex items-center gap-3 mb-5 border-b border-gold-soft pb-3; }
+  .section-num  { @apply inline-flex items-center justify-center w-9 h-9 rounded-full bg-brand text-paper-soft font-kufi text-sm shrink-0; }
+  .section-title{ @apply font-kufi text-xl md:text-2xl text-brand m-0; }
+  .subhead      { @apply font-kufi text-brand-light text-base mt-6 mb-2 pr-3 border-r-4 border-gold-soft; }
+
+  /* فقرات النص */
+  .para { @apply text-justify rounded-md bg-paper-card px-3 py-2 mb-3 leading-loose; }
+
+  /* بطاقة الأرجوزة/الشعر */
+  .poem-card { @apply rounded-xl border border-gold-soft bg-white/60 px-4 py-3 mb-4; }
+  .poem-card pre { @apply whitespace-pre-wrap text-right font-naskh leading-loose m-0; }
+
+  /* الفهرس الجانبي (scroll-spy) */
+  .toc        { @apply sticky top-24 hidden lg:block; }
+  .toc-list   { @apply flex flex-col gap-1; }
+  .toc-link   { @apply block rounded-lg px-3 py-2 font-kufi text-sm text-ink-soft border-r-4 border-transparent hover:bg-gold/10; }
+  .toc-link-active { @apply bg-gold/15 text-brand border-gold; }
+
+  /* الأزرار */
+  .btn          { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-kufi text-sm font-bold transition cursor-pointer; }
+  .btn-primary  { @apply bg-brand text-paper-soft hover:bg-brand-dark; }
+  .btn-outline  { @apply border border-brand text-brand hover:bg-brand hover:text-paper-soft; }
+  .btn-gold     { @apply bg-gold text-brand-dark hover:bg-gold-soft; }
+  .btn-primary, .btn-outline, .btn-gold { composes: btn; }
+
+  /* النماذج */
+  .field        { @apply flex flex-col gap-1.5 mb-4; }
+  .field-label  { @apply font-kufi text-sm text-brand; }
+  .field-input,
+  .field-textarea { @apply rounded-xl border border-line bg-white/70 px-4 py-2.5 font-naskh text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/30; }
+  .field-textarea { @apply min-h-32 resize-y; }
+  .field-error  { @apply text-sm text-red-700; }
+  .form-card    { border-radius: var(--radius-card); @apply border border-line bg-white/55 p-5 md:p-6 shadow-sm max-w-2xl mx-auto; }
+
+  /* معرض الإجازات */
+  .gallery      { @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3; }
+  .ijaza-card   { border-radius: var(--radius-card); @apply border border-line bg-white/55 p-5 md:p-6 shadow-sm flex flex-col gap-3 hover:shadow-md transition; }
+  .ijaza-title  { @apply font-kufi text-brand; }
+  .ijaza-meta   { @apply text-sm text-ink-soft; }
+
+  /* الجداول (الإدارة) */
+  .table-wrap   { border-radius: var(--radius-card); @apply border border-line bg-white/55 shadow-sm overflow-x-auto p-0; }
+  .data-table   { @apply w-full text-right border-collapse; }
+  .data-table th{ @apply font-kufi text-sm text-paper-soft bg-brand px-4 py-3; }
+  .data-table td{ @apply px-4 py-3 border-b border-line/60 align-top; }
+
+  /* شارات */
+  .badge        { @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi; }
+  .badge-pending{ @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi bg-amber-100 text-amber-800; }
+  .badge-ok     { @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi bg-emerald-100 text-emerald-800; }
+
+  /* تذييل */
+  .footer       { @apply mt-16 border-t border-line bg-paper-soft/70; }
+  .footer-inner { @apply py-8 text-center text-sm text-ink-soft mx-auto w-full max-w-6xl px-4 md:px-6; }
+}

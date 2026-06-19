@@ -1,0 +1,37 @@
+<div class="field">
+    <label class="field-label" for="@_id">@Label</label>
+    @if (IsTextarea)
+    {
+        <textarea id="@_id" class="field-textarea" @bind="CurrentValue" placeholder="@Placeholder"></textarea>
+    }
+    else
+    {
+        <input id="@_id" class="field-input" type="text" @bind="CurrentValue" placeholder="@Placeholder" />
+    }
+    <ValidationMessage For="@(() => CurrentValue)" class="field-error" />
+</div>
+
+@using Microsoft.AspNetCore.Components.Forms
+@code {
+    private static int _counter;
+    private string _id = $"field-{Interlocked.Increment(ref _counter)}";
+
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    [Parameter] public string? Placeholder { get; set; }
+    [Parameter] public bool IsTextarea { get; set; }
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private string CurrentValue
+    {
+        get => Value;
+        set
+        {
+            if (Value != value)
+            {
+                Value = value;
+                _ = ValueChanged.InvokeAsync(value);
+            }
+        }
+    }
+}

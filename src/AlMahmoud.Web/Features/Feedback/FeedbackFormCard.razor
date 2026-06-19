@@ -1,0 +1,48 @@
+@if (Type == FeedbackType.ErrorReport)
+{
+    <div class="field">
+        <label class="field-label">موضع الخطأ (الفصل/العنوان)</label>
+        <InputText class="field-input" @bind-Value="Form.SectionRef" placeholder="اسم الفصل أو العنوان" />
+    </div>
+    <div class="field">
+        <label class="field-label">النص الحالي في الموقع</label>
+        <InputTextArea class="field-textarea" @bind-Value="Form.Quote" placeholder="انسخ النص الذي يحتوي على الخطأ..." />
+    </div>
+}
+
+<div class="field">
+    <label class="field-label">@Label</label>
+    <InputTextArea class="field-textarea" @bind-Value="Form.Content" placeholder="@Placeholder" />
+    <ValidationMessage For="@(() => Form.Content)" class="field-error" />
+</div>
+
+<div class="field">
+    <label class="field-label">الاسم (اختياري)</label>
+    <InputText class="field-input" @bind-Value="Form.Name" placeholder="اسمك" />
+</div>
+
+<div class="field">
+    <label class="field-label">وسيلة التواصل (اختياري)</label>
+    <InputText class="field-input" @bind-Value="Form.Contact" placeholder="بريد أو هاتف" />
+</div>
+
+@code {
+    [Parameter, EditorRequired] public FeedbackType Type { get; set; }
+    [Parameter, EditorRequired] public FeedbackForm Form { get; set; } = default!;
+
+    private string Label => Type switch
+    {
+        FeedbackType.ErrorReport => "التصحيح المقترح",
+        FeedbackType.Suggestion => "الاقتراح",
+        FeedbackType.Ifada => "الإفادة العلمية",
+        _ => "المحتوى"
+    };
+
+    private string Placeholder => Type switch
+    {
+        FeedbackType.ErrorReport => "اكتب النص الصحيح أو التصحيح المقترح...",
+        FeedbackType.Suggestion => "اكتب اقتراحك لتحسين الموقع أو المحتوى...",
+        FeedbackType.Ifada => "اكتب إفادتك العلمية أو الإضافة على الترجمة...",
+        _ => ""
+    };
+}

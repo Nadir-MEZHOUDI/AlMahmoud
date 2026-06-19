@@ -1,0 +1,13 @@
+<article id="@Meta.Id" class="section-card">
+  <header class="section-head">
+    <span class="section-num">@Meta.Number.ToString("D2")</span>
+    <h2 class="section-title">@Meta.Title</h2>
+    <a class="toc-link mr-auto text-xs" href="@($"/feedback/error?ref={Uri.EscapeDataString(Meta.Title)}")">أبلغ عن خطأ</a>
+  </header>
+  @ChildContent
+</article>
+
+@code {
+    [Parameter, EditorRequired] public BiographyToc.Item Meta { get; set; } = default!;
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

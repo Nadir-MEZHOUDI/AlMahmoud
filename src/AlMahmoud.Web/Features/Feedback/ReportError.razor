@@ -1,0 +1,49 @@
+@page "/feedback/error"
+@inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
+@inject NavigationManager Navigation
+
+<PageTitle>إبلاغ عن خطأ</PageTitle>
+
+<PageHero Title="إبلاغ عن خطأ" Subtitle="ساعدنا في تصحيح السيرة والتواريخ والأسماء" />
+
+<section class="form-card">
+  @if (_saved)
+  {
+    <div class="para text-center text-emerald-800 bg-emerald-50">
+      جزاك الله خيرًا، تم استلام ملاحظتك وسنراجعها.
+    </div>
+  }
+  else
+  {
+    <EditForm Model="_form" OnValidSubmit="Save" FormName="ErrorReportForm">
+      <DataAnnotationsValidator />
+      <FeedbackFormCard Type="FeedbackType.ErrorReport" Form="_form" />
+      <button type="submit" class="btn-primary">إرسال الملاحظة</button>
+    </EditForm>
+  }
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private FeedbackForm _form { get; set; } = new() { Type = FeedbackType.ErrorReport };
+
+    [SupplyParameterFromQuery]
+    public string? Ref { get; set; }
+
+    [SupplyParameterFromQuery(Name = "quote")]
+    public string? Quote { get; set; }
+
+    private bool _saved;
+
+    protected override void OnInitialized()
+    {
+        _form.SectionRef ??= Ref;
+        _form.Quote ??= Quote;
+    }
+
+    private async Task Save()
+    {
+        await FeedbackService.SaveAsync(_form);
+        _saved = true;
+    }
+}

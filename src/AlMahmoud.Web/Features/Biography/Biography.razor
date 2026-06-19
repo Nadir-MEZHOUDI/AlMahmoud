@@ -1,0 +1,29 @@
+@page "/biography"
+@using AlMahmoud.Web.Features.Biography.Sections
+<PageTitle>الترجمة — السيرة العلمية</PageTitle>
+
+<PageHero Title="الترجمة" Subtitle="السيرة العلمية في أحد عشر فصلًا" />
+
+<div class="grid lg:grid-cols-[1fr_280px] gap-8">
+  <div class="stack">
+    <Section01_Nashaa />
+    <Section02_Shuyukh />
+    <Section03_TalamithQuraba />
+    <Section04_Mashyakha />
+    <Section05_QabailMutaaddida />
+    <Section06_Niger />
+    <Section07_Saudi />
+    <Section08_Misr />
+    <Section09_Muallafat />
+    <Section10_Arajiz />
+    <Section11_Hajj />
+  </div>
+  <aside class="toc">
+    <nav class="toc-list">
+      @foreach (var s in BiographyToc.Items)
+      {
+        <a class="toc-link" href="@($"#{s.Id}")">@s.Number.ToString("D2") — @s.Title</a>
+      }
+    </nav>
+  </aside>
+</div>

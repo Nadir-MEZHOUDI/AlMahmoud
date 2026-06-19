@@ -1,0 +1,43 @@
+@page "/feedback/suggest"
+@inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
+
+<PageTitle>اقتراح / إفادة</PageTitle>
+
+<PageHero Title="اقتراح / إفادة" Subtitle="شاركنا اقتراحًا لتحسين الموقع، أو إفادة علمية تضاف للترجمة" />
+
+<section class="form-card">
+  @if (_saved)
+  {
+    <div class="para text-center text-emerald-800 bg-emerald-50">
+      جزاك الله خيرًا، تم استلام مشاركتك.
+    </div>
+  }
+  else
+  {
+    <EditForm Model="_form" OnValidSubmit="Save" FormName="SuggestForm">
+      <DataAnnotationsValidator />
+      <div class="field">
+        <label class="field-label">نوع المشاركة</label>
+        <InputSelect class="field-input" @bind-Value="_form.Type">
+          <option value="@FeedbackType.Suggestion">اقتراح</option>
+          <option value="@FeedbackType.Ifada">إفادة علمية</option>
+        </InputSelect>
+      </div>
+      <FeedbackFormCard Type="_form.Type" Form="_form" />
+      <button type="submit" class="btn-primary">إرسال</button>
+    </EditForm>
+  }
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private FeedbackForm _form { get; set; } = new() { Type = FeedbackType.Suggestion };
+
+    private bool _saved;
+
+    private async Task Save()
+    {
+        await FeedbackService.SaveAsync(_form);
+        _saved = true;
+    }
+}

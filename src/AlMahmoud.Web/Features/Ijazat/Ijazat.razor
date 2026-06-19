@@ -1,0 +1,19 @@
+@page "/ijazat"
+
+<PageTitle>نماذج الإجازات</PageTitle>
+
+<PageHero Title="نماذج الإجازات" Subtitle="صور ونماذج مرجعية لصيغ الإجازات" />
+
+<div class="gallery">
+  @foreach (var x in IjazaSamples.All)
+  {
+    <div class="ijaza-card">
+      <div class="ijaza-title">@x.Title</div>
+      <div class="ijaza-meta">@x.Description • @x.SizeLabel</div>
+      <div class="flex gap-2 mt-auto">
+        <a class="btn-outline" href="@x.Path" target="_blank">تصفّح</a>
+        <a class="btn-primary" href="@x.Path" download>تحميل</a>
+      </div>
+    </div>
+  }
+</div>

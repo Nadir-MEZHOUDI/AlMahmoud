@@ -1,0 +1,9 @@
+<section class="page-hero">
+    <h1>@Title</h1>
+    <p>@Subtitle</p>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Subtitle { get; set; } = "";
+}

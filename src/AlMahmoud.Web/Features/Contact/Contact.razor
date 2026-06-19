@@ -1,0 +1,55 @@
+@page "/contact"
+@inject AlMahmoud.Web.Features.Contact.MessageService MessageService
+
+<PageTitle>تواصل معنا</PageTitle>
+
+<PageHero Title="تواصل معنا" Subtitle="راسلنا لأي استفسار، ملاحظة، أو اقتراح" />
+
+<section class="form-card">
+  @if (_saved)
+  {
+    <div class="para text-center text-emerald-800 bg-emerald-50">
+      جزاك الله خيرًا، تم إرسال رسالتك وسنردّ عليك في أقرب وقت.
+    </div>
+  }
+  else
+  {
+    <EditForm Model="_form" OnValidSubmit="Save" FormName="ContactForm">
+      <DataAnnotationsValidator />
+      <div class="field">
+        <label class="field-label">الاسم</label>
+        <InputText class="field-input" @bind-Value="_form.Name" placeholder="اسمك الكامل" />
+        <ValidationMessage For="@(() => _form.Name)" class="field-error" />
+      </div>
+      <div class="field">
+        <label class="field-label">البريد الإلكتروني (اختياري)</label>
+        <InputText class="field-input" @bind-Value="_form.Email" placeholder="your@email.com" />
+        <ValidationMessage For="@(() => _form.Email)" class="field-error" />
+      </div>
+      <div class="field">
+        <label class="field-label">الموضوع (اختياري)</label>
+        <InputText class="field-input" @bind-Value="_form.Subject" placeholder="موضوع الرسالة" />
+        <ValidationMessage For="@(() => _form.Subject)" class="field-error" />
+      </div>
+      <div class="field">
+        <label class="field-label">الرسالة</label>
+        <InputTextArea class="field-textarea" @bind-Value="_form.Body" placeholder="اكتب رسالتك هنا..." />
+        <ValidationMessage For="@(() => _form.Body)" class="field-error" />
+      </div>
+      <button type="submit" class="btn-primary">إرسال</button>
+    </EditForm>
+  }
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private ContactForm _form { get; set; } = new();
+
+    private bool _saved;
+
+    private async Task Save()
+    {
+        await MessageService.SaveAsync(_form);
+        _saved = true;
+    }
+}

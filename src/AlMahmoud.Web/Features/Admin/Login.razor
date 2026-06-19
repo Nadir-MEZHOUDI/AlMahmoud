@@ -1,0 +1,64 @@
+@page "/admin/login"
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+@inject NavigationManager Navigation
+
+<PageTitle>تسجيل الدخول</PageTitle>
+
+<section class="form-card mt-10">
+    <h1 class="section-title text-center mb-6">تسجيل الدخول</h1>
+
+    <EditForm Model="_model" OnValidSubmit="Authenticate" FormName="AdminLogin">
+        <DataAnnotationsValidator />
+        <div class="field">
+            <label class="field-label">البريد الإلكتروني</label>
+            <InputText class="field-input" @bind-Value="_model.Email" placeholder="admin@example.com" />
+            <ValidationMessage For="@(() => _model.Email)" class="field-error" />
+        </div>
+        <div class="field">
+            <label class="field-label">كلمة المرور</label>
+            <InputText type="password" class="field-input" @bind-Value="_model.Password" placeholder="••••••" />
+            <ValidationMessage For="@(() => _model.Password)" class="field-error" />
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(_error))
+        {
+            <div class="field-error mb-4">@_error</div>
+        }
+
+        <button type="submit" class="btn-primary w-full">دخول</button>
+    </EditForm>
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private LoginModel _model { get; set; } = new();
+
+    private string? _error;
+
+    private async Task Authenticate()
+    {
+        var user = await UserManager.FindByEmailAsync(_model.Email);
+        if (user is null)
+        {
+            _error = "بيانات الدخول غير صحيحة.";
+            return;
+        }
+
+        var result = await SignInManager.PasswordSignInAsync(user, _model.Password, isPersistent: true, lockoutOnFailure: false);
+        if (result.Succeeded)
+            Navigation.NavigateTo("/admin");
+        else
+            _error = "بيانات الدخول غير صحيحة.";
+    }
+
+    public class LoginModel
+    {
+        [Required(ErrorMessage = "البريد مطلوب")]
+        [EmailAddress(ErrorMessage = "بريد غير صالح")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "كلمة المرور مطلوبة")]
+        public string Password { get; set; } = "";
+    }
+}

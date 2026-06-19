@@ -1,0 +1,27 @@
+@page "/asaneed"
+
+<PageTitle>الأسانيد — مراجع الإجازات</PageTitle>
+
+<PageHero Title="الأسانيد" Subtitle="تراجم رجال الأسانيد وشيوخ الشيخ المحمود، وكتبه ونماذج صياغة الإجازات" />
+
+<div class="stack">
+  <article class="section-card">
+    <header class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title">تراجم رجال الأسانيد وشيوخ الشيخ المحمود</h2>
+    </header>
+    <div class="para">
+      @((MarkupString)AsaneedContent.RenderChains())
+    </div>
+  </article>
+
+  <article class="section-card">
+    <header class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title">قائمة كتب الشيخ ونماذج صياغة الإجازات</h2>
+    </header>
+    <div class="para">
+      @((MarkupString)AsaneedContent.RenderBooks())
+    </div>
+  </article>
+</div>

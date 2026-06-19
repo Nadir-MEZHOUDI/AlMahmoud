@@ -1,0 +1,21 @@
+## Build outputs
+bin/
+obj/
+
+## Local SQLite database (dev)
+*.db
+*.db-shm
+*.db-wal
+
+## Tailwind v4 build artifact — regenerate from Styles/app.tailwind.css
+wwwroot/app.css
+
+## IDE / OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+.DS_Store
+Thumbs.db

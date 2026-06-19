@@ -1,0 +1,38 @@
+@using Microsoft.AspNetCore.Components.Routing
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="nav-brand" href="/">الشيخ المحمود الأنصاري</a>
+    <div class="hidden md:flex items-center gap-1">
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/" Match="NavLinkMatch.All">الرئيسية</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/biography">الترجمة</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/asaneed">الأسانيد</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/ijazat">الإجازات</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students">التلاميذ</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students/attest">إثبات التلقي</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/error">إبلاغ عن خطأ</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/suggest">اقتراح / إفادة</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/contact">تواصل معنا</NavLink>
+    </div>
+    <button class="md:hidden nav-link" @onclick="() => _isOpen = !_isOpen" aria-label="القائمة">
+      ☰
+    </button>
+  </div>
+  @if (_isOpen)
+  {
+    <div class="md:hidden container-page pb-3 flex flex-col gap-1">
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/" Match="NavLinkMatch.All" @onclick="() => _isOpen = false">الرئيسية</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/biography" @onclick="() => _isOpen = false">الترجمة</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/asaneed" @onclick="() => _isOpen = false">الأسانيد</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/ijazat" @onclick="() => _isOpen = false">الإجازات</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students" @onclick="() => _isOpen = false">التلاميذ</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/students/attest" @onclick="() => _isOpen = false">إثبات التلقي</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/error" @onclick="() => _isOpen = false">إبلاغ عن خطأ</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/feedback/suggest" @onclick="() => _isOpen = false">اقتراح / إفادة</NavLink>
+      <NavLink class="nav-link" ActiveClass="nav-link-active" href="/contact" @onclick="() => _isOpen = false">تواصل معنا</NavLink>
+    </div>
+  }
+</nav>
+
+@code {
+    private bool _isOpen;
+}

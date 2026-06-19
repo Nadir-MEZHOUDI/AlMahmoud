@@ -1,0 +1,64 @@
+@page "/students/attest"
+@inject AlMahmoud.Web.Features.Students.StudentService StudentService
+
+<PageTitle>إثبات التلقي عن الشيخ</PageTitle>
+
+<PageHero Title="إثبات التلقي عن الشيخ" Subtitle="سجّل ما تلقّيته عن الشيخ لعرضه في الترجمة بعد المراجعة" />
+
+<section class="form-card">
+  @if (_saved)
+  {
+    <div class="para text-center text-emerald-800 bg-emerald-50">
+      جزاك الله خيرًا، طلبك قيد مراجعة الشيخ.
+    </div>
+  }
+  else
+  {
+    <p class="para">
+      يُذكَر اسمك في ترجمة الشيخ <strong>بعد مراجعته وموافقته</strong>.
+    </p>
+
+    <EditForm Model="_form" OnValidSubmit="Save" FormName="StudentForm">
+      <DataAnnotationsValidator />
+      <div class="field">
+        <label class="field-label">الاسم الكامل</label>
+        <InputText class="field-input" @bind-Value="_form.FullName" placeholder="اسمك الكامل" />
+        <ValidationMessage For="@(() => _form.FullName)" class="field-error" />
+      </div>
+      <div class="field">
+        <label class="field-label">القبيلة / البلد</label>
+        <InputText class="field-input" @bind-Value="_form.Tribe" placeholder="قبيلتك أو بلدك" />
+      </div>
+      <div class="field">
+        <label class="field-label">ما تلقّيته عن الشيخ</label>
+        <InputTextArea class="field-textarea" @bind-Value="_form.SubjectsStudied" placeholder="المقررات أو الكتب أو المسائل التي أخذتها..." />
+      </div>
+      <div class="field">
+        <label class="field-label">الفترة الزمنية</label>
+        <InputText class="field-input" @bind-Value="_form.Period" placeholder="مثلاً: 1440–1445هـ" />
+      </div>
+      <div class="field">
+        <label class="field-label">وسيلة التواصل</label>
+        <InputText class="field-input" @bind-Value="_form.Contact" placeholder="هاتف أو بريد إلكتروني" />
+      </div>
+      <div class="field">
+        <label class="field-label">ملاحظات</label>
+        <InputTextArea class="field-textarea" @bind-Value="_form.Notes" placeholder="أي تفاصيل إضافية..." />
+      </div>
+      <button type="submit" class="btn-primary">إرسال الطلب</button>
+    </EditForm>
+  }
+</section>
+
+@code {
+    [SupplyParameterFromForm]
+    private StudentForm _form { get; set; } = new();
+
+    private bool _saved;
+
+    private async Task Save()
+    {
+        await StudentService.SaveAsync(_form);
+        _saved = true;
+    }
+}
