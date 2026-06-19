@@ -31,7 +31,7 @@
 
 @code {
     [SupplyParameterFromForm]
-    private FeedbackForm _form { get; set; } = new() { Type = FeedbackType.Suggestion };
+    private FeedbackForm _form { get; set; } = default!;
 
     private bool _saved;
 

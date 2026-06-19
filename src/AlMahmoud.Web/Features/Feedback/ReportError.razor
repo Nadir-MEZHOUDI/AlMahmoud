@@ -25,7 +25,7 @@
 
 @code {
     [SupplyParameterFromForm]
-    private FeedbackForm _form { get; set; } = new() { Type = FeedbackType.ErrorReport };
+    private FeedbackForm _form { get; set; } = default!;
 
     [SupplyParameterFromQuery]
     public string? Ref { get; set; }
