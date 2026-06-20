@@ -3,7 +3,9 @@ using AlMahmoud.Web.Features.Biography;
 using AlMahmoud.Web.Features.Ijazat;
 using AlMahmoud.Web.Shared.Components;
 using Bunit;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace AlMahmoud.Tests.Shared.Components;
@@ -67,6 +69,12 @@ public class BiographySectionTests : TestContext
 
 public class IjazatPageSmokeTests : TestContext
 {
+    public IjazatPageSmokeTests()
+    {
+        Services.AddSingleton<IConfiguration>(new ConfigurationBuilder().Build());
+        Services.AddSingleton<IHttpContextAccessor>(new HttpContextAccessor());
+    }
+
     [Fact]
     public void IjazatPage_RendersAllGalleryCards()
     {
