@@ -10,12 +10,7 @@ builder.Services.AddRazorComponents()
 
 var connectionString = builder.Configuration.GetConnectionString("Default")!;
 builder.Services.AddDbContextFactory<AppDbContext>(options =>
-{
-    if (builder.Environment.IsProduction())
-        options.UseNpgsql(connectionString);
-    else
-        options.UseSqlite(connectionString);
-});
+    options.UseNpgsql(connectionString));
 
 builder.Services.AddScoped<AlMahmoud.Web.Features.Contact.MessageService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Students.StudentService>();

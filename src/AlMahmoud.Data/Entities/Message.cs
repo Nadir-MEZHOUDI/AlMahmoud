@@ -11,6 +11,6 @@ public class Message
     public bool IsRead { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
-    /// <summary>حقول إضافية مرنة (JSON). تُخزَّن نصًا في SQLite وكـ jsonb في PostgreSQL.</summary>
+    /// <summary>حقول إضافية مرنة (JSON). تُخزَّن كـ jsonb في PostgreSQL.</summary>
     public string? ExtraJson { get; set; }
 }

@@ -21,8 +21,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Email).HasMaxLength(200);
             e.Property(x => x.Subject).HasMaxLength(300);
             e.HasIndex(x => x.CreatedAt);
-            if (Database.ProviderName == "Npgsql.EntityFrameworkCore.PostgreSQL")
-                e.Property(x => x.ExtraJson).HasColumnType("jsonb");
+            e.Property(x => x.ExtraJson).HasColumnType("jsonb");
         });
 
         b.Entity<Student>(e =>
@@ -32,8 +31,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Country).HasMaxLength(120);
             e.Property(x => x.Status).HasConversion<string>();
             e.HasIndex(x => x.Status);
-            if (Database.ProviderName == "Npgsql.EntityFrameworkCore.PostgreSQL")
-                e.Property(x => x.ExtraJson).HasColumnType("jsonb");
+            e.Property(x => x.ExtraJson).HasColumnType("jsonb");
         });
 
         b.Entity<Feedback>(e =>
@@ -44,8 +42,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.SectionRef).HasMaxLength(200);
             e.HasIndex(x => new { x.Type, x.Status });
             e.HasIndex(x => x.CreatedAt);
-            if (Database.ProviderName == "Npgsql.EntityFrameworkCore.PostgreSQL")
-                e.Property(x => x.ExtraJson).HasColumnType("jsonb");
+            e.Property(x => x.ExtraJson).HasColumnType("jsonb");
         });
     }
 }

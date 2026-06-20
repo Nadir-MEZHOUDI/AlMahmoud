@@ -22,6 +22,6 @@ public class Feedback
     public string? AdminNotes { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
-    /// <summary>حقول إضافية مرنة (JSON). نص في SQLite، jsonb في PostgreSQL.</summary>
+    /// <summary>حقول إضافية مرنة (JSON). تُخزَّن كـ jsonb في PostgreSQL.</summary>
     public string? ExtraJson { get; set; }
 }
