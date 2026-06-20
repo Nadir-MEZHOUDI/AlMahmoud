@@ -22,7 +22,7 @@
     <nav class="toc-list">
       @foreach (var s in BiographyToc.Items)
       {
-        <a class="toc-link" href="@($"#{s.Id}")">@s.Number.ToString("D2") — @s.Title</a>
+        <a class="toc-link" href="@($"/biography#{s.Id}")">@s.Number.ToString("D2") — @s.Title</a>
       }
     </nav>
   </aside>

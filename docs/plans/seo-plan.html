@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>خطة تحسين الظهور (SEO + AEO/GEO) — موقع ترجمة الشيخ المحمود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f1e6; --ink:#23170f; --ink-soft:#4a3a2c; --ink-faint:#8a7a68;
+    --brand:#5a351f; --brand-dark:#332018; --gold:#c6a16b; --gold-soft:#d1b184;
+    --gold-deep:#9a7634; --line:#d9c29c; --card:#fffdf8; --tint:#f1e7d3;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Noto Naskh Arabic",serif; line-height:1.9; font-size:17px;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:48px 22px 80px}
+  h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif; color:var(--brand-dark); line-height:1.4}
+  h1{font-size:2rem; margin:0 0 .3em}
+  .lead{color:var(--ink-soft); border-right:4px solid var(--gold); padding:.6em 1em; background:var(--tint); border-radius:8px; margin:1.2em 0 2.4em}
+  h2{font-size:1.45rem; margin:2.4em 0 .6em; padding-bottom:.3em; border-bottom:2px solid var(--line)}
+  h2 .n{color:var(--gold-deep); font-weight:700; margin-inline-end:.4em}
+  h3{font-size:1.12rem; color:var(--brand); margin:1.6em 0 .4em}
+  p{margin:.6em 0}
+  a{color:var(--brand); text-decoration:none; border-bottom:1px dotted var(--gold-soft)}
+  a:hover{color:var(--gold-deep)}
+  code{font-family:"Cascadia Code",Consolas,monospace; background:var(--tint); padding:.12em .4em; border-radius:5px; font-size:.86em; direction:ltr; unicode-bidi:isolate}
+  pre{background:var(--brand-dark); color:#f3e7d2; padding:16px 18px; border-radius:10px; overflow:auto; direction:ltr; text-align:left; font-size:.82rem; line-height:1.6}
+  pre code{background:none; padding:0; color:inherit}
+  table{width:100%; border-collapse:collapse; margin:1.2em 0; font-size:.93rem; background:var(--card); border-radius:10px; overflow:hidden}
+  th,td{padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); vertical-align:top}
+  th{background:var(--tint); font-family:"Noto Kufi Arabic",sans-serif; color:var(--brand-dark); font-weight:700}
+  tr:last-child td{border-bottom:none}
+  ul,ol{padding-inline-start:1.4em}
+  li{margin:.3em 0}
+  blockquote{margin:1.2em 0; padding:.8em 1.1em; background:var(--card); border-right:4px solid var(--gold-deep); border-radius:8px; color:var(--ink-soft)}
+  hr{border:none; border-top:1px solid var(--line); margin:2.6em 0}
+  .ok{color:#2e7d32; font-weight:700}
+  .no{color:#b3261e; font-weight:700}
+  .warn{color:#b06a00; font-weight:700}
+  .toc{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 22px; margin:0 0 2.4em}
+  .toc h2{margin:0 0 .5em; border:none; font-size:1.1rem}
+  .toc ol{margin:0; columns:2; column-gap:30px}
+  .phase{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:1em 0}
+  .phase h3{margin-top:0}
+  .check{list-style:none; padding-inline-start:0}
+  .check li{padding-inline-start:1.7em; position:relative}
+  .check li::before{content:"☐"; position:absolute; inset-inline-start:0; color:var(--gold-deep)}
+  footer{margin-top:3em; padding-top:1.4em; border-top:2px solid var(--line); color:var(--ink-faint); font-size:.85rem; text-align:center; font-family:"Noto Kufi Arabic",sans-serif}
+  @media(max-width:680px){.toc ol{columns:1}}
+  @media print{body{background:#fff} .wrap{max-width:none} pre{background:#f3eee3; color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>خطة تحسين الظهور (SEO + AEO/GEO)</h1>
+<p style="font-family:'Noto Kufi Arabic';color:var(--ink-faint);margin-top:-.3em">موقع ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري</p>
+
+<div class="lead">
+  هدف مزدوج: <strong>للبشر</strong> (محرّكات البحث التقليدية + القارئ البشري) و<strong>للذكاء الاصطناعي</strong>
+  (GPTBot, ClaudeBot, PerplexityBot, Google‑Extended… أي محرّك توليدي يقرأ الصفحة ليجيب عنها).
+  الموقع عربيّ RTL، Blazor Web App (.NET 10، InteractiveServer)، محتوى السيرة حرفيّ في مكوّنات.
+  لا نغيّر المتن — نضيف طبقة بيانات وصفية وبنية حول المحتوى القائم.
+</div>
+
+<nav class="toc">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#s0">تشخيص الوضع الحالي</a></li>
+    <li><a href="#s1">الأساس التقني</a></li>
+    <li><a href="#s2">البيانات المنظَّمة JSON‑LD</a></li>
+    <li><a href="#s3">خريطة العناوين والأوصاف</a></li>
+    <li><a href="#s4">تحسين للذكاء الاصطناعي (AEO/GEO)</a></li>
+    <li><a href="#s5">العربية وRTL والتدويل</a></li>
+    <li><a href="#s6">الأداء وCore Web Vitals</a></li>
+    <li><a href="#s7">القياس والمتابعة</a></li>
+    <li><a href="#s8">الربط مع A3lam</a></li>
+    <li><a href="#s9">خطة التنفيذ على مراحل</a></li>
+    <li><a href="#s10">محاذير (لا تفعل)</a></li>
+  </ol>
+</nav>
+
+<h2 id="s0"><span class="n">0)</span>تشخيص الوضع الحالي (ما هو ناقص الآن)</h2>
+<table>
+  <thead><tr><th>العنصر</th><th>الحالة</th><th>الملف</th></tr></thead>
+  <tbody>
+    <tr><td><code>lang="ar" dir="rtl"</code></td><td class="ok">✅ موجود</td><td>App.razor</td></tr>
+    <tr><td><code>&lt;PageTitle&gt;</code> لكل صفحة</td><td class="ok">✅ موجود</td><td>كل صفحة</td></tr>
+    <tr><td><code>meta description</code> لكل صفحة</td><td class="no">❌ مفقود</td><td>—</td></tr>
+    <tr><td><code>link rel=canonical</code></td><td class="no">❌ مفقود</td><td>—</td></tr>
+    <tr><td>Open Graph / Twitter Card</td><td class="no">❌ مفقود</td><td>—</td></tr>
+    <tr><td>JSON‑LD (Schema.org)</td><td class="no">❌ مفقود</td><td>—</td></tr>
+    <tr><td><code>robots.txt</code></td><td class="no">❌ مفقود</td><td>wwwroot</td></tr>
+    <tr><td><code>sitemap.xml</code></td><td class="no">❌ مفقود</td><td>wwwroot/endpoint</td></tr>
+    <tr><td><code>llms.txt</code> (دليل المحتوى للـ AI)</td><td class="no">❌ مفقود</td><td>wwwroot</td></tr>
+    <tr><td>favicon / أيقونات / <code>theme-color</code></td><td class="no">❌ مفقود</td><td>wwwroot + head</td></tr>
+    <tr><td>خطوط Google غير حاجبة للعرض</td><td class="warn">⚠️ حاجبة</td><td>App.razor:8‑10</td></tr>
+    <tr><td>استراتيجية العرض لصفحات المحتوى</td><td class="warn">⚠️ InteractiveServer للكل</td><td>Routes.razor</td></tr>
+    <tr><td>حجب <code>/admin</code> عن الفهرسة</td><td class="no">❌ لا قاعدة</td><td><code>/admin/*</code></td></tr>
+  </tbody>
+</table>
+<blockquote>
+  ملاحظة مهمة: Blazor InteractiveServer <strong>يُصيّر HTML من الخادم في أول طلب (prerender)</strong>،
+  فالمحتوى موجود في مصدر الصفحة ويُقرأ من الزواحف وزواحف الـ AI (التي غالبًا لا تنفّذ JS ولا SignalR).
+  إذًا الأساس سليم؛ ينقص الـ <strong>metadata</strong> والبنية حوله.
+</blockquote>
+
+<h2 id="s1"><span class="n">1)</span>الأساس التقني (Technical SEO) — أولوية قصوى</h2>
+
+<h3>1.1 إعداد <code>BaseUrl</code> مركزي</h3>
+<p>أضف إلى <code>appsettings.json</code>:</p>
+<pre><code>"Site": { "BaseUrl": "https://almahmoud.example", "Name": "ترجمة الشيخ المحمود بن محمد ألاغ الأنصاري" }</code></pre>
+<p>يُحقَن في مكوّن <code>SeoHead</code> ويُستعمَل في canonical وOG وsitemap وJSON‑LD. مصدر واحد للحقيقة.</p>
+
+<h3>1.2 مكوّن <code>SeoHead</code> قابل لإعادة الاستخدام (المفتاح الأساسي)</h3>
+<p>أنشئ <code>Shared/Components/SeoHead.razor</code> يُستدعى في كل صفحة عامة عبر <code>&lt;HeadContent&gt;</code>:</p>
+<pre><code>@inject IConfiguration Config
+@inject NavigationManager Nav
+&lt;PageTitle&gt;@Title — @SiteName&lt;/PageTitle&gt;
+&lt;HeadContent&gt;
+  &lt;meta name="description" content="@Description" /&gt;
+  &lt;link rel="canonical" href="@CanonicalUrl" /&gt;
+  &lt;meta property="og:type" content="@OgType" /&gt;
+  &lt;meta property="og:title" content="@Title" /&gt;
+  &lt;meta property="og:description" content="@Description" /&gt;
+  &lt;meta property="og:url" content="@CanonicalUrl" /&gt;
+  &lt;meta property="og:site_name" content="@SiteName" /&gt;
+  &lt;meta property="og:locale" content="ar_AR" /&gt;
+  &lt;meta property="og:image" content="@AbsoluteImage" /&gt;
+  &lt;meta name="twitter:card" content="summary_large_image" /&gt;
+  @if (NoIndex) { &lt;meta name="robots" content="noindex,follow" /&gt; }
+  @if (JsonLd is not null) { &lt;script type="application/ld+json"&gt;@((MarkupString)JsonLd)&lt;/script&gt; }
+&lt;/HeadContent&gt;</code></pre>
+<p>يأخذ <code>Title</code>, <code>Description</code>, <code>OgType</code>, <code>Image?</code>, <code>NoIndex</code>, <code>JsonLd?</code> كـ Parameters.
+كل صفحة عامة تستبدل <code>&lt;PageTitle&gt;</code> الحالي باستدعاء <code>&lt;SeoHead .../&gt;</code> مع وصف فريد (انظر §3).</p>
+
+<h3>1.3 <code>robots.txt</code> (ثابت في wwwroot)</h3>
+<pre><code>User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+# زواحف الذكاء الاصطناعي — مسموح صراحةً (نريد أن نُقتبَس)
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://almahmoud.example/sitemap.xml</code></pre>
+<blockquote>قرار سياسي: نسمح لزواحف الـ AI لأن غاية الموقع <strong>النشر والتوثيق</strong>؛ الظهور في إجابات ChatGPT/Claude/Perplexity مكسب لا خسارة.</blockquote>
+
+<h3>1.4 <code>sitemap.xml</code> — نقطة نهاية ديناميكية</h3>
+<p>أضف minimal API endpoint في <code>Program.cs</code> تبني الـ sitemap من قائمة المسارات العامة. يضمن تحديثًا تلقائيًا.</p>
+<pre><code>app.MapGet("/sitemap.xml", (IConfiguration cfg) =&gt; { /* يبني XML من قائمة الصفحات */ });</code></pre>
+<p>الصفحات العامة: <code>/</code>, <code>/biography</code>, <code>/asaneed</code>, <code>/ijazat</code>, <code>/students</code>, <code>/students/attest</code>, <code>/feedback/error</code>, <code>/feedback/suggest</code>, <code>/contact</code>.</p>
+
+<h3>1.5 حجب <code>/admin</code> عن الفهرسة</h3>
+<p><code>robots.txt</code> (أعلاه) + <code>&lt;meta robots noindex&gt;</code> عبر <code>SeoHead NoIndex="true"</code> في <code>AdminLayout.razor</code>.</p>
+
+<h2 id="s2"><span class="n">2)</span>البيانات المنظَّمة JSON‑LD (الأهم للبشر وللـ AI معًا)</h2>
+<p>Schema.org يجعل المحتوى <strong>مفهومًا آليًا</strong> — يغذّي Rich Results في Google وKnowledge Graph وإجابات الـ LLM. لكل نوع صفحة سكيمة:</p>
+
+<h3>2.1 على كل الصفحات (في App.razor head، مرة واحدة)</h3>
+<ul>
+  <li><strong><code>WebSite</code></strong> + <code>inLanguage: "ar"</code> + <code>potentialAction: SearchAction</code> (إن أضفنا بحثًا لاحقًا).</li>
+  <li><strong><code>Organization</code></strong> أو <code>ProfilePage</code> للموقع نفسه.</li>
+</ul>
+
+<h3>2.2 الرئيسية + الترجمة → <code>Person</code> (الشيخ) — أثمن سكيمة</h3>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "المحمود بن محمد ألاغ الأنصاري",
+  "honorificPrefix": "الشيخ العلامة",
+  "description": "عالم سوقيّ أنصاري؛ مسند مقرئ، له شيوخ وإجازات وتلاميذ ومؤلفات وأراجيز.",
+  "jobTitle": "عالم، مقرئ، مسنِد",
+  "knowsAbout": ["القراءات العشر","رواية الحديث","الفقه المالكي","الإسناد"],
+  "url": "https://almahmoud.example/biography",
+  "sameAs": ["{A3lamBaseUrl}/scholars/{id}"]
+}</code></pre>
+<blockquote><code>sameAs</code> يربط هوية الشيخ بصفحته في موسوعة A3lam — تماسك هوية عبر المواقع، إشارة قوية للـ AI.</blockquote>
+
+<h3>2.3 صفحة الترجمة → <code>Article</code>/<code>Book</code> + <code>BreadcrumbList</code></h3>
+<ul>
+  <li><code>Article</code> بـ <code>about</code> يشير إلى كائن <code>Person</code> أعلاه، <code>inLanguage: ar</code>.</li>
+  <li><code>hasPart</code>: كل فصل سيرة كـ <code>Chapter</code> — يولَّد من <code>BiographyToc.cs</code> (مصدر واحد).</li>
+</ul>
+
+<h3>2.4 الإجازات والأسانيد → <code>CreativeWork</code> / <code>Collection</code></h3>
+<p>صفحة <code>Ijazat.razor</code>: كل إجازة <code>CreativeWork</code> مع <code>encodingFormat: application/pdf</code> ورابط الملف.</p>
+
+<h3>2.5 صفحات النماذج → <code>ContactPage</code> / <code>WebPage</code></h3>
+<p>تكفيها <code>WebPage</code> + breadcrumb. غالبًا <code>noindex</code> إن لم نُرِد فهرستها (قرار).</p>
+
+<blockquote><strong>التنفيذ:</strong> ابنِ <code>SeoSchema.cs</code> (helper ثابت) يولّد JSON‑LD من البيانات (BiographyToc, قائمة الإجازات) لتفادي JSON يدوي هشّ.</blockquote>
+
+<h2 id="s3"><span class="n">3)</span>خريطة العناوين والأوصاف لكل صفحة</h2>
+<table>
+  <thead><tr><th>المسار</th><th>Title</th><th>Description (≤ 160 محرفًا، فريد)</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري</td><td>سيرة علمية موثّقة للشيخ المحمود الأنصاري السوقي: نشأته وشيوخه وإجازاته وتلاميذه ومؤلفاته وأراجيزه، منقولة من مصادرها معتمدًا نصها حرفيًا.</td></tr>
+    <tr><td><code>/biography</code></td><td>الترجمة — السيرة العلمية في أحد عشر فصلًا</td><td>السيرة الكاملة للشيخ المحمود: النشأة، الشيوخ، المشيخة، تلاميذه في القبائل والنيجر والسعودية ومصر، مؤلفاته وأراجيزه وحجّه.</td></tr>
+    <tr><td><code>/asaneed</code></td><td>أسانيد الشيخ المحمود وإجازاته</td><td>مراجع أسانيد الشيخ المحمود الأنصاري في القراءات ورواية الحديث، وإجازاته العلمية وتراجم مشايخه.</td></tr>
+    <tr><td><code>/ijazat</code></td><td>إجازات الشيخ المحمود العلمية</td><td>نماذج وصور من إجازات الشيخ المحمود في القراءات العشر ورواية الحديث والفقه، بصيغها الأصلية.</td></tr>
+    <tr><td><code>/students</code></td><td>تلاميذ الشيخ المحمود — من أثبت تلقّيه</td><td>قائمة من أثبت تلقّيه عن الشيخ المحمود واعتُمد اسمه بعد المراجعة، توثيقًا للإسناد.</td></tr>
+    <tr><td><code>/students/attest</code></td><td>إثبات التلقي عن الشيخ المحمود</td><td>أرسل طلب إثبات تلقّيك عن الشيخ المحمود للمراجعة والاعتماد في الترجمة.</td></tr>
+    <tr><td><code>/contact</code></td><td>تواصل مع موقع ترجمة الشيخ المحمود</td><td>راسلنا لأي استفسار أو ملاحظة أو تصويب حول ترجمة الشيخ المحمود الأنصاري.</td></tr>
+  </tbody>
+</table>
+<blockquote>القاعدة: كل وصف <strong>فريد</strong>، يبدأ بالأهم، يذكر «الشيخ المحمود» + سياقًا (السوقي/الأنصاري) لأنه الكلمة المفتاحية الأساسية، بلا حشو.</blockquote>
+
+<h2 id="s4"><span class="n">4)</span>تحسين للذكاء الاصطناعي (AEO / GEO) — تحديدًا</h2>
+<p>زواحف الـ LLM تكافئ المحتوى <strong>الواضح، المُبنّى، القابل للاقتباس</strong>. خطوات تجعل الموقع المرجع الذي تُقتبَس منه إجابات «من هو الشيخ المحمود؟»:</p>
+
+<h3>4.1 <code>llms.txt</code> في الجذر (wwwroot/llms.txt)</h3>
+<p>ملف Markdown يلخّص الموقع وروابطه للـ AI — معيار صاعد:</p>
+<pre><code># ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري
+
+&gt; موقع توثيقي عربي للسيرة العلمية للشيخ المحمود الأنصاري السوقي:
+&gt; شيوخه، إجازاته، أسانيده، تلاميذه، مؤلفاته، أراجيزه. النص معتمد حرفيًا.
+
+## الصفحات الأساسية
+- [الترجمة الكاملة](/biography): السيرة في 11 فصلًا.
+- [الأسانيد](/asaneed): أسانيد الشيخ وإجازاته.
+- [الإجازات](/ijazat): نماذج الإجازات العلمية.
+- [التلاميذ](/students): من أثبت تلقّيه.
+
+## ملاحظات
+- التواريخ الهجرية قيد التدقيق البشري؛ لا تُعتمَد الأرقام المشوّشة.</code></pre>
+
+<h3>4.2 بنية محتوى صديقة للاقتباس</h3>
+<ul>
+  <li><strong>فقرة افتتاحية تعريفية</strong> أعلى <code>Biography.razor</code> تجيب «من هو؟ متى؟ أين؟ بماذا اشتهر؟» في 2‑3 جمل — هذا ما يقتبسه الـ AI كـ «جواب».</li>
+  <li><strong>عناوين دلالية صحيحة</strong>: <code>h1</code> واحد لكل صفحة، فصول بـ <code>h2</code>، فروع بـ <code>h3</code>.</li>
+  <li><strong>أسئلة شائعة (FAQPage schema)</strong> اختيارية في الرئيسية: «من هو الشيخ المحمود؟»، «أين درس؟»، «ما إجازاته؟».</li>
+</ul>
+
+<h3>4.3 وصول الزواحف للمحتوى دون JS</h3>
+<p>لأن المتن <strong>حرفيّ ومُصيّر من الخادم</strong>، تأكّد أن صفحات المحتوى تُصدَّر بـ <strong>Static SSR</strong> أو أن الـ prerender يحوي المتن كاملًا — حتى يُقرأ بلا SignalR.</p>
+
+<h2 id="s5"><span class="n">5)</span>العربية وRTL والتدويل</h2>
+<ul>
+  <li><span class="ok">✅</span> <code>lang="ar" dir="rtl"</code> على <code>&lt;html&gt;</code>.</li>
+  <li>الموقع أحادي اللغة → لا حاجة لـ hreflang ما لم تُنشأ نسخة بلغة ثانية.</li>
+  <li>تأكّد أن anchors في <code>BiographyToc.cs</code> ثابتة (لروابط <code>#fragment</code> مشتركة في sitemap والاقتباس).</li>
+</ul>
+
+<h2 id="s6"><span class="n">6)</span>الأداء وCore Web Vitals</h2>
+<h3>6.1 الخطوط — أصلح الحجب (App.razor:8‑10)</h3>
+<p>المشكلة: ثلاثة طلبات Google Fonts حاجبة، وأسماء خطوط (Amiri/Reem Kufi) لا تطابق ما في CLAUDE.md (Noto Naskh/Kufi/Nastaliq). الحل: استضافة ذاتية + <code>font-display: swap</code> + <code>preload</code> للوزن الأساسي فقط.</p>
+<h3>6.2 استراتيجية العرض (مهم لـ SEO والأداء)</h3>
+<p>حاليًا <strong>InteractiveServer على كل التطبيق</strong>. التوصية: عرض <strong>per‑component</strong> — صفحات المحتوى <strong>Static SSR</strong> (أسرع، بلا SignalR، أمثل للزواحف)، والتفاعل (النماذج، الإدارة) <code>@rendermode="InteractiveServer"</code> على المكوّن وحده.</p>
+<h3>6.3 الصور والـ PDF</h3>
+<p>favicon + أيقونة OG (1200×630) بهوية المخطوطة. فكّر في صفحة هبوط HTML لكل إجازة بدل PDF مباشر (أقوى للـ AEO).</p>
+
+<h2 id="s7"><span class="n">7)</span>القياس والمتابعة</h2>
+<ul>
+  <li><strong>Google Search Console</strong>: تحقّق الملكية، أرسل sitemap، راقب الفهرسة.</li>
+  <li><strong>Bing Webmaster Tools</strong> (يغذّي بعض أدوات الـ AI).</li>
+  <li>تحليلات خفيفة محترمة للخصوصية (Plausible/خادم ذاتي) بدل GA الثقيل.</li>
+  <li>مراجعة سجلّات الخادم لرصد زواحف الـ AI (GPTBot/ClaudeBot).</li>
+</ul>
+
+<h2 id="s8"><span class="n">8)</span>الربط مع A3lam (Off‑page داخلي)</h2>
+<ul>
+  <li>مكوّن <code>ScholarLink</code> يُخرج روابط <code>sameAs</code>/خارجية إلى <code>/scholars/{id}</code> في A3lam.</li>
+  <li><strong>تبادل</strong>: صفحة الشيخ في A3lam تشير <code>sameAs</code> إلى هذا الموقع — سلطة موضوعية متبادلة.</li>
+</ul>
+
+<h2 id="s9"><span class="n">9)</span>خطة التنفيذ على مراحل</h2>
+
+<div class="phase">
+  <h3>المرحلة 1 — الأساس (أعلى أثر، أقل جهد)</h3>
+  <ul class="check">
+    <li><code>Site:BaseUrl</code> + <code>Site:Name</code> في appsettings.json.</li>
+    <li>مكوّن <code>Shared/Components/SeoHead.razor</code>.</li>
+    <li>استبدال <code>&lt;PageTitle&gt;</code> بـ <code>&lt;SeoHead&gt;</code> + وصف فريد في كل صفحة عامة (§3).</li>
+    <li><code>robots.txt</code> ثابت في wwwroot (§1.3).</li>
+    <li>endpoint <code>sitemap.xml</code> في Program.cs (§1.4).</li>
+    <li><code>noindex</code> على <code>/admin/*</code>.</li>
+  </ul>
+</div>
+
+<div class="phase">
+  <h3>المرحلة 2 — البيانات المنظَّمة وAI</h3>
+  <ul class="check">
+    <li><code>SeoSchema.cs</code> يولّد JSON‑LD (Person + Article + BreadcrumbList + WebSite).</li>
+    <li>تمرير JSON‑LD عبر <code>SeoHead</code> في الرئيسية والترجمة والإجازات.</li>
+    <li><code>llms.txt</code> في wwwroot (§4.1).</li>
+    <li>فقرة افتتاحية تعريفية أعلى الترجمة (§4.2).</li>
+  </ul>
+</div>
+
+<div class="phase">
+  <h3>المرحلة 3 — الأداء والصقل</h3>
+  <ul class="check">
+    <li>استضافة الخطوط ذاتيًا + preload + إزالة الحجب (§6.1).</li>
+    <li>نقل صفحات المحتوى إلى Static SSR والتفاعل per‑component (§6.2).</li>
+    <li>favicon + أيقونة OG + theme‑color.</li>
+    <li>(اختياري) FAQPage schema في الرئيسية.</li>
+  </ul>
+</div>
+
+<div class="phase">
+  <h3>المرحلة 4 — قياس وربط</h3>
+  <ul class="check">
+    <li>Search Console + Bing + sitemap مُرسَل.</li>
+    <li>تحليلات خفيفة.</li>
+    <li><code>ScholarLink</code> + <code>sameAs</code> متبادل مع A3lam.</li>
+  </ul>
+</div>
+
+<h2 id="s10"><span class="n">10)</span>محاذير (لا تفعل)</h2>
+<ul>
+  <li><span class="no">❌</span> لا تغيّر متن السيرة لأجل كلمات مفتاحية — المتن حرفيّ معتمَد (CLAUDE.md).</li>
+  <li><span class="no">❌</span> لا تُصلِح التواريخ الهجرية المشوّشة في الـ metadata؛ لا تضعها في JSON‑LD حتى تُدقَّق بشريًا.</li>
+  <li><span class="no">❌</span> لا <code>*.razor.css</code> ولا <code>style="..."</code> — الأنماط مركزية في app.css.</li>
+  <li><span class="no">❌</span> لا تُخفِ نصًّا للزواحف (cloaking) ولا تحشُ كلمات.</li>
+</ul>
+
+<footer>
+  خطة تحسين الظهور — موقع ترجمة الشيخ المحمود &middot; المصدر النصّي: <code>SEO_PLAN.md</code>
+</footer>
+
+</div>
+</body>
+</html>

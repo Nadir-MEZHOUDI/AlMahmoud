@@ -14,12 +14,13 @@
   function init() {
     dispose();
 
-    const links = Array.from(document.querySelectorAll('.toc-list .toc-link[href^="#"]'));
+    const links = Array.from(document.querySelectorAll('.toc-list .toc-link'))
+      .filter(l => l.hash);
     if (links.length === 0) return;
 
     const linkFor = new Map();
     for (const link of links) {
-      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      const id = decodeURIComponent(link.hash.slice(1));
       linkFor.set(id, link);
     }
 
@@ -51,6 +52,21 @@
     window.addEventListener('resize', handler, { passive: true });
     update();
   }
+
+  // تمرير داخل الصفحة عند النقر على رابط الفهرس — تفويض على المستند في طور
+  // الالتقاط ليصمد أمام إعادة بناء Blazor للـ DOM (الترطيب) ويسبق معالجه،
+  // فلا يُعامَل الرابط كتنقّل (التوجيه التفاعلي + FocusOnNavigate يقفز للأعلى).
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest?.('.toc-list .toc-link');
+    if (!link || !link.hash) return;
+    const id = decodeURIComponent(link.hash.slice(1));
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + encodeURIComponent(id));
+  }, true);
 
   // التحميل الأول (السكربت في نهاية الصفحة، فالـ DOM جاهز).
   init();

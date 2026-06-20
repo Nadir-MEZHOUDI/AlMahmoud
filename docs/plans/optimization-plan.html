@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>خطة تحسين الأداء — موقع الشيخ المحمود</title>
+<style>
+  :root {
+    --paper: #f7f1e6; --ink: #23170f; --brand: #5a351f; --brand-dark: #332018;
+    --gold: #c6a16b; --gold-soft: #d1b184; --line: #d9c29c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.9; font-size: 17px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 80px; }
+  header {
+    text-align: center; padding: 36px 20px; margin-bottom: 40px;
+    border: 2px solid var(--gold); border-radius: 14px;
+    background: linear-gradient(180deg, #fffaf0, var(--paper));
+  }
+  header h1 { margin: 0 0 8px; color: var(--brand-dark); font-size: 30px; }
+  header p { margin: 0; color: var(--brand); font-size: 16px; }
+  .meta { margin-top: 14px; font-size: 14px; color: #6b5640; }
+  h2 {
+    color: var(--brand-dark); font-size: 23px; margin: 44px 0 16px;
+    padding-bottom: 10px; border-bottom: 2px solid var(--line);
+  }
+  h2 .num {
+    display: inline-block; width: 34px; height: 34px; line-height: 34px;
+    text-align: center; background: var(--brand); color: #fff;
+    border-radius: 50%; font-size: 16px; margin-inline-end: 10px;
+  }
+  h3 { color: var(--brand); font-size: 18px; margin: 24px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: right; vertical-align: top; }
+  th { background: var(--brand); color: #fff; font-weight: 700; }
+  tr:nth-child(even) td { background: #fdf8ef; }
+  code {
+    background: #efe6d3; color: var(--brand-dark); padding: 2px 7px;
+    border-radius: 5px; font-family: Consolas, "Courier New", monospace;
+    font-size: 14px; direction: ltr; display: inline-block;
+  }
+  pre {
+    background: var(--brand-dark); color: #f3e9d6; padding: 16px 18px;
+    border-radius: 10px; overflow-x: auto; direction: ltr; text-align: left;
+    font-family: Consolas, monospace; font-size: 14px; line-height: 1.7;
+  }
+  .card {
+    background: #fffaf0; border: 1px solid var(--line);
+    border-radius: 12px; padding: 4px 22px; margin: 18px 0;
+  }
+  ul, ol { padding-inline-start: 22px; }
+  li { margin: 7px 0; }
+  .tag {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px;
+    border-radius: 20px; margin-inline-start: 8px; vertical-align: middle;
+  }
+  .tag-high { background: #fbe3df; color: #9b2c1e; }
+  .tag-mid { background: #fef3d6; color: #8a5a12; }
+  .tag-low { background: #e0efe0; color: #2f6b3a; }
+  .note {
+    border-inline-start: 4px solid var(--gold); background: #fcf6ea;
+    padding: 12px 18px; margin: 16px 0; border-radius: 0 8px 8px 0; font-size: 15px;
+  }
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step; position: relative; padding-inline-start: 46px;
+    margin: 14px 0; min-height: 34px;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; inset-inline-start: 0; top: 0;
+    width: 32px; height: 32px; line-height: 32px; text-align: center;
+    background: var(--gold); color: var(--brand-dark); font-weight: 700; border-radius: 50%;
+  }
+  footer { margin-top: 50px; text-align: center; color: #6b5640; font-size: 13px;
+    border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>خطة تحسين الأداء</h1>
+  <p>موقع ترجمة الشيخ العلامة المحمود بن محمد أالغ الأنصاري</p>
+  <div class="meta">Blazor Web App — .NET 10 · InteractiveServer · PostgreSQL · TailwindCSS v4</div>
+</header>
+
+<h2><span class="num">1</span>المشاكل المؤكَّدة في الكود</h2>
+<p>نتائج فحص فعلي للمشروع — لا نصائح عامة. مرتّبة حسب الأثر.</p>
+<table>
+  <thead>
+    <tr><th>#</th><th>المشكلة</th><th>الموقع</th><th>الأثر</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>كل الموقع InteractiveServer</strong> — كل صفحة تفتح دائرة SignalR، حتى السيرة الثابتة (11 فصلًا) والرئيسية والأسانيد والإجازات</td>
+      <td><code>Components/App.razor:16</code></td>
+      <td><span class="tag tag-high">حرج</span> حِمل ذاكرة/سيرفر هائل</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>تسجيل خدمة مكرَّر</strong> — <code>AsaneedContent</code> مسجّلة مرتين</td>
+      <td><code>Program.cs:18-19</code></td>
+      <td><span class="tag tag-low">سهل</span> احذف سطرًا</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>بناء Tailwind عبر <code>npx</code></strong> (يتطلب Node) رغم قرار «standalone بلا Node»؛ ومجلد <code>tools/</code> فارغ</td>
+      <td><code>AlMahmoud.Web.csproj:15-23</code></td>
+      <td><span class="tag tag-mid">متوسط</span> بطء بناء + مخالفة قرار</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>خطوط من Google CDN</strong> (Amiri / Reem Kufi) — render-blocking، وتخالف الخطوط المعتمدة (Noto Naskh / Kufi / Nastaliq)</td>
+      <td><code>Components/App.razor:8-10</code></td>
+      <td><span class="tag tag-mid">متوسط</span> تأخّر العرض + تبعية خارجية</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>لا ضغط ولا output caching</strong></td>
+      <td><code>Program.cs</code></td>
+      <td><span class="tag tag-mid">متوسط</span> نقل أبطأ</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>39MB ملفات PDF</strong> تُخدَم عبر Kestrel بلا رؤوس تخزين</td>
+      <td><code>wwwroot/files</code></td>
+      <td><span class="tag tag-mid">متوسط</span> تُحمَّل تكرارًا</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2><span class="num">2</span>المرحلة 1 — هندسة العرض <span class="tag tag-high">أكبر مكسب</span></h2>
+<div class="card">
+  <p>القاعدة في <code>CLAUDE.md</code> نفسها: «متن الترجمة حرفي لا من DB». إذن هذه الصفحات يجب أن تكون <strong>Static SSR</strong> بلا دائرة SignalR.</p>
+  <ul>
+    <li><strong>حوّل من عام إلى صريح:</strong> احذف <code>@rendermode="InteractiveServer"</code> من <code>App.razor:16</code>، واجعل كل صفحة تطلب التفاعل صراحةً.</li>
+    <li><strong>تفاعلية فقط لـ:</strong> Contact، Attest، Feedback (ReportError / Suggest)، وكل <code>Admin/*</code>. هذه أصلًا تحمل التوجيه على مستوى الصفحة.</li>
+    <li><strong>ثابتة (SSR):</strong> الرئيسية، السيرة + الفصول الـ11، الأسانيد، الإجازات، قوائم التلاميذ المعروضة.</li>
+  </ul>
+</div>
+<div class="note">
+  <strong>ملاحظة دقيقة:</strong> صفحات الإدخال تستخدم <code>[SupplyParameterFromForm]</code> (كما في <code>Contact.razor:46</code>) — هذا النمط يعمل حتى مع <strong>SSR + Enhanced Form</strong> بلا دائرة تفاعلية إطلاقًا. التوصية: انقل النماذج البسيطة إلى Static SSR مع <code>Antiforgery</code> (مفعّل أصلًا)، واترك التفاعل فقط حيث يلزم تحديث حيّ. يحذف هذا دوائر SignalR تقريبًا بالكامل.
+</div>
+<p><strong>النتيجة المتوقّعة:</strong> عرض أوّلي أسرع، استهلاك ذاكرة أقل بمراتب، وتحمّل عدد زوّار أكبر على نفس الـ VPS.</p>
+
+<h2><span class="num">3</span>المرحلة 2 — البناء والأصول</h2>
+<ol>
+  <li><strong>أصلِح Tailwind ليطابق القرار:</strong> نزّل <code>tailwindcss.exe</code> إلى <code>tools/</code>، وبدّل هدف MSBuild ليستدعيه بدل <code>npx</code>. أضِف <code>Inputs/Outputs</code> ليُبنى فقط عند تغيّر المصدر بدل كل Build.</li>
+  <li><strong>استضِف الخطوط محليًا:</strong> أنزِل ملفات <code>woff2</code> لـ Noto Naskh / Kufi / Nastaliq إلى <code>wwwroot/fonts</code>، وعرّفها عبر <code>@font-face</code> مع <code>font-display: swap</code>، واحذف روابط Google. يزيل render-blocking والتبعية الخارجية ويطابق الهوية المعتمدة.</li>
+  <li><strong>blazor.web.js:</strong> مع SSR يُحمَّل السكربت فقط للصفحات التفاعلية.</li>
+</ol>
+
+<h2><span class="num">4</span>المرحلة 3 — الضغط والتخزين المؤقّت</h2>
+<p>في <code>Program.cs</code>:</p>
+<pre>builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
+builder.Services.AddOutputCache();
+// ...
+app.UseResponseCompression();
+app.UseOutputCache();</pre>
+<ul>
+  <li><strong>OutputCache</strong> على الصفحات الثابتة (السيرة / الأسانيد / الإجازات / الرئيسية) عبر <code>[OutputCache(Duration = ...)]</code> — استجابة شبه فورية.</li>
+  <li><strong>رؤوس تخزين طويلة</strong> لـ <code>wwwroot/files</code> (الـ PDF) و<code>fonts</code>. <code>MapStaticAssets</code> يبصم <code>app.css</code> تلقائيًا — جيد.</li>
+</ul>
+
+<h2><span class="num">5</span>المرحلة 4 — البيانات (EF Core)</h2>
+<p>نمط الخدمات سليم (<code>IDbContextFactory</code>، context لكل نداء، فهارس موجودة). تحسينات صغيرة:</p>
+<ul>
+  <li><strong><code>AsNoTracking</code></strong> لكل قراءات العرض (<code>GetAcceptedAsync</code>، <code>GetPendingAsync</code>) — لا تتبّع، أسرع. <code>StudentService.cs:26-42</code></li>
+  <li>استبدل <code>FindAsync(new object[]{id})</code> بـ <code>FindAsync(id, ct)</code> الأبسط.</li>
+  <li><strong>كاش القائمة المقبولة:</strong> التلاميذ المقبولون يتغيّرون نادرًا — خزّنها في <code>IMemoryCache</code> وأبطِلها عند موافقة الشيخ. يوفّر استعلامًا في كل زيارة.</li>
+</ul>
+
+<h2><span class="num">6</span>المرحلة 5 — النشر (Kestrel + Nginx)</h2>
+<ul>
+  <li><strong>اخدم PDF عبر Nginx مباشرة</strong> (<code>location /files/</code>) بدل Kestrel — أخفّ بكثير لـ 39MB، مع <code>expires 30d</code>.</li>
+  <li>فعّل <strong>HTTP/2</strong> و<strong>Brotli</strong> في Nginx.</li>
+  <li><strong>AOT / Trimming لا يناسب Blazor Server</strong> — تجاهله؛ بدلًا منه <code>PublishReadyToRun</code> لتسريع الإقلاع.</li>
+</ul>
+
+<h2><span class="num">7</span>ترتيب التنفيذ المقترح</h2>
+<ol class="steps">
+  <li><strong>إصلاحات فورية (دقائق):</strong> حذف تسجيل <code>AsaneedContent</code> المكرّر + <code>AsNoTracking</code>.</li>
+  <li><strong>المرحلة 1</strong> (هندسة العرض) — أعلى عائد، تتطلب اختبار كل صفحة.</li>
+  <li><strong>المرحلة 2</strong> (Tailwind standalone + خطوط محلية).</li>
+  <li><strong>المرحلة 3</strong> (ضغط + caching).</li>
+  <li><strong>المرحلتان 4 و5</strong> (تحسينات EF + إعداد Nginx).</li>
+</ol>
+
+<footer>
+  أُعِدّت هذه الخطة بفحص فعلي للمشروع · 2026-06-20
+</footer>
+
+</div>
+</body>
+</html>
