@@ -94,9 +94,9 @@ public class MessageServiceTests
     [Fact]
     public async Task MarkReadAsync_TogglesReadFlag()
     {
-        var factory = TestDbContextFactory.Create();
+        var dbName = TestDbContextFactory.NewDbName();
         int id;
-        await using (var seed = TestDbContextFactory.NewContext())
+        await using (var seed = TestDbContextFactory.NewContext(dbName))
         {
             var m = new Message { Name = "X", Body = "x" };
             seed.Messages.Add(m);
@@ -104,34 +104,34 @@ public class MessageServiceTests
             id = m.Id;
         }
 
-        var sut = new MessageService(factory);
+        var sut = new MessageService(TestDbContextFactory.Create(dbName));
         await sut.MarkReadAsync(id, isRead: true);
-        await using var verify = TestDbContextFactory.NewContext();
+        await using var verify = TestDbContextFactory.NewContext(dbName);
         Assert.True((await verify.Messages.FindAsync(id))!.IsRead);
 
         await sut.MarkReadAsync(id, isRead: false);
-        await using var verify2 = TestDbContextFactory.NewContext();
+        await using var verify2 = TestDbContextFactory.NewContext(dbName);
         Assert.False((await verify2.Messages.FindAsync(id))!.IsRead);
     }
 
     [Fact]
     public async Task MarkReadAsync_OnMissingId_DoesNotThrow()
     {
-        var factory = TestDbContextFactory.Create();
-        var sut = new MessageService(factory);
+        var dbName = TestDbContextFactory.NewDbName();
+        var sut = new MessageService(TestDbContextFactory.Create(dbName));
 
         await sut.MarkReadAsync(999_999, isRead: true);
 
-        await using var verify = TestDbContextFactory.NewContext();
+        await using var verify = TestDbContextFactory.NewContext(dbName);
         Assert.Empty(verify.Messages);
     }
 
     [Fact]
     public async Task DeleteAsync_RemovesRow()
     {
-        var factory = TestDbContextFactory.Create();
+        var dbName = TestDbContextFactory.NewDbName();
         int id;
-        await using (var seed = TestDbContextFactory.NewContext())
+        await using (var seed = TestDbContextFactory.NewContext(dbName))
         {
             var m = new Message { Name = "Doomed", Body = "x" };
             seed.Messages.Add(m);
@@ -139,18 +139,17 @@ public class MessageServiceTests
             id = m.Id;
         }
 
-        var sut = new MessageService(factory);
+        var sut = new MessageService(TestDbContextFactory.Create(dbName));
         await sut.DeleteAsync(id);
 
-        await using var verify = TestDbContextFactory.NewContext();
+        await using var verify = TestDbContextFactory.NewContext(dbName);
         Assert.Null(await verify.Messages.FindAsync(id));
     }
 
     [Fact]
     public async Task DeleteAsync_OnMissingId_DoesNotThrow()
     {
-        var factory = TestDbContextFactory.Create();
-        var sut = new MessageService(factory);
+        var sut = new MessageService(TestDbContextFactory.Create(TestDbContextFactory.NewDbName()));
 
         await sut.DeleteAsync(999_999);
     }

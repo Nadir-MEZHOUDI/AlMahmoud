@@ -10,8 +10,8 @@ public class StudentServiceTests
     [Fact]
     public async Task SaveAsync_PersistsAsPendingAndCopiesAllFields()
     {
-        var factory = TestDbContextFactory.Create();
-        var sut = new StudentService(factory);
+        var dbName = TestDbContextFactory.NewDbName();
+        var sut = new StudentService(TestDbContextFactory.Create(dbName));
 
         await sut.SaveAsync(new StudentForm
         {
@@ -24,7 +24,7 @@ public class StudentServiceTests
             Notes = "ملاحظة"
         });
 
-        await using var verify = TestDbContextFactory.NewContext();
+        await using var verify = TestDbContextFactory.NewContext(dbName);
         var saved = Assert.Single(verify.Students.ToList());
         Assert.Equal("أحمد بن محمد", saved.FullName);
         Assert.Equal("تنسلمت", saved.Tribe);
@@ -40,8 +40,8 @@ public class StudentServiceTests
     [Fact]
     public async Task GetAcceptedAsync_ReturnsOnlyAcceptedOrderedByFullName()
     {
-        var factory = TestDbContextFactory.Create();
-        await using (var seed = TestDbContextFactory.NewContext())
+        var dbName = TestDbContextFactory.NewDbName();
+        await using (var seed = TestDbContextFactory.NewContext(dbName))
         {
             seed.Students.Add(new Student { FullName = "بكر", Status = ReviewStatus.Pending });
             seed.Students.Add(new Student { FullName = "أحمد", Status = ReviewStatus.Accepted });
@@ -50,7 +50,7 @@ public class StudentServiceTests
             await seed.SaveChangesAsync();
         }
 
-        var sut = new StudentService(factory);
+        var sut = new StudentService(TestDbContextFactory.Create(dbName));
         var accepted = await sut.GetAcceptedAsync();
 
         Assert.Equal(2, accepted.Count);
@@ -60,8 +60,8 @@ public class StudentServiceTests
     [Fact]
     public async Task GetPendingAsync_ReturnsOnlyPendingOrderedByCreatedDesc()
     {
-        var factory = TestDbContextFactory.Create();
-        await using (var seed = TestDbContextFactory.NewContext())
+        var dbName = TestDbContextFactory.NewDbName();
+        await using (var seed = TestDbContextFactory.NewContext(dbName))
         {
             seed.Students.Add(new Student { FullName = "First",  Status = ReviewStatus.Pending, CreatedAt = DateTimeOffset.UtcNow.AddMinutes(-30) });
             seed.Students.Add(new Student { FullName = "Last",   Status = ReviewStatus.Pending, CreatedAt = DateTimeOffset.UtcNow.AddMinutes(-1)  });
@@ -69,7 +69,7 @@ public class StudentServiceTests
             await seed.SaveChangesAsync();
         }
 
-        var sut = new StudentService(factory);
+        var sut = new StudentService(TestDbContextFactory.Create(dbName));
         var pending = await sut.GetPendingAsync();
 
         Assert.Equal(2, pending.Count);
@@ -79,9 +79,9 @@ public class StudentServiceTests
     [Fact]
     public async Task SetStatusAsync_UpdatesStatusAndReviewNote()
     {
-        var factory = TestDbContextFactory.Create();
+        var dbName = TestDbContextFactory.NewDbName();
         int id;
-        await using (var seed = TestDbContextFactory.NewContext())
+        await using (var seed = TestDbContextFactory.NewContext(dbName))
         {
             var s = new Student { FullName = "X", Status = ReviewStatus.Pending };
             seed.Students.Add(s);
@@ -89,10 +89,10 @@ public class StudentServiceTests
             id = s.Id;
         }
 
-        var sut = new StudentService(factory);
+        var sut = new StudentService(TestDbContextFactory.Create(dbName));
         await sut.SetStatusAsync(id, ReviewStatus.Accepted, "موافقة الشيخ");
 
-        await using var verify = TestDbContextFactory.NewContext();
+        await using var verify = TestDbContextFactory.NewContext(dbName);
         var s2 = await verify.Students.FindAsync(id);
         Assert.NotNull(s2);
         Assert.Equal(ReviewStatus.Accepted, s2!.Status);
@@ -102,8 +102,7 @@ public class StudentServiceTests
     [Fact]
     public async Task SetStatusAsync_OnMissingId_DoesNotThrow()
     {
-        var factory = TestDbContextFactory.Create();
-        var sut = new StudentService(factory);
+        var sut = new StudentService(TestDbContextFactory.Create(TestDbContextFactory.NewDbName()));
 
         await sut.SetStatusAsync(999_999, ReviewStatus.Rejected, "ن");
     }

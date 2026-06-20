@@ -17,7 +17,7 @@ public class IjazaSamplesTests
         {
             Assert.StartsWith("/files/", s.Path);
             Assert.DoesNotContain("..", s.Path);
-            Assert.False(Path.IsPathRooted(s.Path));
+            Assert.DoesNotContain(":\\", s.Path);
         });
     }
 
