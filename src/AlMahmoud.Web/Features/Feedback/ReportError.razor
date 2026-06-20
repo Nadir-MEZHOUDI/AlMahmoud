@@ -26,7 +26,7 @@
 
 @code {
     [SupplyParameterFromForm]
-    private FeedbackForm _form { get; set; } = default!;
+    private FeedbackForm _form { get; set; } = new();
 
     [SupplyParameterFromQuery]
     public string? Ref { get; set; }
@@ -36,10 +36,10 @@
 
     private bool _saved;
 
-    protected override void OnInitialized()
+    protected override void OnParametersSet()
     {
-        _form.SectionRef ??= Ref;
-        _form.Quote ??= Quote;
+        if (!string.IsNullOrEmpty(Ref)) _form.SectionRef ??= Ref;
+        if (!string.IsNullOrEmpty(Quote)) _form.Quote ??= Quote;
     }
 
     private async Task Save()

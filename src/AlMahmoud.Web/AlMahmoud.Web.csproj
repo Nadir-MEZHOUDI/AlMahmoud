@@ -14,9 +14,15 @@
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.0" />
   </ItemGroup>
 
-  <Target Name="BuildTailwind" BeforeTargets="Build">
-    <Exec Command="tools\tailwindcss.exe -i Styles/app.tailwind.css -o wwwroot/app.css --minify" WorkingDirectory="$(MSBuildProjectDirectory)" />
-  </Target>
+<Target Name="BuildTailwind" BeforeTargets="Build" Condition="'$(SkipTailwind)' != 'true'">
+  <Exec
+    Condition="'$(OS)' == 'Windows_NT'"
+    Command="tools\tailwindcss.exe -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
+
+  <Exec
+    Condition="'$(OS)' != 'Windows_NT'"
+    Command="tailwindcss -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
+</Target>
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
