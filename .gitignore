@@ -70,3 +70,6 @@ wwwroot/app.css
 *.[Cc]ache
 .DS_Store
 Thumbs.db
+
+src/AlMahmoud.Web/tools/tailwindcss.exe
+src/AlMahmoud.Web/tools/*.exe
