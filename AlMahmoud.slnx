@@ -8,4 +8,7 @@
     <Project Path="src/AlMahmoud.Data/AlMahmoud.Data.csproj" />
     <Project Path="src/AlMahmoud.Web/AlMahmoud.Web.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AlMahmoud.Tests/AlMahmoud.Tests.csproj" />
+  </Folder>
 </Solution>
