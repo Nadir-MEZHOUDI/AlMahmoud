@@ -1,6 +1,46 @@
 ## Build outputs
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+*.pdb
+
+## .NET / NuGet
+artifacts/
+project.fragment.lock.json
+project.lock.json
+project.assets.json
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+.config/
+dotnet-tools.json
+
+## Publish / Web
+*.pubxml
+*.pubxml.user
+*.pubproj
+*.publishproj
+PublishProfiles/
+**/[Pp]ublish/
+appsettings.*.local.json
+
+## Test results / coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.coverage
+*.coveragexml
+TestResults/
 
 ## Local SQLite database (dev)
 *.db
@@ -10,12 +50,23 @@ obj/
 ## Tailwind v4 build artifact — regenerate from Styles/app.tailwind.css
 wwwroot/app.css
 
-## IDE / OS
+## Visual Studio
 .vs/
-.vscode/
-.idea/
 *.user
+*.userosscache
+*.userprefs
 *.suo
+*.sln.docstates
+*.vsp
+*.vspx
+*.sap
+
+## Rider / VS Code
+.idea/
+.vscode/
+
+## OS / editors
 *.swp
+*.[Cc]ache
 .DS_Store
 Thumbs.db
