@@ -15,7 +15,7 @@
 <Target Name="BuildTailwind" BeforeTargets="Build" Condition="'$(SkipTailwind)' != 'true'">
   <Exec
     Condition="'$(OS)' == 'Windows_NT'"
-    Command="npx tailwindcss/cli -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
+    Command="npx @tailwindcss/cli -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
 
   <Exec
     Condition="'$(OS)' != 'Windows_NT'"

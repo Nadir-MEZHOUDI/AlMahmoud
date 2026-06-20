@@ -15,6 +15,8 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 builder.Services.AddScoped<AlMahmoud.Web.Features.Contact.MessageService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Students.StudentService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Feedback.FeedbackService>();
+builder.Services.AddScoped<AlMahmoud.Web.Features.Asaneed.AsaneedContent>();
+builder.Services.AddScoped<AlMahmoud.Web.Features.Asaneed.AsaneedContent>();
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthorization();

@@ -1,4 +1,5 @@
 @page "/asaneed"
+@inject AsaneedContent Content
 
 <PageTitle>الأسانيد — مراجع الإجازات</PageTitle>
 
@@ -11,7 +12,7 @@
       <h2 class="section-title">تراجم رجال الأسانيد وشيوخ الشيخ المحمود</h2>
     </header>
     <div class="para">
-      @((MarkupString)AsaneedContent.RenderChains())
+      @((MarkupString)Content.RenderChains())
     </div>
   </article>
 
@@ -21,7 +22,7 @@
       <h2 class="section-title">قائمة كتب الشيخ ونماذج صياغة الإجازات</h2>
     </header>
     <div class="para">
-      @((MarkupString)AsaneedContent.RenderBooks())
+      @((MarkupString)Content.RenderBooks())
     </div>
   </article>
 </div>

@@ -1,13 +1,14 @@
 using Markdig;
+using Microsoft.AspNetCore.Hosting;
 
 namespace AlMahmoud.Web.Features.Asaneed;
 
-public static class AsaneedContent
+public class AsaneedContent(IWebHostEnvironment env)
 {
-    private static readonly string ChainsPath = Path.Combine("wwwroot", "files", "asaneed_chains.md");
-    private static readonly string BooksPath = Path.Combine("wwwroot", "files", "asaneed_books.md");
+    private string ChainsPath => Path.Combine(env.WebRootPath, "files", "asaneed_chains.md");
+    private string BooksPath => Path.Combine(env.WebRootPath, "files", "asaneed_books.md");
 
-    public static string RenderChains() => Markdown.ToHtml(File.ReadAllText(ChainsPath));
+    public string RenderChains() => Markdown.ToHtml(File.ReadAllText(ChainsPath));
 
-    public static string RenderBooks() => Markdown.ToHtml(File.ReadAllText(BooksPath));
+    public string RenderBooks() => Markdown.ToHtml(File.ReadAllText(BooksPath));
 }

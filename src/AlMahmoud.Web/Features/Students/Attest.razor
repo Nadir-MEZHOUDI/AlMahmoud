@@ -52,7 +52,7 @@
 </section>
 
 @code {
-    [SupplyParameterFromForm]
+    [SupplyParameterFromForm(FormName = "StudentForm")]
     private StudentForm _form { get; set; } = new();
 
     private bool _saved;

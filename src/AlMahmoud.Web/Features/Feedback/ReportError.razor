@@ -25,7 +25,7 @@
 </section>
 
 @code {
-    [SupplyParameterFromForm]
+    [SupplyParameterFromForm(FormName = "ErrorReportForm")]
     private FeedbackForm _form { get; set; } = new();
 
     [SupplyParameterFromQuery]

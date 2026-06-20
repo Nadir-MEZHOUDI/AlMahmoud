@@ -50,6 +50,11 @@ TestResults/
 ## Tailwind v4 build artifact — regenerate from Styles/app.tailwind.css
 wwwroot/app.css
 
+## Local node_modules (Tailwind CLI resolution only — not committed)
+src/AlMahmoud.Web/node_modules/
+src/AlMahmoud.Web/package-lock.json
+src/AlMahmoud.Web/package.json
+
 ## Visual Studio
 .vs/
 *.user

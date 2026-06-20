@@ -19,23 +19,23 @@
       <DataAnnotationsValidator />
       <div class="field">
         <label class="field-label">الاسم</label>
-        <InputText class="field-input" @bind-Value="_form.Name" placeholder="اسمك الكامل" />
-        <ValidationMessage For="@(() => _form.Name)" class="field-error" />
+        <InputText class="field-input" @bind-Value="_form!.Name" placeholder="اسمك الكامل" />
+        <ValidationMessage For="@(() => _form!.Name)" class="field-error" />
       </div>
       <div class="field">
         <label class="field-label">البريد الإلكتروني (اختياري)</label>
-        <InputText class="field-input" @bind-Value="_form.Email" placeholder="your@email.com" />
-        <ValidationMessage For="@(() => _form.Email)" class="field-error" />
+        <InputText class="field-input" @bind-Value="_form!.Email" placeholder="your@email.com" />
+        <ValidationMessage For="@(() => _form!.Email)" class="field-error" />
       </div>
       <div class="field">
         <label class="field-label">الموضوع (اختياري)</label>
-        <InputText class="field-input" @bind-Value="_form.Subject" placeholder="موضوع الرسالة" />
-        <ValidationMessage For="@(() => _form.Subject)" class="field-error" />
+        <InputText class="field-input" @bind-Value="_form!.Subject" placeholder="موضوع الرسالة" />
+        <ValidationMessage For="@(() => _form!.Subject)" class="field-error" />
       </div>
       <div class="field">
         <label class="field-label">الرسالة</label>
-        <InputTextArea class="field-textarea" @bind-Value="_form.Body" placeholder="اكتب رسالتك هنا..." />
-        <ValidationMessage For="@(() => _form.Body)" class="field-error" />
+        <InputTextArea class="field-textarea" @bind-Value="_form!.Body" placeholder="اكتب رسالتك هنا..." />
+        <ValidationMessage For="@(() => _form!.Body)" class="field-error" />
       </div>
       <button type="submit" class="btn-primary">إرسال</button>
     </EditForm>
@@ -43,14 +43,21 @@
 </section>
 
 @code {
-    [SupplyParameterFromForm]
-    private ContactForm _form { get; set; } = new();
+    [SupplyParameterFromForm(FormName = "ContactForm")]
+    private ContactForm? _form { get; set; }
 
     private bool _saved;
 
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _form ??= new ContactForm();
+    }
+
     private async Task Save()
     {
-        await MessageService.SaveAsync(_form);
+        var form = _form ??= new ContactForm();
+        await MessageService.SaveAsync(form);
         _saved = true;
     }
 }

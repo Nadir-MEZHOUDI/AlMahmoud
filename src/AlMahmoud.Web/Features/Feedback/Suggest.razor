@@ -31,7 +31,7 @@
 </section>
 
 @code {
-    [SupplyParameterFromForm]
+    [SupplyParameterFromForm(FormName = "SuggestForm")]
     private FeedbackForm _form { get; set; } = new();
 
     private bool _saved;
