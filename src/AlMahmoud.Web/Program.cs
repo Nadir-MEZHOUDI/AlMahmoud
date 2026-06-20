@@ -1,12 +1,34 @@
+using System.IO.Compression;
 using AlMahmoud.Data;
 using AlMahmoud.Web.Components;
 using AlMahmoud.Web.Shared;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSingleton(AlMahmoud.Web.Shared.SiteOptions.Load(builder.Configuration));
+
+// ============ Compression + Output Caching ============
+// Compression shaves ~70% off the HTML/CSS/JS payloads; OutputCache makes
+// the static-SSR pages (Home, Biography, Asaneed, Ijazat) near-instant
+// after the first hit. Sized for the small VPS behind Nginx.
+builder.Services.AddResponseCompression(options =>
+{
+    options.EnableForHttps = true;
+    options.Providers.Add<BrotliCompressionProvider>();
+    options.Providers.Add<GzipCompressionProvider>();
+});
+builder.Services.Configure<BrotliCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Fastest);
+builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = System.IO.Compression.CompressionLevel.Fastest);
+
+builder.Services.AddOutputCache(options =>
+{
+    options.AddPolicy("StaticSsr", policy => policy.Expire(TimeSpan.FromMinutes(15)));
+});
+
+builder.Services.AddMemoryCache();
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -45,6 +67,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// ResponseCompression MUST come before UseStaticFiles so compressed bodies
+// are served for everything (static assets + Razor responses).
+app.UseResponseCompression();
+
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
@@ -53,6 +79,29 @@ app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+
+// Long-lived Cache-Control for non-fingerprinted static assets.
+// MapStaticAssets already fingerprints and caches files imported via @Assets,
+// but raw wwwroot paths (/files/*.pdf, /fonts/*.woff2) are not — they would
+// otherwise default to no-cache. The 30-day TTL is safe because these files
+// are versioned by file name (re-uploading overrides the URL).
+app.Use(async (ctx, next) =>
+{
+    if (ctx.Request.Path.StartsWithSegments("/files", StringComparison.OrdinalIgnoreCase) ||
+        ctx.Request.Path.StartsWithSegments("/fonts", StringComparison.OrdinalIgnoreCase))
+    {
+        ctx.Response.OnStarting(() =>
+        {
+            if (ctx.Response.Headers.CacheControl.Count == 0)
+                ctx.Response.Headers.CacheControl = "public, max-age=2592000, immutable";
+            return Task.CompletedTask;
+        });
+    }
+    await next();
+});
+
+app.UseOutputCache();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 
@@ -91,7 +140,7 @@ app.MapGet("/sitemap.xml", (IConfiguration cfg) =>
     sb.Append("</urlset>\n");
 
     return Results.Text(sb.ToString(), "application/xml", System.Text.Encoding.UTF8);
-});
+}).CacheOutput("StaticSsr");
 
 app.MapGet("/llms.txt", (IConfiguration cfg) =>
 {
@@ -125,7 +174,7 @@ app.MapGet("/llms.txt", (IConfiguration cfg) =>
 """;
 
     return Results.Text(md, "text/plain; charset=utf-8", System.Text.Encoding.UTF8);
-});
+}).CacheOutput("StaticSsr");
 // ============ /SEO Endpoints ============
 
 using (var scope = app.Services.CreateScope())

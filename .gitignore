@@ -55,6 +55,9 @@ src/AlMahmoud.Web/node_modules/
 src/AlMahmoud.Web/package-lock.json
 src/AlMahmoud.Web/package.json
 
+## Self-hosted web fonts (woff2) — regenerate with scripts/download-fonts.ps1
+src/AlMahmoud.Web/wwwroot/fonts/
+
 ## Visual Studio
 .vs/
 *.user

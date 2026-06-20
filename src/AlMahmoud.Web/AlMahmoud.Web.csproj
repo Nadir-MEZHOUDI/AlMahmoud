@@ -1,5 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <TieredCompilation>true</TieredCompilation>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\AlMahmoud.Data\AlMahmoud.Data.csproj" />
   </ItemGroup>
@@ -12,21 +22,30 @@
     <PackageReference Include="Markdig" Version="0.40.*" />
   </ItemGroup>
 
-<Target Name="BuildTailwind" BeforeTargets="Build" Condition="'$(SkipTailwind)' != 'true'">
-  <Exec
-    Condition="'$(OS)' == 'Windows_NT'"
-    Command="npx @tailwindcss/cli -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
+  <!-- ============ Tailwind v4 build ============
+       Sources:    Styles/app.tailwind.css + any .razor under Features/, Shared/, Components/.
+       Output:     wwwroot/app.css (fingerprinted by MapStaticAssets).
+       Behavior:   Only rebuilds when a tracked source changes (Inputs/Outputs).
+                   Skip with `dotnet build /p:SkipTailwind=true`.
+       Note:       Docker builds use the standalone binary fetched in Dockerfile
+                   (no Node in the image). Local Windows dev uses npx @tailwindcss/cli
+                   which the repo already vendors under src/AlMahmoud.Web/node_modules/. -->
+  <Target Name="BuildTailwind"
+          BeforeTargets="Build"
+          Inputs="Styles/app.tailwind.css;$(MSBuildThisFileDirectory)Features/**/*.razor;$(MSBuildThisFileDirectory)Shared/**/*.razor;$(MSBuildThisFileDirectory)Components/**/*.razor"
+          Outputs="wwwroot/app.css"
+          Condition="'$(SkipTailwind)' != 'true'">
+    <PropertyGroup>
+      <TailwindWorkingDir>$(MSBuildThisFileDirectory)</TailwindWorkingDir>
+    </PropertyGroup>
 
-  <Exec
-    Condition="'$(OS)' != 'Windows_NT'"
-    Command="tailwindcss -i Styles/app.tailwind.css -o wwwroot/app.css --minify" />
-</Target>
+    <Exec Condition="'$(OS)' != 'Windows_NT'"
+          Command="tailwindcss -i Styles/app.tailwind.css -o wwwroot/app.css --minify"
+          WorkingDirectory="$(TailwindWorkingDir)" />
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
-  </PropertyGroup>
+    <Exec Condition="'$(OS)' == 'Windows_NT'"
+          Command="npx @tailwindcss/cli -i Styles/app.tailwind.css -o wwwroot/app.css --minify"
+          WorkingDirectory="$(TailwindWorkingDir)" />
+  </Target>
 
 </Project>

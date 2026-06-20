@@ -1,5 +1,6 @@
 @page "/biography"
 @using AlMahmoud.Web.Features.Biography.Sections
+@attribute [Microsoft.AspNetCore.OutputCaching.OutputCacheAttribute(PolicyName = "StaticSsr")]
 @inject IConfiguration Config
 
 @{

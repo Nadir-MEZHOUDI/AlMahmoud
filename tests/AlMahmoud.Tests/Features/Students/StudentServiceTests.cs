@@ -2,16 +2,20 @@ using AlMahmoud.Data.Entities;
 using AlMahmoud.Tests.Helpers;
 using AlMahmoud.Web.Features.Students;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace AlMahmoud.Tests.Features.Students;
 
 public class StudentServiceTests
 {
+    private static StudentService NewSut(string dbName) =>
+        new(TestDbContextFactory.Create(dbName), new MemoryCache(new MemoryCacheOptions()));
+
     [Fact]
     public async Task SaveAsync_PersistsAsPendingAndCopiesAllFields()
     {
         var dbName = TestDbContextFactory.NewDbName();
-        var sut = new StudentService(TestDbContextFactory.Create(dbName));
+        var sut = NewSut(dbName);
 
         await sut.SaveAsync(new StudentForm
         {
@@ -50,7 +54,7 @@ public class StudentServiceTests
             await seed.SaveChangesAsync();
         }
 
-        var sut = new StudentService(TestDbContextFactory.Create(dbName));
+        var sut = NewSut(dbName);
         var accepted = await sut.GetAcceptedAsync();
 
         Assert.Equal(2, accepted.Count);
@@ -69,7 +73,7 @@ public class StudentServiceTests
             await seed.SaveChangesAsync();
         }
 
-        var sut = new StudentService(TestDbContextFactory.Create(dbName));
+        var sut = NewSut(dbName);
         var pending = await sut.GetPendingAsync();
 
         Assert.Equal(2, pending.Count);
@@ -89,7 +93,7 @@ public class StudentServiceTests
             id = s.Id;
         }
 
-        var sut = new StudentService(TestDbContextFactory.Create(dbName));
+        var sut = NewSut(dbName);
         await sut.SetStatusAsync(id, ReviewStatus.Accepted, "موافقة الشيخ");
 
         await using var verify = TestDbContextFactory.NewContext(dbName);
@@ -102,7 +106,7 @@ public class StudentServiceTests
     [Fact]
     public async Task SetStatusAsync_OnMissingId_DoesNotThrow()
     {
-        var sut = new StudentService(TestDbContextFactory.Create(TestDbContextFactory.NewDbName()));
+        var sut = NewSut(TestDbContextFactory.NewDbName());
 
         await sut.SetStatusAsync(999_999, ReviewStatus.Rejected, "ن");
     }

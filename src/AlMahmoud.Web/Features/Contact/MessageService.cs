@@ -23,6 +23,7 @@ public class MessageService(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
         return await db.Messages
+            .AsNoTracking()
             .Where(m => !m.IsRead)
             .OrderByDescending(m => m.CreatedAt)
             .ToListAsync(ct);
@@ -32,6 +33,7 @@ public class MessageService(IDbContextFactory<AppDbContext> factory)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
         return await db.Messages
+            .AsNoTracking()
             .OrderByDescending(m => m.CreatedAt)
             .ToListAsync(ct);
     }
@@ -39,7 +41,7 @@ public class MessageService(IDbContextFactory<AppDbContext> factory)
     public async Task MarkReadAsync(int id, bool isRead, CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var message = await db.Messages.FindAsync(new object[] { id }, ct);
+        var message = await db.Messages.FindAsync(id, ct);
         if (message is not null)
         {
             message.IsRead = isRead;
@@ -50,7 +52,7 @@ public class MessageService(IDbContextFactory<AppDbContext> factory)
     public async Task DeleteAsync(int id, CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var message = await db.Messages.FindAsync(new object[] { id }, ct);
+        var message = await db.Messages.FindAsync(id, ct);
         if (message is not null)
         {
             db.Messages.Remove(message);

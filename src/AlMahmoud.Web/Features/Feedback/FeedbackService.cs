@@ -25,7 +25,7 @@ public class FeedbackService(IDbContextFactory<AppDbContext> factory)
     public async Task<IReadOnlyList<Data.Entities.Feedback>> GetByTypeAsync(FeedbackType? type = null, ReviewStatus? status = null, CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var query = db.Feedbacks.AsQueryable();
+        var query = db.Feedbacks.AsNoTracking();
         if (type.HasValue)
             query = query.Where(f => f.Type == type.Value);
         if (status.HasValue)
@@ -38,7 +38,7 @@ public class FeedbackService(IDbContextFactory<AppDbContext> factory)
     public async Task SetStatusAsync(int id, ReviewStatus status, string? adminNotes, CancellationToken ct = default)
     {
         await using var db = await factory.CreateDbContextAsync(ct);
-        var feedback = await db.Feedbacks.FindAsync(new object[] { id }, ct);
+        var feedback = await db.Feedbacks.FindAsync(id, ct);
         if (feedback is not null)
         {
             feedback.Status = status;
