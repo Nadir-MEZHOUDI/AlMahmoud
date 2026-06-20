@@ -1,6 +1,7 @@
 @page "/admin/feedback"
 @layout AdminLayout
 @attribute [Authorize(Roles = "Admin")]
+@rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
 
 <PageTitle>الملاحظات والإفادات</PageTitle>

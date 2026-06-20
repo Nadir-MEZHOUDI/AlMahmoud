@@ -1,6 +1,7 @@
 @page "/admin/students"
 @layout AdminLayout
 @attribute [Authorize(Roles = "Admin")]
+@rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Students.StudentService StudentService
 
 <PageTitle>طلبات التلاميذ</PageTitle>

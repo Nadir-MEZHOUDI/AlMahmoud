@@ -1,7 +1,19 @@
 @page "/asaneed"
 @inject AsaneedContent Content
+@inject IConfiguration Config
 
-<PageTitle>الأسانيد — مراجع الإجازات</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "أسانيد الشيخ المحمود وإجازاته", "مراجع أسانيد الشيخ المحمود الأنصاري في القراءات ورواية الحديث، وإجازاته العلمية وتراجم مشايخه.", "/asaneed"),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("الأسانيد", "/asaneed")));
+}
+
+<SeoHead
+    Title="أسانيد الشيخ المحمود وإجازاته"
+    Description="مراجع أسانيد الشيخ المحمود الأنصاري في القراءات ورواية الحديث، وإجازاته العلمية وتراجم مشايخه."
+    CanonicalPath="/asaneed"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="الأسانيد" Subtitle="تراجم رجال الأسانيد وشيوخ الشيخ المحمود، وكتبه ونماذج صياغة الإجازات" />
 

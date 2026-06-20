@@ -1,7 +1,19 @@
 @page "/students"
 @inject AlMahmoud.Web.Features.Students.StudentService StudentService
+@inject IConfiguration Config
 
-<PageTitle>التلاميذ</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "تلاميذ الشيخ المحمود — من أثبت تلقّيه", "قائمة من أثبت تلقّيه عن الشيخ المحمود واعتُمد اسمه بعد المراجعة، توثيقًا للإسناد.", "/students"),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("التلاميذ", "/students")));
+}
+
+<SeoHead
+    Title="تلاميذ الشيخ المحمود — من أثبت تلقّيه"
+    Description="قائمة من أثبت تلقّيه عن الشيخ المحمود واعتُمد اسمه بعد المراجعة، توثيقًا للإسناد."
+    CanonicalPath="/students"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="التلاميذ" Subtitle="من أثبت تلقّيه عن الشيخ واعتمد اسمه" />
 

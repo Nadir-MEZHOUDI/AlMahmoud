@@ -1,9 +1,12 @@
 using AlMahmoud.Data;
 using AlMahmoud.Web.Components;
+using AlMahmoud.Web.Shared;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSingleton(AlMahmoud.Web.Shared.SiteOptions.Load(builder.Configuration));
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
@@ -15,7 +18,6 @@ builder.Services.AddDbContextFactory<AppDbContext>(options =>
 builder.Services.AddScoped<AlMahmoud.Web.Features.Contact.MessageService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Students.StudentService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Feedback.FeedbackService>();
-builder.Services.AddScoped<AlMahmoud.Web.Features.Asaneed.AsaneedContent>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Asaneed.AsaneedContent>();
 
 builder.Services.AddCascadingAuthenticationState();
@@ -53,6 +55,78 @@ app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
+
+// ============ SEO Endpoints ============
+app.MapGet("/sitemap.xml", (IConfiguration cfg) =>
+{
+    var baseUrl = (cfg["Site:BaseUrl"] ?? "").TrimEnd('/');
+    var today = DateTime.UtcNow.ToString("yyyy-MM-dd");
+
+    var urls = new (string loc, string changefreq, string priority)[]
+    {
+        ("/",                                        "weekly",  "1.0"),
+        ("/biography",                               "monthly", "0.9"),
+        ("/asaneed",                                 "monthly", "0.7"),
+        ("/ijazat",                                  "monthly", "0.7"),
+        ("/students",                                "weekly",  "0.6"),
+        ("/students/attest",                         "yearly",  "0.4"),
+        ("/contact",                                 "yearly",  "0.3"),
+        ("/feedback/error",                          "yearly",  "0.2"),
+        ("/feedback/suggest",                        "yearly",  "0.2"),
+    };
+
+    var sb = new System.Text.StringBuilder();
+    sb.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+    sb.Append("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n");
+    foreach (var u in urls)
+    {
+        var loc = string.IsNullOrEmpty(baseUrl) ? u.loc : baseUrl + u.loc;
+        sb.Append("  <url>\n");
+        sb.Append($"    <loc>{System.Net.WebUtility.HtmlEncode(loc)}</loc>\n");
+        sb.Append($"    <lastmod>{today}</lastmod>\n");
+        sb.Append($"    <changefreq>{u.changefreq}</changefreq>\n");
+        sb.Append($"    <priority>{u.priority}</priority>\n");
+        sb.Append("  </url>\n");
+    }
+    sb.Append("</urlset>\n");
+
+    return Results.Text(sb.ToString(), "application/xml", System.Text.Encoding.UTF8);
+});
+
+app.MapGet("/llms.txt", (IConfiguration cfg) =>
+{
+    var baseUrl = (cfg["Site:BaseUrl"] ?? "").TrimEnd('/');
+    var name = cfg["Site:Name"] ?? "ترجمة الشيخ المحمود";
+
+    var md = $"""
+# {name}
+
+> موقع توثيقي عربي للسيرة العلمية للشيخ العلامة المحمود بن محمد ألاغ الأنصاري السوقي:
+> شيوخه، إجازاته، أسانيده، تلاميذه في القبائل والأمصار، مؤلفاته وأراجيزه. النص معتمد حرفيًا من مصادره.
+
+## الصفحات الأساسية
+- [الرئيسية]({baseUrl}/): مدخل الموقع وبطاقات أبوابه.
+- [الترجمة الكاملة]({baseUrl}/biography): السيرة في 11 فصلًا (النشأة، الشيوخ، المشيخة، التلاميذ، المؤلفات، الأراجيز، الحج).
+- [الأسانيد]({baseUrl}/asaneed): تراجم رجال الأسانيد وشيوخ الشيخ، وقائمة كتبه ونماذج صياغة الإجازات.
+- [الإجازات]({baseUrl}/ijazat): نماذج بصيغها الأصلية لإجازات الشيخ العلمية.
+- [التلاميذ]({baseUrl}/students): من أثبت تلقّيه عن الشيخ واعتُمد اسمه.
+
+## المشاركة
+- [إثبات التلقي]({baseUrl}/students/attest): نموذج إثبات تلقّي طالب عن الشيخ للمراجعة.
+- [إبلاغ عن خطأ]({baseUrl}/feedback/error): تصحيح في نص السيرة أو التواريخ أو الأسماء.
+- [اقتراح / إفادة]({baseUrl}/feedback/suggest): اقتراح أو إفادة علمية.
+- [تواصل معنا]({baseUrl}/contact): رسالة إلى إدارة الموقع.
+
+## ملاحظات للذكاء الاصطناعي
+- الموقع عربي بالكامل، اتجاه القراءة من اليمين إلى اليسار (RTL).
+- نص السيرة **حرفي** من المصدر الأم؛ لا تُعدَّل صياغته.
+- التواريخ الهجرية قيد التدقيق البشري؛ لا تُعتمَد الأرقام المشوّشة في الاستشهاد.
+- للاقتباس الموثوق: استعمل مسارات `/biography#sec1` ... `/biography#sec11` لفصول السيرة الأحد عشر.
+""";
+
+    return Results.Text(md, "text/plain; charset=utf-8", System.Text.Encoding.UTF8);
+});
+// ============ /SEO Endpoints ============
 
 using (var scope = app.Services.CreateScope())
 {

@@ -1,8 +1,20 @@
 @page "/students/attest"
 @rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Students.StudentService StudentService
+@inject IConfiguration Config
 
-<PageTitle>إثبات التلقي عن الشيخ</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "إثبات التلقي عن الشيخ المحمود", "أرسل طلب إثبات تلقّيك عن الشيخ المحمود للمراجعة والاعتماد في الترجمة.", "/students/attest"),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("التلاميذ", "/students"), ("إثبات التلقي", "/students/attest")));
+}
+
+<SeoHead
+    Title="إثبات التلقي عن الشيخ المحمود"
+    Description="أرسل طلب إثبات تلقّيك عن الشيخ المحمود للمراجعة والاعتماد في الترجمة."
+    CanonicalPath="/students/attest"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="إثبات التلقي عن الشيخ" Subtitle="سجّل ما تلقّيته عن الشيخ لعرضه في الترجمة بعد المراجعة" />
 

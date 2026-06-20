@@ -1,6 +1,12 @@
 @inherits LayoutComponentBase
 @attribute [Authorize(Roles = "Admin")]
 
+<HeadContent>
+    <meta name="robots" content="noindex,nofollow" />
+</HeadContent>
+
+<PageTitle>لوحة الإدارة</PageTitle>
+
 <NavMenu />
 <main class="container-page py-8 min-h-[70vh]">
     <div class="grid lg:grid-cols-[220px_1fr] gap-8">

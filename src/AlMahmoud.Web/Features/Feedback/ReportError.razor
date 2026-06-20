@@ -2,8 +2,19 @@
 @rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
 @inject NavigationManager Navigation
+@inject IConfiguration Config
 
-<PageTitle>إبلاغ عن خطأ</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("إبلاغ عن خطأ", "/feedback/error"));
+}
+
+<SeoHead
+    Title="إبلاغ عن خطأ في ترجمة الشيخ المحمود"
+    Description="ساعدنا في تصحيح السيرة والتواريخ والأسماء — أبلغ عن خطأ في أي فصل من فصول الترجمة."
+    CanonicalPath="/feedback/error"
+    NoIndex="true"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="إبلاغ عن خطأ" Subtitle="ساعدنا في تصحيح السيرة والتواريخ والأسماء" />
 

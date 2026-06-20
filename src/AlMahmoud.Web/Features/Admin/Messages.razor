@@ -1,6 +1,7 @@
 @page "/admin/messages"
 @layout AdminLayout
 @attribute [Authorize(Roles = "Admin")]
+@rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Contact.MessageService MessageService
 
 <PageTitle>الرسائل</PageTitle>

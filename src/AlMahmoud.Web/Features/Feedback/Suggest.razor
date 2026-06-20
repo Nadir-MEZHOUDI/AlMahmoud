@@ -1,8 +1,19 @@
 @page "/feedback/suggest"
 @rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Feedback.FeedbackService FeedbackService
+@inject IConfiguration Config
 
-<PageTitle>اقتراح / إفادة</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("اقتراح / إفادة", "/feedback/suggest"));
+}
+
+<SeoHead
+    Title="اقتراح أو إفادة — موقع ترجمة الشيخ المحمود"
+    Description="شاركنا اقتراحًا لتحسين الموقع، أو إفادة علمية تضاف للترجمة بعد المراجعة."
+    CanonicalPath="/feedback/suggest"
+    NoIndex="true"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="اقتراح / إفادة" Subtitle="شاركنا اقتراحًا لتحسين الموقع، أو إفادة علمية تضاف للترجمة" />
 

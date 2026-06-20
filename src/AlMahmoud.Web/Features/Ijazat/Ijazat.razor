@@ -1,6 +1,20 @@
 @page "/ijazat"
+@inject IConfiguration Config
 
-<PageTitle>نماذج الإجازات</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var items = IjazaSamples.All.Select(i => (i.Title, site.Url(i.Path), i.SizeLabel, "application/pdf"));
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "إجازات الشيخ المحمود العلمية", "نماذج وصور من إجازات الشيخ المحمود في القراءات العشر ورواية الحديث والفقه، بصيغها الأصلية.", "/ijazat"),
+        AlMahmoud.Web.Shared.SeoSchema.Collection(site.BaseUrl, "إجازات الشيخ المحمود العلمية", "نماذج بصيغها الأصلية لإجازات الشيخ في القراءات العشر ورواية الحديث والفقه.", items),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("الإجازات", "/ijazat")));
+}
+
+<SeoHead
+    Title="إجازات الشيخ المحمود العلمية"
+    Description="نماذج وصور من إجازات الشيخ المحمود في القراءات العشر ورواية الحديث والفقه، بصيغها الأصلية."
+    CanonicalPath="/ijazat"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="نماذج الإجازات" Subtitle="صور ونماذج مرجعية لصيغ الإجازات" />
 

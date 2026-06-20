@@ -8,3 +8,6 @@
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>
 </Router>
+
+@* الصفحات التي تحتاج تفاعلًا تُعلِن @rendermode="InteractiveServer" على المكوّن نفسه؛
+   الباقي يبقى Static SSR (أسرع، بلا SignalR، أمثل للزواحف وللـ AI). *@

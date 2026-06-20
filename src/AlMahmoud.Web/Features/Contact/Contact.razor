@@ -1,8 +1,20 @@
 @page "/contact"
 @rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Contact.MessageService MessageService
+@inject IConfiguration Config
 
-<PageTitle>تواصل معنا</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "تواصل مع موقع ترجمة الشيخ المحمود", "راسلنا لأي استفسار أو ملاحظة أو تصويب حول ترجمة الشيخ المحمود الأنصاري.", "/contact"),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("تواصل معنا", "/contact")));
+}
+
+<SeoHead
+    Title="تواصل مع موقع ترجمة الشيخ المحمود"
+    Description="راسلنا لأي استفسار أو ملاحظة أو تصويب حول ترجمة الشيخ المحمود الأنصاري."
+    CanonicalPath="/contact"
+    JsonLd="@jsonLd" />
 
 <PageHero Title="تواصل معنا" Subtitle="راسلنا لأي استفسار، ملاحظة، أو اقتراح" />
 

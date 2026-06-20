@@ -1,7 +1,22 @@
 @page "/"
 @using AlMahmoud.Web.Features.Biography
+@inject IConfiguration Config
 
-<PageTitle>ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري</PageTitle>
+@{
+    var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
+    var personDesc = "عالم سوقيّ أنصاري، مسند مقرئ، له شيوخ وإجازات وتلاميذ في القبائل والأمصار ومؤلفات وأراجيز.";
+    var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
+        AlMahmoud.Web.Shared.SeoSchema.Website(site.BaseUrl, site.Name, site.Description, site.Locale),
+        AlMahmoud.Web.Shared.SeoSchema.Person(site.BaseUrl, site.A3lamBaseUrl, site.A3lamScholarId, personDesc),
+        AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/")));
+}
+
+<SeoHead
+    Title="ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري"
+    Description="سيرة علمية موثّقة للشيخ العلامة المحمود بن محمد ألاغ الأنصاري السوقي: نشأته وشيوخه وإجازاته وأسانيـده وتلاميذه في القبائل والأمصار ومؤلفاته وأراجيزه، منقولة من مصادرها معتمدًا نصّها حرفيًا."
+    OgType="website"
+    CanonicalPath="/"
+    JsonLd="@jsonLd" />
 
 <section class="grid lg:grid-cols-[1.4fr_.9fr] gap-10 items-center py-8 md:py-12">
   <div>
