@@ -64,8 +64,10 @@
 </section>
 
 @code {
+#pragma warning disable BL0008
     [SupplyParameterFromForm(FormName = "StudentForm")]
     private StudentForm _form { get; set; } = new();
+#pragma warning restore BL0008
 
     private bool _saved;
 

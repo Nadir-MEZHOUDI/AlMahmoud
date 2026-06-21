@@ -36,8 +36,10 @@
 </section>
 
 @code {
+#pragma warning disable BL0008
     [SupplyParameterFromForm(FormName = "ErrorReportForm")]
     private FeedbackForm _form { get; set; } = new();
+#pragma warning restore BL0008
 
     [SupplyParameterFromQuery]
     public string? Ref { get; set; }

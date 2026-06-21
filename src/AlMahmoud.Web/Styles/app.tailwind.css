@@ -77,8 +77,8 @@
   --color-line:        #e5ddcd;
 
   --font-naskh:    "Noto Naskh Arabic", serif;      /* المتن */
-  --font-kufi:     "Noto Kufi Arabic", sans-serif;  /* العناوين والاسم */
-  --font-noto:     "Noto Kufi Arabic", sans-serif;  /* واجهة التنقّل */
+  --font-kufi:     "Reem Kufi", "Noto Kufi Arabic", sans-serif;  /* العناوين والاسم */
+  --font-noto:     "Reem Kufi", "Noto Kufi Arabic", sans-serif;  /* واجهة التنقّل */
   --font-nastaliq: "Noto Nastaliq Urdu", serif;     /* الزخرفة والشعر */
 
   --radius-card: 16px;
