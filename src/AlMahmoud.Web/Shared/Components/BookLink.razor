@@ -1,0 +1,10 @@
+@* رابط كتاب — يشير لاحقًا إلى تعريفه.
+   الرابط فارغ "#" حتى إدخال المعرّف؛ النص حرفيّ من السيرة. *@
+<a href="@Href" class="book-link">@ChildContent</a>
+
+@code {
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+    [Parameter] public string? Id { get; set; }
+
+    private string Href => string.IsNullOrWhiteSpace(Id) ? "#" : $"/books/{Id}";
+}

@@ -1,0 +1,10 @@
+@* رابط عَلَم — يشير لاحقًا إلى ترجمته في موسوعة A3lam (/scholars/{Id}).
+   الرابط فارغ "#" حتى إدخال المعرّف؛ النص حرفيّ من السيرة. *@
+<a href="@Href" class="scholar-link">@ChildContent</a>
+
+@code {
+    [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
+    [Parameter] public string? Id { get; set; }
+
+    private string Href => string.IsNullOrWhiteSpace(Id) ? "#" : $"/scholars/{Id}";
+}
