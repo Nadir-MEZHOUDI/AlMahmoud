@@ -62,7 +62,7 @@ Do not alter proper names or dates on your own initiative; do not rephrase a sch
 ## Design tokens (manuscript palette)
 
 `paper #f7f1e6` · `ink #23170f` · `brand #5a351f` · `brand-dark #332018` · `gold #c6a16b` · `gold-soft #d1b184` · `line #d9c29c`
-Fonts: **Noto Naskh Arabic** (body) · **Noto Kufi Arabic** (headings) · **Noto Nastaliq Urdu** (decorative). RTL is set in `App.razor` (`<html lang="ar" dir="rtl">`) and `@layer base`.
+Fonts: **Noto Sans Arabic** (body) · **Reem Kufi** (headings). Both loaded from Google Fonts CDN via `<link>` in `App.razor` (no self-hosted woff2). RTL is set in `App.razor` (`<html lang="ar" dir="rtl">`) and `@layer base`.
 
 ## Deployment
 

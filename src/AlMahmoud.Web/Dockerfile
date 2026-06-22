@@ -21,22 +21,6 @@ RUN dotnet restore "src/AlMahmoud.Web/AlMahmoud.Web.csproj"
 COPY . .
 
 WORKDIR "/src/src/AlMahmoud.Web"
-# Self-hosted Noto Arabic woff2 fonts. Mirrors scripts/download-fonts.ps1 but
-# uses curl + bash (no PowerShell in this image). Files are git-ignored.
-RUN mkdir -p wwwroot/fonts \
- && for prefix in NotoNaskhArabic NotoKufiArabic NotoNastaliqUrdu; do \
-        css=$(curl -sL -A "Mozilla/5.0" "https://fonts.googleapis.com/css2?family=${prefix}:wght@400..700&display=swap"); \
-        echo "$css" | awk 'BEGIN{RS="}"} /format\("woff2"\)/ {print}' \
-            | grep -oE '/\* [a-z-]+ \*/[^{]*url\((https://fonts\.gstatic\.com/[^)]+)\)' \
-            | while read -r block; do \
-                subset=$(echo "$block" | grep -oE '/\* [a-z-]+ \*/' | head -1 | tr -d '/* '); \
-                url=$(echo "$block" | grep -oE 'https://fonts\.gstatic\.com/[^)]+'); \
-                case "$subset" in arabic|latin) \
-                    curl -sL "$url" -o "wwwroot/fonts/${prefix}-${subset}.woff2"; \
-                    echo "  fetched $prefix-$subset.woff2";; \
-                esac; \
-            done; \
-    done
 
 # Compile Tailwind v4 BEFORE dotnet publish so wwwroot/app.css is in the output.
 RUN tailwindcss \

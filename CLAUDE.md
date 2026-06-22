@@ -74,7 +74,7 @@ dotnet ef database update     --project src/AlMahmoud.Data --startup-project src
 ## نظام الألوان (لوحة المخطوطة)
 
 `paper #f7f1e6` · `ink #23170f` · `brand #5a351f` · `brand-dark #332018` · `gold #c6a16b` · `gold-soft #d1b184` · `line #d9c29c`
-الخطوط: **Noto Naskh Arabic** (المتن) · **Noto Kufi Arabic** (العناوين) · **Noto Nastaliq Urdu** (زخرفي).
+الخطوط: **Noto Sans Arabic** (المتن) · **Reem Kufi** (العناوين). تُحمَّل من Google Fonts CDN عبر `<link>` في `App.razor`.
 
 ## تنبيه المحتوى — مهم
 

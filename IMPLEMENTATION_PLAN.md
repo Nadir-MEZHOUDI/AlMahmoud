@@ -230,9 +230,8 @@ dotnet ef database update `
   --color-line:        #d9c29c;
 
   /* الخطوط */
-  --font-naskh:    "Noto Naskh Arabic", serif;
-  --font-kufi:     "Noto Kufi Arabic", sans-serif;
-  --font-nastaliq: "Noto Nastaliq Urdu", serif;
+  --font-naskh:    "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;
+  --font-kufi:     "Reem Kufi", "Noto Kufi Arabic", sans-serif;
 
   /* أنصاف أقطار */
   --radius-card: 14px;
