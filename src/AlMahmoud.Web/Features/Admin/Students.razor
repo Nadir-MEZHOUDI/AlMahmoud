@@ -50,7 +50,7 @@
                         @if (s.Status == ReviewStatus.Pending)
                         {
                             <div class="field mb-0">
-                                <InputTextArea class="field-textarea" @bind-Value="_notes[s.Id]" placeholder="ملاحظة الشيخ (سبب القبول/الرفض)" />
+                                <textarea class="field-textarea" @bind="_notes[s.Id]" placeholder="ملاحظة الشيخ (سبب القبول/الرفض)" aria-label="ملاحظة الشيخ (سبب القبول/الرفض)"></textarea>
                             </div>
                             <div class="flex gap-2">
                                 <button class="btn-primary text-xs py-1 px-3" @onclick="() => SetStatus(s.Id, ReviewStatus.Accepted)">قبول</button>
