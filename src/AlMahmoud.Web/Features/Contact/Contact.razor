@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @inject AlMahmoud.Web.Features.Contact.MessageService MessageService
 @inject IConfiguration Config
+@inject Microsoft.AspNetCore.DataProtection.IDataProtectionProvider DataProtection
 
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
@@ -47,8 +48,13 @@
       <div class="field">
         <label class="field-label">الرسالة</label>
         <InputTextArea class="field-textarea" @bind-Value="_form!.Body" placeholder="اكتب رسالتك هنا..." />
+        <p class="text-xs text-ink-soft">نرجو كتابة الرسالة بالعربية؛ فالرسائل التي لا نصّ عربيًّا فيها قد تُصنَّف مزعجة.</p>
         <ValidationMessage For="@(() => _form!.Body)" class="field-error" />
       </div>
+      <div class="hp-field" aria-hidden="true">
+        <label>Website <InputText @bind-Value="_form!.Website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <input type="hidden" name="_form.Stamp" value="@_form!.Stamp" />
       <button type="submit" class="btn-primary">إرسال</button>
     </EditForm>
   }
@@ -64,12 +70,27 @@
     {
         base.OnInitialized();
         _form ??= new ContactForm();
+        _form.Stamp ??= Protector.Protect(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds().ToString());
+    }
+
+    private Microsoft.AspNetCore.DataProtection.IDataProtector Protector => DataProtection.CreateProtector("ContactForm.Stamp");
+
+    private TimeSpan? FillTime(string? stamp)
+    {
+        try
+        {
+            return DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeMilliseconds(long.Parse(Protector.Unprotect(stamp ?? "")));
+        }
+        catch (Exception e) when (e is System.Security.Cryptography.CryptographicException or FormatException)
+        {
+            return null;
+        }
     }
 
     private async Task Save()
     {
         var form = _form ??= new ContactForm();
-        await MessageService.SaveAsync(form);
+        await MessageService.SaveAsync(form, SpamFilter.Check(form, FillTime(form.Stamp)));
         _saved = true;
     }
 }

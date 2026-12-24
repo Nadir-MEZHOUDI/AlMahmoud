@@ -2,6 +2,7 @@ using System.IO.Compression;
 using AlMahmoud.Data;
 using AlMahmoud.Web.Components;
 using AlMahmoud.Web.Shared;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.EntityFrameworkCore;
@@ -30,6 +31,14 @@ builder.Services.AddOutputCache(options =>
 });
 
 builder.Services.AddMemoryCache();
+
+// The compose file mounts a volume here; without it every deploy signs the admin out
+// and invalidates forms that are already open.
+var keysDir = Path.Combine(builder.Environment.ContentRootPath, "dpkeys");
+if (Directory.Exists(keysDir))
+    builder.Services.AddDataProtection()
+        .SetApplicationName("AlMahmoud.Web")
+        .PersistKeysToFileSystem(new DirectoryInfo(keysDir));
 
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();

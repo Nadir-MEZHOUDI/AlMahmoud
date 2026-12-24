@@ -6,6 +6,14 @@ namespace AlMahmoud.Tests.Features.Contact;
 public class ContactFormValidationTests
 {
     [Fact]
+    public void BlankEmail_IsTreatedAsMissing()
+    {
+        var form = new ContactForm { Name = "زائر", Email = "", Body = "السلام عليكم" };
+        Assert.Null(form.Email);
+        Assert.Empty(Validate(form));
+    }
+
+    [Fact]
     public void Valid_Passes()
     {
         var form = new ContactForm { Name = "سامي", Email = "a@b.c", Body = "نص" };

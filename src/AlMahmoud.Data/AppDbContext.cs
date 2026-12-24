@@ -20,6 +20,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
             e.Property(x => x.Name).HasMaxLength(200).IsRequired();
             e.Property(x => x.Email).HasMaxLength(200);
             e.Property(x => x.Subject).HasMaxLength(300);
+            e.Property(x => x.SpamReason).HasMaxLength(60);
             e.HasIndex(x => x.CreatedAt);
             e.Property(x => x.ExtraJson).HasColumnType("jsonb");
         });

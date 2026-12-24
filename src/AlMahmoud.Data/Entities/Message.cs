@@ -9,6 +9,8 @@ public class Message
     public string? Subject { get; set; }
     public string Body { get; set; } = "";
     public bool IsRead { get; set; }
+    /// <summary>سبب تصنيفها مزعجة؛ وهي فارغة للرسائل العادية.</summary>
+    public string? SpamReason { get; set; }
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
     /// <summary>حقول إضافية مرنة (JSON). تُخزَّن كـ jsonb في PostgreSQL.</summary>

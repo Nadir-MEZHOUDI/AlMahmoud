@@ -8,6 +8,24 @@
 
 <h1 class="section-title mb-6">الرسائل الواردة</h1>
 
+<div class="flex flex-wrap items-center gap-2 mb-4">
+    <button class="@TabClass(false)" aria-pressed="@(!_showSpam)" @onclick="() => Show(false)">الوارد (@_messages.Count(m => m.SpamReason is null))</button>
+    <button class="@TabClass(true)" aria-pressed="@_showSpam" @onclick="() => Show(true)">المزعج (@_messages.Count(m => m.SpamReason is not null))</button>
+    @if (_showSpam && Visible.Any())
+    {
+        @if (_confirmPurge)
+        {
+            <span class="text-sm">حذف @Visible.Count() رسالة نهائيًّا؟</span>
+            <button class="btn-primary text-xs py-1 px-3" @onclick="PurgeSpam">نعم، احذفها</button>
+            <button class="btn-outline text-xs py-1 px-3" @onclick="() => _confirmPurge = false">إلغاء</button>
+        }
+        else
+        {
+            <button class="btn-outline text-xs py-1 px-3" @onclick="() => _confirmPurge = true">حذف كل المزعج</button>
+        }
+    }
+</div>
+
 <div class="table-wrap">
     <table class="data-table">
         <thead>
@@ -21,7 +39,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach (var m in _messages)
+            @foreach (var m in Visible)
             {
                 <tr class="@(!m.IsRead ? "bg-gold/5" : "")">
                     <td data-label="التاريخ">@m.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
@@ -37,14 +55,25 @@
                         {
                             <span class="badge-pending">جديدة</span>
                         }
+                        @if (m.SpamReason is not null)
+                        {
+                            <span class="badge">@m.SpamReason</span>
+                        }
                     </td>
-                    <td data-label="إجراءات">
+                    <td data-label="إجراءات" class="space-y-2">
                         <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleRead(m)">
                             @(m.IsRead ? "تعليم غير مقروء" : "تعليم مقروء")
+                        </button>
+                        <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleSpam(m)">
+                            @(m.SpamReason is null ? "نقل إلى المزعج" : "ليست مزعجة")
                         </button>
                         <button class="btn-outline text-xs py-1 px-3" @onclick="() => Delete(m.Id)">حذف</button>
                     </td>
                 </tr>
+            }
+            @if (!Visible.Any())
+            {
+                <tr><td colspan="6" class="text-center text-ink-soft py-6">لا رسائل هنا.</td></tr>
             }
         </tbody>
     </table>
@@ -52,6 +81,33 @@
 
 @code {
     private IReadOnlyList<Message> _messages = [];
+    private bool _showSpam;
+    private bool _confirmPurge;
+
+    private IEnumerable<Message> Visible => _messages.Where(m => m.SpamReason is not null == _showSpam);
+
+    private string TabClass(bool spam) =>
+        (spam == _showSpam ? "btn-primary" : "btn-outline") + " text-sm py-1.5 px-4";
+
+    private void Show(bool spam)
+    {
+        _showSpam = spam;
+        _confirmPurge = false;
+    }
+
+    private async Task ToggleSpam(Message message)
+    {
+        await MessageService.SetSpamAsync(message.Id, message.SpamReason is null ? "صنّفها المدير" : null);
+        _messages = await MessageService.GetAllAsync();
+    }
+
+    private async Task PurgeSpam()
+    {
+        // Only what is on screen: spam that arrived meanwhile has not been seen yet.
+        await MessageService.DeleteManyAsync(Visible.Select(m => m.Id).ToList());
+        _confirmPurge = false;
+        _messages = await MessageService.GetAllAsync();
+    }
 
     protected override async Task OnInitializedAsync()
     {

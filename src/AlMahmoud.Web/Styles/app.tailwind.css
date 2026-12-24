@@ -208,6 +208,7 @@
 
   /* النماذج */
   .field        { @apply flex flex-col gap-1.5 mb-4; }
+  .hp-field     { @apply absolute w-px h-px overflow-hidden -start-[9999px]; }
   .field-label  { @apply font-kufi text-sm text-brand-dark; }
   .field-input,
   .field-textarea { @apply rounded-xl border border-line bg-surface px-4 py-3 font-naskh text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/25 transition; }
