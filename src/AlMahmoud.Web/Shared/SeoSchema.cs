@@ -53,11 +53,13 @@ public static class SeoSchema
             ["honorificPrefix"] = "الشيخ العلامة",
             ["alternateName"] = "الشيخ المحمود الأنصاري",
             ["description"] = description,
-            ["jobTitle"] = "عالم، مقرئ، مسنِد",
+            ["jobTitle"] = "عالم، مسنِد",
             ["knowsAbout"] = new[]
             {
-                "القراءات العشر",
-                "رواية الحديث",
+                "النحو",
+                "البلاغة",
+                "المنطق",
+                "أصول الفقه",
                 "الفقه المالكي",
                 "الإسناد",
             },
@@ -172,8 +174,7 @@ public static class SeoSchema
 
     public static string Combine(params string[] scripts)
     {
-        var joined = string.Join("\n", scripts.Where(s => !string.IsNullOrEmpty(s)));
-        return joined;
+        return "[" + string.Join(",", scripts.Where(s => !string.IsNullOrEmpty(s))) + "]";
     }
 
     private static string Serialize(object node)

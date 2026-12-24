@@ -8,14 +8,7 @@
 <HeadContent>
     <meta name="description" content="@Description" />
 
-    @if (!string.IsNullOrEmpty(CanonicalPath))
-    {
-        <link rel="canonical" href="@CanonicalPath" />
-    }
-    else
-    {
-        <link rel="canonical" href="@CanonicalUrl" />
-    }
+    <link rel="canonical" href="@CanonicalUrl" />
 
     <meta property="og:type" content="@OgType" />
     <meta property="og:title" content="@PageTitle" />

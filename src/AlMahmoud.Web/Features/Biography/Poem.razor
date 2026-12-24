@@ -1,0 +1,10 @@
+<div class="poem">
+    @foreach (var (sadr, ajuz) in Verses)
+    {
+        <div class="verse"><span>@sadr</span><span>@ajuz</span></div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public (string Sadr, string Ajuz)[] Verses { get; set; } = [];
+}

@@ -5,7 +5,7 @@
 
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
-    var personDesc = "عالم سوقيّ أنصاري، مسند مقرئ، له شيوخ وإجازات وتلاميذ في القبائل والأمصار ومؤلفات وأراجيز.";
+    var personDesc = "عالم سوقيّ أنصاري، مسند، له شيوخ وإجازات وتلاميذ في القبائل والأمصار ومؤلفات وأراجيز.";
     var bioDesc = "السيرة الكاملة للشيخ المحمود: النشأة، الشيوخ، المشيخة، تلاميذه في القبائل والنيجر والسعودية ومصر، مؤلفاته وأراجيزه وحجّه.";
     var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
         AlMahmoud.Web.Shared.SeoSchema.Website(site.BaseUrl, site.Name, site.Description, site.Locale),
@@ -25,15 +25,25 @@
 
 <section class="card mb-8" aria-label="تمهيد تعريفي بالشيخ">
   <p class="para m-0">
-    الشيخ العلامة <strong>المحمود بن محمد ألاغ الأنصاري</strong>، عالمٌ أنصاريٌّ سوقيٌّ، مسنِد مقرئ،
+    الشيخ العلامة <strong>المحمود بن محمد ألاغ الأنصاري</strong>، عالمٌ أنصاريٌّ سوقيٌّ، مسنِد،
     نشأ قرب تكرتن وأخذ عن شيوخ بلده، واشتُهر بمشيخته العلمية في القبائل وفي النيجر والسعودية ومصر،
-    وله إجازات في القراءات العشر ورواية الحديث والفقه المالكي، ومؤلفات وأراجيز علمية.
+    وأجازه خمسة من شيوخه، وله مؤلفات وأراجيز علمية.
     تعرض هذه الصفحة سيرتَه في أحد عشر فصلًا، نصُّها معتمَدٌ حرفيًا من المصدر الأم.
   </p>
 </section>
 
-<div class="grid lg:grid-cols-[1fr_280px] gap-8">
-  <div class="stack">
+<details class="toc-mobile">
+  <summary>فهرس الفصول</summary>
+  <nav class="toc-list">
+    @foreach (var s in BiographyToc.Items)
+    {
+      <a class="toc-link" href="@($"/biography#{s.Id}")">@s.Number.ToString("D2") — @s.Title</a>
+    }
+  </nav>
+</details>
+
+<div class="grid lg:grid-cols-[minmax(0,1fr)_280px] gap-8">
+  <div class="stack min-w-0">
     <Section01_Nashaa />
     <Section02_Shuyukh />
     <Section03_TalamithQuraba />

@@ -30,7 +30,7 @@
 
   --font-naskh:    "Noto Sans Arabic", "Noto Naskh Arabic", sans-serif;  /* المتن */
   --font-kufi:     "Reem Kufi", "Noto Kufi Arabic", sans-serif;  /* العناوين والاسم */
-  --font-noto:     "Reem Kufi", "Noto Kufi Arabic", sans-serif;  /* واجهة التنقّل */
+  --font-noto:     "Noto Sans Arabic", sans-serif;  /* واجهة التنقّل */
 
   --radius-card: 16px;
 }
@@ -73,19 +73,18 @@
   .nav-sub    { @apply font-noto text-[11px] text-ink-faint tracking-wide; }
   .nav-link   { @apply relative px-3.5 py-2.5 rounded-lg font-noto text-sm text-ink-soft hover:bg-sage/60 hover:text-brand transition; }
   .nav-link-active { @apply text-brand-dark font-bold bg-transparent; }
+  .nav-cta    { @apply mr-2 rounded-lg border border-gold-soft px-3.5 py-2 font-noto text-sm text-brand hover:bg-gold-tint; }
+  .nav-mobile { @apply lg:hidden; }
+  .nav-mobile summary { @apply list-none; }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .nav-panel  { @apply absolute inset-x-0 top-full flex flex-col gap-1 border-b border-line bg-paper px-4 pb-4 pt-2 shadow-lg; }
+  .topbar-link { @apply text-paper/80 hover:text-paper; }
   .nav-toggle { @apply relative inline-flex items-center justify-center w-11 h-11 rounded-lg border border-line text-ink-soft hover:bg-sage/60 hover:text-brand hover:border-gold-soft transition cursor-pointer text-xl; background: var(--color-paper-soft); }
 
   /* بطاقة عنوان الصفحة (Hero فاتح أنيق) */
-  .page-hero  { @apply relative overflow-hidden rounded-3xl border border-line bg-paper-soft px-6 py-12 md:py-14 text-center mb-10; }
-  .page-hero::after { content: ""; @apply block w-16 h-px bg-gold mx-auto mt-4; }
+  .page-hero  { @apply border-b border-line py-8 md:py-10 mb-8; }
   .page-hero h1 { @apply font-kufi text-3xl md:text-4xl font-bold text-brand-dark mb-2; }
-  .page-hero p  { @apply text-ink-soft text-lg max-w-2xl mx-auto; }
-
-  /* عنوان قسم بخط فاصل */
-  .heading-rule       { @apply flex items-center gap-4 my-8; }
-  .heading-rule h2    { @apply font-kufi text-2xl text-brand-dark whitespace-nowrap m-0; }
-  .heading-rule .rule { @apply flex-1 h-px bg-gradient-to-l from-line to-transparent; }
-  .heading-rule .kicker { @apply font-kufi text-xs text-gold-deep font-bold; }
+  .page-hero p  { @apply text-ink-soft text-lg max-w-3xl m-0; }
 
   /* البطاقات والأقسام */
   .card         { border-radius: var(--radius-card); @apply relative border border-line bg-surface p-6 md:p-7 transition; }
@@ -96,44 +95,116 @@
   .section-title{ @apply font-kufi text-xl md:text-2xl text-brand-dark m-0; }
   .subhead      { @apply font-kufi text-brand-light text-lg mt-6 mb-2 pr-3 border-r-4 border-gold-soft; }
 
-  /* أيقونة بطاقة */
-  .feature-ico  { @apply inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sage text-brand text-2xl mb-4; }
-  .card-more    { @apply font-kufi text-xs text-gold-deep font-bold mt-3 inline-block; }
-
   /* روابط الأعلام والكتب داخل المتن (ربط لاحق بـ A3lam والتعريفات) */
   .scholar-link { @apply font-semibold text-brand-dark underline decoration-dotted decoration-gold-soft underline-offset-4 hover:text-gold-deep hover:decoration-gold transition; }
   .book-link    { @apply text-brand-light underline decoration-dashed decoration-line underline-offset-4 hover:text-gold-deep hover:decoration-gold transition; }
+
+  .scholar-name { @apply font-semibold text-brand-dark; }
+  .book-name    { @apply text-brand-light; }
 
   /* فقرات النص */
   .para { @apply text-justify leading-loose mb-4; }
   .para-boxed { @apply text-justify rounded-lg bg-paper-card px-4 py-3 mb-3 leading-loose; }
 
-  /* بطاقة الأرجوزة/الشعر */
-  .poem-card { @apply rounded-xl border border-gold-soft/60 bg-gold-tint/40 px-5 py-4 mb-4; }
-  .poem-card pre { @apply whitespace-pre-wrap text-right font-naskh leading-loose m-0; }
+  /* الأراجيز: صدر وعجز */
+  .poem  { @apply rounded-xl bg-gold-tint/50 px-4 md:px-8 py-5 mb-6; }
+  .verse { @apply grid sm:grid-cols-2 sm:gap-10 py-1.5 leading-loose text-brand-dark; }
+  .verse span:last-child { @apply pr-8 sm:pr-0; }
 
   /* الفهرس الجانبي (scroll-spy) */
-  .toc        { @apply sticky top-28 hidden lg:block; }
+  .toc        { @apply sticky top-28 self-start hidden lg:block; }
   .toc-list   { @apply flex flex-col gap-1 border border-line rounded-2xl bg-surface p-3; }
-  .toc-link   { @apply block rounded-lg px-3 py-2 font-kufi text-sm text-ink-soft border-r-4 border-transparent hover:bg-sage/50 hover:text-brand transition; }
+  .toc-link   { @apply block rounded-lg px-3 py-2 font-noto text-sm text-ink-soft border-r-4 border-transparent hover:bg-sage/50 hover:text-brand transition; }
   .toc-link-active { @apply bg-sage/60 text-brand-dark border-gold; }
 
-  /* فهرس فصول أفقي (الرئيسية) */
-  .toc-band   { @apply grid sm:grid-cols-2 gap-x-8 border border-line rounded-2xl bg-surface p-4 md:p-6; }
-  .toc-row    { @apply flex items-baseline gap-3 py-3 border-b border-dashed border-line last:border-0; }
-  .toc-row .no{ @apply font-kufi text-sm text-gold-deep font-bold min-w-6; }
-  .toc-row .tt{ @apply font-naskh text-base text-ink; }
-  .toc-row .dots { @apply flex-1 border-b border-dotted border-line -translate-y-1; }
-  .toc-row:hover .tt { @apply text-brand; }
+  /* فهرس الفصول على الجوال */
+  .toc-mobile { @apply lg:hidden mb-6 rounded-2xl border border-line bg-surface; }
+  .toc-mobile summary { @apply cursor-pointer px-5 py-3 font-kufi text-brand-dark; }
+  .toc-mobile .toc-list { @apply border-0 pt-0; }
+
+  /* الرئيسية */
+  .home-hero { @apply grid lg:grid-cols-[1.25fr_1fr] gap-10 lg:gap-14 items-center rounded-3xl bg-brand-dark px-6 py-10 md:px-12 md:py-16; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Cg%20fill='none'%20stroke='%23c79a55'%20stroke-opacity='0.09'%20stroke-width='1'%3E%3Crect%20x='25'%20y='25'%20width='30'%20height='30'/%3E%3Crect%20x='25'%20y='25'%20width='30'%20height='30'%20transform='rotate(45%2040%2040)'/%3E%3C/g%3E%3C/svg%3E"); }
+  .home-hero h1 { @apply text-3xl sm:text-4xl xl:text-5xl font-bold text-paper-soft leading-snug mb-5; }
+  .home-hero p  { @apply text-lg text-paper/85 max-w-xl; }
+  .hero-facts   { @apply m-0 border-t border-gold-soft/30; }
+  .hero-facts > div { @apply grid grid-cols-[5rem_1fr] gap-3 py-3 border-b border-gold-soft/30 leading-relaxed; }
+  .hero-facts dt { @apply font-noto text-sm text-gold-soft pt-0.5; }
+  .hero-facts dd { @apply m-0 text-paper-soft; }
+  .hero-facts a  { @apply text-paper-soft underline decoration-gold-soft/60 underline-offset-8 hover:text-gold-soft; }
+  .home-section  { @apply grid lg:grid-cols-[15rem_minmax(0,1fr)] gap-4 lg:gap-10 py-10 md:py-12 border-b border-line; }
+  .home-section > h2 { @apply text-2xl m-0; }
+  .lead-text     { @apply text-lg text-ink max-w-3xl m-0; }
+  .lead-text p   { @apply mb-4; }
+  .more-link     { @apply inline-block mt-4 font-noto text-sm font-bold text-brand underline decoration-gold-soft underline-offset-8 hover:text-gold-deep; }
+  .timeline      { @apply m-0 p-0 list-none; }
+  .timeline li   { @apply relative grid sm:grid-cols-[7rem_1fr] sm:gap-4 pr-7 pb-5 border-r-2 border-gold-soft/50 last:pb-0; }
+  .timeline li::before { content: ""; @apply absolute -right-[7px] top-3 w-3 h-3 rounded-full bg-gold; }
+  .timeline-year { @apply font-noto font-bold text-gold-deep; }
+  .story         { @apply mx-0 my-12 rounded-3xl bg-gold-tint/60 px-6 py-10 md:px-14 md:py-12; }
+  .story p       { @apply text-xl md:text-2xl leading-loose text-brand-dark m-0; }
+  .story figcaption { @apply mt-5 text-ink-soft; }
+  .sciences      { @apply m-0; }
+  .sciences > div { @apply grid sm:grid-cols-[9rem_1fr] sm:gap-4 py-3 border-b border-line first:pt-0 last:border-0; }
+  .sciences dt   { @apply font-kufi font-semibold text-brand-dark; }
+  .sciences dd   { @apply m-0 text-ink-soft; }
+  .works         { @apply grid gap-6 max-w-3xl; }
+  .works ul      { @apply m-0 p-0 list-none; }
+  .works li      { @apply py-2.5 border-b border-line last:border-0; }
+  .cta-band      { @apply mt-12 flex flex-wrap items-center justify-between gap-6 rounded-3xl bg-brand-dark px-6 py-8 md:px-12 md:py-10; }
+  .cta-band h2   { @apply text-2xl text-paper-soft m-0; }
+  .cta-band p    { @apply text-paper/85 m-0 mt-1; }
+
+  /* قوائم الأعلام والروابط */
+  .people        { @apply m-0 p-0 list-none grid sm:grid-cols-2 gap-x-10; }
+  .person        { @apply py-3.5 border-b border-line; }
+  .person-name   { @apply font-noto font-semibold text-brand-dark leading-relaxed; }
+  .person-role   { @apply text-sm font-normal text-gold-deep; }
+  .person-note   { @apply m-0 text-[15px] leading-relaxed text-ink-soft; }
+  .group-head    { @apply flex flex-wrap items-baseline justify-between gap-3 mb-2; }
+  .group-head a  { @apply font-noto text-sm underline decoration-gold-soft underline-offset-8; }
+  .page-index    { @apply flex flex-wrap gap-2 mb-8; }
+  .page-index a  { @apply rounded-lg border border-line bg-surface px-3.5 py-1.5 font-noto text-sm text-brand hover:border-gold; }
+  .page-index a span { @apply mr-1 text-gold-deep; }
+  .link-list     { @apply grid sm:grid-cols-2 gap-x-10; }
+  .link-list a   { @apply flex items-baseline justify-between gap-4 py-3 border-b border-line text-ink hover:text-brand; }
+  .link-list small { @apply shrink-0 font-noto text-sm text-gold-deep; }
+  [id]           { scroll-margin-top: 6.5rem; }
+
+  /* الأسانيد */
+  .isnad         { @apply border-b border-line; }
+  .isnad summary { @apply flex flex-wrap items-baseline justify-between gap-x-4 cursor-pointer py-4 list-none; }
+  .isnad summary::-webkit-details-marker { display: none; }
+  .isnad-title   { @apply font-noto font-semibold text-brand-dark; }
+  .isnad-title::before { content: "+"; @apply inline-block w-6 text-gold-deep; }
+  .isnad[open] .isnad-title::before { content: "−"; }
+  .isnad-meta    { @apply text-sm text-ink-soft; }
+  .isnad-list    { @apply m-0 mb-6 mr-3 p-0 list-none border-r-2 border-gold-soft/50; }
+  .isnad-list li { @apply relative py-1.5 pr-6 leading-relaxed; }
+  .isnad-list li::before { content: ""; @apply absolute -right-[6px] top-4 w-2.5 h-2.5 rounded-full bg-surface border-2 border-gold; }
+  .isnad-list li:first-child::before, .isnad-list li:last-child::before { @apply bg-gold; }
+  .isnad-list li:first-child .isnad-name, .isnad-list li:last-child .isnad-name { @apply font-bold text-brand-dark; }
+  .isnad-dates   { @apply text-sm text-ink-soft; }
+  .isnad-mode    { @apply mr-2 text-sm text-gold-deep; }
+  .prose-table   { @apply overflow-x-auto; }
+  .prose-table table { @apply w-full min-w-[680px] border-collapse text-right text-[15px] leading-relaxed; }
+  .prose-table th { @apply font-kufi text-sm text-brand-dark px-3 py-2.5 border-b-2 border-gold-soft; }
+  .prose-table td { @apply px-3 py-3 border-b border-line align-top; }
+  .prose-table td:first-child { @apply font-semibold text-brand-dark; }
+  .figures h3    { @apply text-lg mt-6 mb-1 first:mt-0; }
+  .figures p     { @apply m-0 text-ink-soft; }
+  .terms         { @apply m-0 grid md:grid-cols-2 gap-x-10 gap-y-4; }
+  .terms dt      { @apply font-kufi font-semibold text-brand-dark; }
+  .terms dd      { @apply m-0 text-ink-soft leading-relaxed; }
 
   /* الأزرار */
+  .btn-ghost    { @apply inline-flex items-center justify-center rounded-xl px-6 py-3 font-noto text-sm font-bold border border-gold-soft/50 text-paper-soft hover:border-gold-soft hover:text-gold-soft transition; }
   .btn,
   .btn-primary,
   .btn-outline,
-  .btn-gold     { @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-kufi text-sm font-bold transition cursor-pointer border border-transparent; }
+  .btn-gold     { @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-noto text-sm font-bold transition cursor-pointer border border-transparent; }
   .btn-primary  { @apply bg-brand text-paper-soft hover:bg-brand-dark hover:-translate-y-px; }
   .btn-outline  { @apply bg-transparent border-line text-brand hover:border-gold hover:text-brand-dark; }
-  .btn-gold     { @apply bg-gold text-paper-soft hover:bg-gold-deep; }
+  .btn-gold     { @apply bg-gold-soft text-brand-dark hover:bg-gold-tint hover:text-brand-dark; }
 
   /* النماذج */
   .field        { @apply flex flex-col gap-1.5 mb-4; }
@@ -148,7 +219,7 @@
   .gallery      { @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3; }
   .ijaza-card   { border-radius: var(--radius-card); @apply border border-line bg-surface p-6 flex flex-col gap-3 transition hover:-translate-y-0.5; }
   .ijaza-card:hover { box-shadow: 0 24px 46px -34px rgba(20,80,60,.5); }
-  .ijaza-title  { @apply font-kufi text-brand-dark text-lg; }
+  .ijaza-title  { @apply font-noto text-brand-dark text-lg; }
   .ijaza-meta   { @apply text-sm text-ink-soft; }
 
   /* الجداول (الإدارة) */
@@ -162,17 +233,12 @@
   .badge-pending{ @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi bg-amber-100 text-amber-800; }
   .badge-ok     { @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi bg-emerald-100 text-emerald-800; }
 
-  /* شريط اقتباس داكن مزخرف */
-  .quote-band   { @apply rounded-3xl bg-brand-dark text-paper-soft px-8 py-12 md:py-14 text-center; background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='80'%20height='80'%3E%3Cg%20fill='none'%20stroke='%23c79a55'%20stroke-opacity='0.08'%20stroke-width='1'%3E%3Crect%20x='25'%20y='25'%20width='30'%20height='30'/%3E%3Crect%20x='25'%20y='25'%20width='30'%20height='30'%20transform='rotate(45%2040%2040)'/%3E%3C/g%3E%3C/svg%3E"); }
-  .quote-band .q   { @apply font-naskh text-2xl leading-loose max-w-3xl mx-auto; color: #f4efe3; }
-  .quote-band .by  { @apply font-kufi text-sm text-gold-soft mt-4; }
-
   /* تذييل */
   .footer       { @apply mt-16 border-t border-line bg-surface; }
   .footer-inner { @apply py-12 mx-auto w-full max-w-6xl px-4 md:px-6; }
   .footer-grid  { @apply grid md:grid-cols-[1.6fr_1fr_1fr] gap-8; }
   .footer-col h4{ @apply font-kufi text-sm text-brand-dark mb-3.5; }
-  .footer-col a { @apply block font-kufi text-sm text-ink-soft py-1 hover:text-brand; }
-  .footer-bottom{ @apply border-t border-line py-4 text-center text-xs font-kufi text-ink-faint; }
+  .footer-col a { @apply block font-noto text-sm text-ink-soft py-1 hover:text-brand; }
+  .footer-bottom{ @apply border-t border-line py-4 text-center text-xs font-noto text-ink-faint; }
   .footer-attribution{ @apply py-4 text-center font-naskh text-sm text-brand-dark; }
 }

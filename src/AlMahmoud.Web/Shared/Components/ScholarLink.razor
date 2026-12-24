@@ -1,10 +1,13 @@
-@* رابط عَلَم — يشير لاحقًا إلى ترجمته في موسوعة A3lam (/scholars/{Id}).
-   الرابط فارغ "#" حتى إدخال المعرّف؛ النص حرفيّ من السيرة. *@
-<a href="@Href" class="scholar-link">@ChildContent</a>
-
+@* عَلَم في المتن — رابط إلى موسوعة A3lam متى توفّر المعرّف، وإلا نص مميّز بلا رابط. *@
+@if (string.IsNullOrWhiteSpace(Id))
+{
+<span class="scholar-name">@ChildContent</span>
+}
+else
+{
+<a href="@($"/scholars/{Id}")" class="scholar-link">@ChildContent</a>
+}
 @code {
     [Parameter, EditorRequired] public RenderFragment ChildContent { get; set; } = default!;
     [Parameter] public string? Id { get; set; }
-
-    private string Href => string.IsNullOrWhiteSpace(Id) ? "#" : $"/scholars/{Id}";
 }

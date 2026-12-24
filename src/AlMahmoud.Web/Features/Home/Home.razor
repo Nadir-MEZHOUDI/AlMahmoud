@@ -1,11 +1,12 @@
 @page "/"
+@using AlMahmoud.Web.Features.Asaneed
 @using AlMahmoud.Web.Features.Biography
 @attribute [Microsoft.AspNetCore.OutputCaching.OutputCacheAttribute(PolicyName = "StaticSsr")]
 @inject IConfiguration Config
 
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
-    var personDesc = "عالم سوقيّ أنصاري، مسند مقرئ، له شيوخ وإجازات وتلاميذ في القبائل والأمصار ومؤلفات وأراجيز.";
+    var personDesc = "عالم سوقيّ أنصاري، مسند، له شيوخ وإجازات وتلاميذ في القبائل والأمصار ومؤلفات وأراجيز.";
     var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
         AlMahmoud.Web.Shared.SeoSchema.Website(site.BaseUrl, site.Name, site.Description, site.Locale),
         AlMahmoud.Web.Shared.SeoSchema.Person(site.BaseUrl, site.A3lamBaseUrl, site.A3lamScholarId, personDesc),
@@ -14,68 +15,155 @@
 
 <SeoHead
     Title="ترجمة الشيخ العلامة المحمود بن محمد ألاغ الأنصاري"
-    Description="سيرة علمية موثّقة للشيخ العلامة المحمود بن محمد ألاغ الأنصاري السوقي: نشأته وشيوخه وإجازاته وأسانيـده وتلاميذه في القبائل والأمصار ومؤلفاته وأراجيزه، منقولة من مصادرها معتمدًا نصّها حرفيًا."
+    Description="سيرة علمية موثّقة للشيخ العلامة المحمود بن محمد ألاغ الأنصاري السوقي: نشأته وشيوخه وإجازاته وأسانيده وتلاميذه في القبائل والأمصار ومؤلفاته وأراجيزه، منقولة من مصادرها معتمدًا نصّها حرفيًا."
     OgType="website"
     CanonicalPath="/"
     JsonLd="@jsonLd" />
 
-<section class="grid lg:grid-cols-[1.4fr_.9fr] gap-10 items-center py-8 md:py-12">
+<section class="home-hero">
   <div>
-    <span class="inline-flex items-center gap-3 font-kufi text-xs tracking-wide text-gold-deep font-bold mb-5 before:content-[''] before:w-8 before:h-px before:bg-gold">ترجمة علمية جامعة</span>
-    <h1 class="font-kufi text-4xl md:text-5xl font-bold text-brand-dark leading-tight mb-4">الشيخ العلامة المحمود<br />بن محمد ألاغ الأنصاري</h1>
-    <p class="text-lg text-ink-soft max-w-xl">سيرة علمية موثّقة — نشأته، وشيوخه وإجازاته، وتلامذته في القبائل والأمصار، ومؤلفاته وأراجيزه؛ منقولةٌ من مصادرها، مُعتمَدًا نصُّها حرفيًا.</p>
+    <h1>الشيخ العلامة المحمود<br />بن محمد ألاغ الأنصاري</h1>
+    <p>عالم سوقي مسنِد، ولد في إنغوي قرب تكرتن عام 1362هـ، ودرّس النحو والبلاغة والمنطق والأصول والفقه، وأخذ عنه السوقيون وعلماء القبائل وطلاب من النيجر والسعودية ومصر.</p>
     <div class="flex flex-wrap gap-3 mt-8">
-      <a class="btn-primary" href="/biography">ابدأ قراءة الترجمة</a>
-      <a class="btn-outline" href="/files/ترجمة-الشيخ-المحمود.pdf" target="_blank">↓ تحميل النسخة الكاملة</a>
+      <a class="btn-gold" href="/biography">اقرأ الترجمة</a>
+      <a class="btn-ghost" href="/files/ترجمة-الشيخ-المحمود.pdf" target="_blank">تحميل PDF</a>
     </div>
   </div>
-  <div class="card text-center">
-    <div class="w-28 h-28 mx-auto mb-4 rounded-full border-2 border-gold-soft flex items-center justify-center font-kufi text-5xl font-bold text-brand" style="background: radial-gradient(circle at 35% 30%, #fff, var(--color-gold-tint));">م</div>
-    <div class="font-kufi text-lg text-brand-dark font-semibold">المحمود بن محمد أالغ الأنصاري</div>
-    <div class="font-kufi text-xs text-ink-faint mt-1">حفظه الله ونفع بعلمه</div>
-    <div class="flex justify-around mt-6 pt-5 border-t border-line">
-      <div><div class="font-kufi text-xl text-gold-deep font-bold">١١</div><div class="font-kufi text-[11px] text-ink-faint mt-0.5">فصلًا</div></div>
-      <div><div class="font-kufi text-xl text-gold-deep font-bold">عشرات</div><div class="font-kufi text-[11px] text-ink-faint mt-0.5">الأسانيد</div></div>
-      <div><div class="font-kufi text-xl text-gold-deep font-bold">أمصار</div><div class="font-kufi text-[11px] text-ink-faint mt-0.5">تلاميذه</div></div>
+  <dl class="hero-facts">
+    <div><dt>النسب</dt><dd>المحمود بن محمد ألاغ بن محمد الصالح بن الميمون الأنصاري</dd></div>
+    <div><dt>المولد</dt><dd>إنغوي قرب تكرتن، 1362هـ</dd></div>
+    <div><dt>شيوخه</dt><dd><a href="/biography#sec2">@BiographyPeople.Teachers.Count شيخًا، أجازه منهم @BiographyPeople.Teachers.Count(t => t.GrantedIjaza)</a></dd></div>
+    <div><dt>تلاميذه</dt><dd><a href="/students">أكثر من @(BiographyPeople.StudentCount / 10 * 10) مذكورون في ترجمته</a></dd></div>
+    <div><dt>أسانيده</dt><dd><a href="/asaneed">إلى البخاري والشفا وألفية ابن مالك وغيرها</a></dd></div>
+  </dl>
+</section>
+
+<section class="home-section">
+  <h2>النشأة</h2>
+  <div class="lead-text">
+    <p>مات أبوه وهو دون سن التمييز، وكفله عمه، ثم خاله الشيخ ذو الكفل. تولّت أمه الشيخة زينب بنت الشيخ العلامة مفلح تعليمه، فأخذ عنها خمسة أحزاب من القرآن الكريم، ثم حفظه على ابن عمه أمد بن نوح.</p>
+    <p>وتفرّس منه النباهةَ شيخُه المحمود ابن الشيخ حماد، فأمر عمه أن يفرّغه للتعلم، ولا يستعين به في أي حاجة.</p>
+    <a class="more-link" href="/biography#sec1">فصل النشأة والكفالة</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>محطات من حياته</h2>
+  <ol class="timeline">
+    @foreach (var (year, text) in Milestones)
+    {
+      <li><span class="timeline-year">@year</span><span>@text</span></li>
+    }
+  </ol>
+</section>
+
+<figure class="story">
+  <blockquote>
+    <p>فبينما هو جالس يطالع كتابا في يده، وقف عليه الشيخ الزمزم صدفة، فعرفه، فأناخ وسلم عليه، ورفع عقيرته بالأذان، فما أتمه حتى أحاط به من في الحلة من رجال تنسلمت، وكان مطاعا مبجلا فيهم، فقال: من نزل عنده هذا الشاب، ولم يكرمه فليخش على نفسه شؤم إهانة العالم.</p>
+  </blockquote>
+  <figcaption>من خبره مع الشيخ الزمزم بن حينح، <a href="/biography#sec5">الفصل الخامس</a></figcaption>
+</figure>
+
+<section class="home-section">
+  <h2>العلوم التي درّسها</h2>
+  <dl class="sciences">
+    @foreach (var (science, books) in Sciences)
+    {
+      <div><dt>@science</dt><dd>@books</dd></div>
+    }
+  </dl>
+</section>
+
+<section class="home-section">
+  <h2>شيوخه الذين أجازوه</h2>
+  <div>
+    <ul class="people">
+      @foreach (var t in BiographyPeople.Teachers.Where(t => t.GrantedIjaza))
+      {
+        <PersonEntry Person="t" />
+      }
+    </ul>
+    <a class="more-link" href="/biography#sec2">جميع شيوخه وما أخذه عنهم</a>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>أسانيده</h2>
+  <div class="link-list">
+    @foreach (var chain in IsnadChains.All)
+    {
+      <a href="@($"/asaneed#{chain.Id}")"><span>@chain.Title</span><small>@chain.Subject</small></a>
+    }
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>تلاميذه</h2>
+  <div>
+    <div class="page-index">
+      @foreach (var g in BiographyPeople.StudentGroups)
+      {
+        <a href="@($"/students#{g.Id}")">@g.Title <span>@g.People.Count</span></a>
+      }
+    </div>
+    <p class="lead-text">ولما سُئل أعيان إبلنغتن عن أسماء تلامذته منهم قالوا: «كيف السبيل إلى تسميتهم؟ وقبيلتنا كلها تلامذته».</p>
+  </div>
+</section>
+
+<section class="home-section">
+  <h2>مؤلفاته وأراجيزه</h2>
+  <div class="works">
+    <ul>
+      <li>شرح الجوهر اللامع، نظم جمع الجوامع</li>
+      <li>شرح الدرر، نظم نخبة الفكر</li>
+      <li>تعليقات على الدرر اللوامع في أصل مقرإ الإمام نافع</li>
+      <li>تفسير القرآن الكريم باللغة الكارقية (مسجل في أشرطة)</li>
+      <li>أراجيز وشوارد في مختلف العلوم</li>
+    </ul>
+    <div>
+      <Poem Verses="Arajiz.Yaqin.Verses" />
+      <a class="more-link" href="/biography#sec10">بقية الأراجيز</a>
     </div>
   </div>
 </section>
 
-<div class="heading-rule">
-  <h2>أبواب الموقع</h2>
-  <span class="rule"></span>
-  <span class="kicker">تصفّح</span>
-</div>
-
-<div class="grid gap-5 md:grid-cols-3">
-  <a href="/biography" class="card"><div class="feature-ico"><Icon Name="book" /></div><h3 class="section-title">الترجمة</h3><p class="para mt-2 mb-0">السيرة العلمية الكاملة في أحد عشر فصلًا مرتّبة.</p><span class="card-more">اقرأ ←</span></a>
-  <a href="/asaneed" class="card"><div class="feature-ico"><Icon Name="isnad" /></div><h3 class="section-title">الأسانيد</h3><p class="para mt-2 mb-0">مراجع أسانيد الشيخ وإجازاته وتراجم مشايخه.</p><span class="card-more">تصفّح ←</span></a>
-  <a href="/ijazat" class="card"><div class="feature-ico"><Icon Name="scroll" /></div><h3 class="section-title">الإجازات</h3><p class="para mt-2 mb-0">نماذج وصور من إجازات الشيخ العلمية.</p><span class="card-more">شاهد ←</span></a>
-  <a href="/students" class="card"><div class="feature-ico"><Icon Name="users" /></div><h3 class="section-title">التلاميذ</h3><p class="para mt-2 mb-0">من أثبت تلقّيه عن الشيخ واعتُمد اسمه.</p><span class="card-more">القائمة ←</span></a>
-  <a href="/students/attest" class="card"><div class="feature-ico"><Icon Name="pen" /></div><h3 class="section-title">إثبات التلقي</h3><p class="para mt-2 mb-0">أرسل طلب إثبات تلقّيك عن الشيخ للمراجعة.</p><span class="card-more">أرسل ←</span></a>
-  <a href="/contact" class="card"><div class="feature-ico"><Icon Name="mail" /></div><h3 class="section-title">تواصل معنا</h3><p class="para mt-2 mb-0">راسلنا لأي استفسار أو ملاحظة أو تصويب.</p><span class="card-more">راسلنا ←</span></a>
-</div>
-
-<div class="heading-rule">
+<section class="home-section">
   <h2>فصول الترجمة</h2>
-  <span class="rule"></span>
-  <span class="kicker">الفهرس</span>
-</div>
-
-<nav class="toc-band">
-  @foreach (var s in BiographyToc.Items)
-  {
-    <a class="toc-row" href="@($"/biography#{s.Id}")">
-      <span class="no">@s.Number.ToString("D2")</span>
-      <span class="tt">@s.Title</span>
-      <span class="dots"></span>
-      <span class="font-kufi text-xs text-ink-faint">فصل</span>
-    </a>
-  }
-</nav>
-
-<section class="quote-band my-12">
-  <div class="text-3xl text-gold-soft mb-2">۞</div>
-  <p class="q">«من أثبت تلقّيه عن الشيخ، ذُكر اسمه في الترجمة بعد مراجعة طلبه وقبوله — توثيقًا للإسناد وصيانةً له.»</p>
-  <div class="by">سياسة التوثيق في الموقع</div>
+  <nav class="link-list" aria-label="فصول الترجمة">
+    @foreach (var s in BiographyToc.Items)
+    {
+      <a href="@($"/biography#{s.Id}")"><span>@s.Title</span><small>@s.Number</small></a>
+    }
+  </nav>
 </section>
+
+<section class="cta-band">
+  <div>
+    <h2>هل أخذت عن الشيخ؟</h2>
+    <p>أرسل ما تلقّيته عنه، ويُذكر اسمك في الموقع بعد مراجعته وقبوله.</p>
+  </div>
+  <a class="btn-gold" href="/students/attest">إثبات التلقي</a>
+</section>
+
+@code {
+    private static readonly (string Year, string Text)[] Milestones =
+    [
+        ("1362هـ", "ولد في إنغوي قرب تكرتن."),
+        ("1394هـ", "أتم شرح المحلي على جمع الجوامع على الشيخ محمد بن تان، وأجازه بجميع مروياته."),
+        ("نحو 1396هـ", "جاور قبيلة إبجن، وأخذوا عنه الفنون."),
+        ("1397هـ", "أول حجاته المذكورة، وتلتها ست حجات آخرها عام 1437هـ."),
+        ("1424هـ", "ختم عليه حمزة بن عثمان شرح المحلي على جمع الجوامع في نيامي."),
+        ("1426هـ", "حج، ولقيه بمكة طلاب من مصر وأخذوا عنه لامية الأفعال."),
+    ];
+
+    private static readonly (string Science, string Books)[] Sciences =
+    [
+        ("النحو والصرف", "الآجرومية، ملحة الإعراب، ألفية ابن مالك، الكافية الشافية، لامية الأفعال، تسهيل الفوائد"),
+        ("البلاغة", "شرح التفتازاني على التلخيص، عقود الجمان، الإيضاح للقزويني"),
+        ("المنطق", "السلم المرونق وشروحه"),
+        ("أصول الفقه", "شرح المحلي على جمع الجوامع، مراقي السعود، الكوكب الساطع، لب الأصول"),
+        ("الفقه المالكي", "مختصر خليل بشرح الدردير، تحفة الحكام، منظومة ابن عاشر"),
+        ("القرآن والحديث", "التفسير، الدرر اللوامع، ألفية السيوطي في المصطلح"),
+        ("الأدب", "مقامات الحريري، معلقة عنترة، أشعار العرب"),
+    ];
+}

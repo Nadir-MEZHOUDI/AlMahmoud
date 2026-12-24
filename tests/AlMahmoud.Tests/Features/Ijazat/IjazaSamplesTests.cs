@@ -39,4 +39,14 @@ public class IjazaSamplesTests
     {
         Assert.All(IjazaSamples.All, s => Assert.False(string.IsNullOrWhiteSpace(s.SizeLabel)));
     }
+
+    [Fact]
+    public void All_Paths_PointAtExistingFiles()
+    {
+        var root = WebRoot();
+        Assert.All(IjazaSamples.All, s => Assert.True(File.Exists(Path.Combine(root, s.Path.TrimStart('/'))), s.Path));
+    }
+
+    private static string WebRoot([System.Runtime.CompilerServices.CallerFilePath] string here = "")
+        => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "../../../../src/AlMahmoud.Web/wwwroot"));
 }

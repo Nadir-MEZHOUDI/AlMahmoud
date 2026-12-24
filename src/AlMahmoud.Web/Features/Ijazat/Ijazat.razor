@@ -1,34 +1,66 @@
 @page "/ijazat"
+@using AlMahmoud.Web.Features.Asaneed
+@using AlMahmoud.Web.Features.Biography
 @attribute [Microsoft.AspNetCore.OutputCaching.OutputCacheAttribute(PolicyName = "StaticSsr")]
 @inject IConfiguration Config
 
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
-    var items = IjazaSamples.All.Select(i => (i.Title, site.Url(i.Path), i.SizeLabel, "application/pdf"));
     var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
-        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "إجازات الشيخ المحمود العلمية", "نماذج وصور من إجازات الشيخ المحمود في القراءات العشر ورواية الحديث والفقه، بصيغها الأصلية.", "/ijazat"),
-        AlMahmoud.Web.Shared.SeoSchema.Collection(site.BaseUrl, "إجازات الشيخ المحمود العلمية", "نماذج بصيغها الأصلية لإجازات الشيخ في القراءات العشر ورواية الحديث والفقه.", items),
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "إجازات الشيخ المحمود", PageDescription, "/ijazat"),
         AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("الإجازات", "/ijazat")));
 }
 
 <SeoHead
-    Title="إجازات الشيخ المحمود العلمية"
-    Description="نماذج وصور من إجازات الشيخ المحمود في القراءات العشر ورواية الحديث والفقه، بصيغها الأصلية."
+    Title="إجازات الشيخ المحمود"
+    Description="@PageDescription"
     CanonicalPath="/ijazat"
     JsonLd="@jsonLd" />
 
-<PageHero Title="نماذج الإجازات" Subtitle="صور ونماذج مرجعية لصيغ الإجازات" />
+<PageHero Title="الإجازات" Subtitle="من أجاز الشيخ من شيوخه، وما يتصل به سنده من الكتب" />
 
-<div class="gallery">
-  @foreach (var x in IjazaSamples.All)
-  {
-    <div class="ijaza-card">
-      <div class="ijaza-title">@x.Title</div>
-      <div class="ijaza-meta">@x.Description • @x.SizeLabel</div>
-      <div class="flex gap-2 mt-auto">
-        <a class="btn-outline" href="@x.Path" target="_blank">تصفّح</a>
-        <a class="btn-primary" href="@x.Path" download>تحميل</a>
-      </div>
+<div class="stack">
+  <section class="section-card">
+    <h2 class="section-title mb-2">شيوخه الذين أجازوه</h2>
+    <p class="para">كما ورد في ترجمته بقلم تلميذه حمزة بن عثمان الأنصاري.</p>
+    <ul class="people">
+      @foreach (var p in BiographyPeople.Teachers.Where(t => t.GrantedIjaza))
+      {
+        <PersonEntry Person="p" />
+      }
+    </ul>
+  </section>
+
+  <section class="section-card">
+    <h2 class="section-title mb-2">ما يتصل به سنده</h2>
+    <p class="para">أسانيد كاملة من الشيخ إلى أصحاب الكتب:</p>
+    <div class="link-list">
+      @foreach (var chain in IsnadChains.All)
+      {
+        <a href="@($"/asaneed#{chain.Id}")"><span>@chain.Title</span><small>@chain.Subject</small></a>
+      }
     </div>
-  }
+  </section>
+
+  <section>
+    <h2 class="section-title mb-2">نماذج الإجازات</h2>
+    <p class="para">نماذج مرجعية لعلماء آخرين، للاطلاع على صيغ الإجازة وأساليبها؛ وليست من إجازات الشيخ المحمود.</p>
+    <div class="gallery">
+      @foreach (var x in IjazaSamples.All)
+      {
+        <div class="ijaza-card">
+          <h3 class="ijaza-title">@x.Title</h3>
+          <div class="ijaza-meta">@x.Description (@x.SizeLabel)</div>
+          <div class="flex gap-2 mt-auto">
+            <a class="btn-outline" href="@x.Path" target="_blank">تصفّح</a>
+            <a class="btn-primary" href="@x.Path" download>تحميل</a>
+          </div>
+        </div>
+      }
+    </div>
+  </section>
 </div>
+
+@code {
+    private const string PageDescription = "شيوخ الشيخ المحمود الأنصاري الذين أجازوه بمروياتهم، والكتب التي يتصل بها سنده، مع نماذج مرجعية لصيغ الإجازات.";
+}

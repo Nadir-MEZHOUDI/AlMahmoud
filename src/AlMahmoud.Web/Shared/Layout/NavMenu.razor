@@ -1,15 +1,13 @@
-@implements IDisposable
-@inject NavigationManager Nav
 @using Microsoft.AspNetCore.Components.Routing
 
 <div class="topbar">
   <div class="topbar-inner">
     <span class="flex items-center gap-4"><span>﷽</span><span class="hidden sm:inline">موقع علمي تحت إشراف الشيخ</span></span>
-    <a class="text-paper/80 hover:text-paper" href="/files/ترجمة-الشيخ-المحمود.pdf" target="_blank">تحميل الترجمة PDF ↓</a>
+    <a class="topbar-link" href="/files/ترجمة-الشيخ-المحمود.pdf" target="_blank">تحميل الترجمة PDF</a>
   </div>
 </div>
 
-<nav class="navbar">
+<nav class="navbar" aria-label="التنقل الرئيسي">
   <div class="nav-inner">
     <a class="nav-brand" href="/">
       <span class="nav-seal">م</span>
@@ -19,64 +17,42 @@
       </span>
     </a>
     <div class="hidden lg:flex items-center gap-0.5">
-      @foreach (var item in _items)
+      @foreach (var item in Primary)
       {
         <NavLink class="nav-link" ActiveClass="nav-link-active" href="@item.Href" Match="@item.Match">@item.Label</NavLink>
       }
+      <a class="nav-cta" href="/students/attest">إثبات التلقي</a>
     </div>
-    <button type="button"
-            class="nav-toggle lg:hidden"
-            @onclick="Toggle"
-            @onclick:stopPropagation="true"
-            aria-label="القائمة"
-            aria-expanded="@_isOpen.ToString().ToLowerInvariant()"
-            aria-controls="mobile-nav">
-      <Icon Name="@(_isOpen ? "x" : "menu")" />
-    </button>
+    @* details/summary: القائمة تعمل في الصفحات الساكنة (SSR) بلا دائرة Blazor. *@
+    <details class="nav-mobile">
+      <summary class="nav-toggle" aria-label="القائمة"><Icon Name="menu" /></summary>
+      <div class="nav-panel">
+        @foreach (var item in Primary.Concat(Secondary))
+        {
+          <NavLink class="nav-link" ActiveClass="nav-link-active" href="@item.Href" Match="@item.Match">@item.Label</NavLink>
+        }
+      </div>
+    </details>
   </div>
-  @if (_isOpen)
-  {
-    <div id="mobile-nav" class="lg:hidden container-page pb-3 flex flex-col gap-1">
-      @foreach (var item in _items)
-      {
-        <NavLink class="nav-link" ActiveClass="nav-link-active" href="@item.Href" Match="@item.Match" @onclick="Close">@item.Label</NavLink>
-      }
-    </div>
-  }
 </nav>
 
 @code {
-    private bool _isOpen;
-
     private record NavItem(string Label, string Href, NavLinkMatch Match = NavLinkMatch.Prefix);
 
-    private readonly NavItem[] _items =
-    {
-        new("الرئيسية",       "/",                NavLinkMatch.All),
-        new("الترجمة",        "/biography"),
-        new("الأسانيد",       "/asaneed"),
-        new("الإجازات",       "/ijazat"),
-        new("التلاميذ",       "/students"),
+    private static readonly NavItem[] Primary =
+    [
+        new("الرئيسية",   "/", NavLinkMatch.All),
+        new("الترجمة",    "/biography"),
+        new("الأسانيد",   "/asaneed"),
+        new("الإجازات",   "/ijazat"),
+        new("التلاميذ",   "/students", NavLinkMatch.All),
+        new("تواصل معنا", "/contact"),
+    ];
+
+    private static readonly NavItem[] Secondary =
+    [
         new("إثبات التلقي",   "/students/attest"),
         new("إبلاغ عن خطأ",   "/feedback/error"),
         new("اقتراح / إفادة", "/feedback/suggest"),
-        new("تواصل معنا",     "/contact"),
-    };
-
-    protected override void OnInitialized()
-    {
-        Nav.LocationChanged += OnLocationChanged;
-    }
-
-    private void Toggle() => _isOpen = !_isOpen;
-
-    private void Close() => _isOpen = false;
-
-    private void OnLocationChanged(object? sender, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e)
-        => _isOpen = false;
-
-    public void Dispose()
-    {
-        Nav.LocationChanged -= OnLocationChanged;
-    }
+    ];
 }

@@ -1,4 +1,5 @@
 @page "/asaneed"
+@using AlMahmoud.Web.Features.Biography
 @attribute [Microsoft.AspNetCore.OutputCaching.OutputCacheAttribute(PolicyName = "StaticSsr")]
 @inject AsaneedContent Content
 @inject IConfiguration Config
@@ -6,36 +7,86 @@
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
     var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
-        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "أسانيد الشيخ المحمود وإجازاته", "مراجع أسانيد الشيخ المحمود الأنصاري في القراءات ورواية الحديث، وإجازاته العلمية وتراجم مشايخه.", "/asaneed"),
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "أسانيد الشيخ المحمود", PageDescription, "/asaneed"),
         AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("الأسانيد", "/asaneed")));
 }
 
 <SeoHead
-    Title="أسانيد الشيخ المحمود وإجازاته"
-    Description="مراجع أسانيد الشيخ المحمود الأنصاري في القراءات ورواية الحديث، وإجازاته العلمية وتراجم مشايخه."
+    Title="أسانيد الشيخ المحمود"
+    Description="@PageDescription"
     CanonicalPath="/asaneed"
     JsonLd="@jsonLd" />
 
-<PageHero Title="الأسانيد" Subtitle="تراجم رجال الأسانيد وشيوخ الشيخ المحمود، وكتبه ونماذج صياغة الإجازات" />
+<PageHero Title="الأسانيد" Subtitle="أسانيد الشيخ متصلةً إلى مؤلفي الكتب، وتراجم رجالها، والكتب التي أخذها عن شيوخه" />
+
+<nav class="page-index" aria-label="أقسام الصفحة">
+  <a href="/asaneed#chains">الأسانيد</a>
+  <a href="/asaneed#books">الكتب</a>
+  <a href="/asaneed#figures">رجال الأسانيد</a>
+  <a href="/asaneed#terms">مصطلحات</a>
+</nav>
 
 <div class="stack">
-  <article class="section-card">
-    <header class="section-head">
-      <span class="section-num">01</span>
-      <h2 class="section-title">تراجم رجال الأسانيد وشيوخ الشيخ المحمود</h2>
-    </header>
-    <div class="para">
-      @((MarkupString)Content.RenderChains())
-    </div>
-  </article>
+  <section id="chains" class="section-card">
+    <h2 class="section-title mb-2">أسانيد الشيخ</h2>
+    <p class="para">يبدأ كل سند بالشيخ ثم شيخه، صعودًا إلى مؤلف الكتاب. اضغط على السند لعرض رجاله.</p>
+    @foreach (var chain in IsnadChains.All)
+    {
+      <details class="isnad" id="@chain.Id" open="@(chain == IsnadChains.All[0])">
+        <summary>
+          <span class="isnad-title">@chain.Title</span>
+          <span class="isnad-meta">@chain.Subject · @chain.Links.Count رجلًا في السند</span>
+        </summary>
+        <ol class="isnad-list">
+          @foreach (var link in chain.Links)
+          {
+            <li>
+              <span class="isnad-name">@link.Name</span>
+              @if (link.Dates.Length > 0)
+              {
+                <span class="isnad-dates">@($" ({link.Dates})")</span>
+              }
+              @if (link.Mode.Length > 0)
+              {
+                <span class="isnad-mode">@(" " + link.Mode)</span>
+              }
+            </li>
+          }
+        </ol>
+      </details>
+    }
+  </section>
 
-  <article class="section-card">
-    <header class="section-head">
-      <span class="section-num">02</span>
-      <h2 class="section-title">قائمة كتب الشيخ ونماذج صياغة الإجازات</h2>
-    </header>
-    <div class="para">
-      @((MarkupString)Content.RenderBooks())
-    </div>
-  </article>
+  <section id="books" class="section-card">
+    <h2 class="section-title mb-4">الكتب التي أخذها عن شيوخه</h2>
+    <div class="prose-table">@((MarkupString)Content.RenderBooks())</div>
+  </section>
+
+  <section id="figures" class="section-card">
+    <h2 class="section-title mb-4">من رجال الأسانيد</h2>
+    <div class="figures">@((MarkupString)Content.RenderChains())</div>
+  </section>
+
+  <section id="terms" class="section-card">
+    <h2 class="section-title mb-4">مصطلحات الإسناد</h2>
+    <dl class="terms">
+      @foreach (var (term, meaning) in Terms)
+      {
+        <div><dt>@term</dt><dd>@meaning</dd></div>
+      }
+    </dl>
+  </section>
 </div>
+
+@code {
+    private const string PageDescription = "أسانيد الشيخ المحمود الأنصاري إلى صحيح البخاري والشفا ومتن ابن عاشر وألفية ابن مالك وغيرها، مع تراجم رجالها والكتب التي أخذها عن شيوخه.";
+
+    private static readonly (string Term, string Meaning)[] Terms =
+    [
+        ("السماع", "أن يتلقى الراوي النص بالاستماع إلى لفظ الشيخ أو إلى من يقرأ عليه."),
+        ("القراءة", "أن يقرأ الراوي النص بنفسه على شيخه."),
+        ("الإجازة", "أن يأذن الشيخ لتلميذه في الرواية عنه، وإن لم يسمع منه أو يقرأ عليه."),
+        ("المناولة", "أن يسلّم الشيخ تلميذه الكتاب، وأعلاها ما اقترن بالإجازة."),
+        ("السند العالي", "ما قلّ عدد رجاله إلى صاحب الكتاب."),
+    ];
+}

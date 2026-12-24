@@ -1,0 +1,181 @@
+@page "/admin/admins"
+@layout AdminLayout
+@attribute [Authorize(Roles = "Admin")]
+@rendermode InteractiveServer
+@inject AdminUserService AdminUsers
+
+<PageTitle>المستخدمون والمديرون</PageTitle>
+
+<h1 class="section-title mb-6">المستخدمون والمديرون</h1>
+
+<section class="card mb-8">
+    <h2 class="subhead">إضافة مستخدم</h2>
+    <EditForm Model="_create" OnValidSubmit="CreateAsync" FormName="AddUser">
+        <DataAnnotationsValidator />
+        <div class="grid sm:grid-cols-2 gap-4">
+            <div class="field">
+                <label class="field-label">البريد الإلكتروني</label>
+                <InputText class="field-input" @bind-Value="_create.Email" placeholder="user@example.com" />
+                <ValidationMessage For="@(() => _create.Email)" class="field-error" />
+            </div>
+            <div class="field">
+                <label class="field-label">كلمة المرور</label>
+                <InputText type="password" class="field-input" @bind-Value="_create.Password" placeholder="••••••••" />
+                <ValidationMessage For="@(() => _create.Password)" class="field-error" />
+            </div>
+        </div>
+        <div class="field flex-row items-center gap-2">
+            <label class="flex items-center gap-2 text-sm font-kufi text-brand">
+                <InputCheckbox @bind-Value="_create.IsAdmin" /> منح صلاحية المدير
+            </label>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(_createError))
+        {
+            <div class="field-error mb-4">@_createError</div>
+        }
+        <button type="submit" class="btn-primary">إضافة</button>
+    </EditForm>
+</section>
+
+<div class="table-wrap">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>البريد</th>
+                <th>الدور</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in _users)
+            {
+                <tr class="@(u.IsAdmin ? "bg-gold/5" : "")">
+                    <td>@u.Email</td>
+                    <td>
+                        @if (u.IsAdmin)
+                        {
+                            <span class="badge-ok">مدير</span>
+                        }
+                        else
+                        {
+                            <span class="badge">مستخدم</span>
+                        }
+                    </td>
+                    <td>
+                        @if (u.IsLocked)
+                        {
+                            <span class="badge-pending">موقوف</span>
+                        }
+                        else
+                        {
+                            <span class="badge-ok">فعّال</span>
+                        }
+                    </td>
+                    <td class="space-y-2 align-top">
+                        <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleAdmin(u)">
+                            @(u.IsAdmin ? "إزالة المديرية" : "ترقية لمدير")
+                        </button>
+
+                        <details>
+                            <summary class="btn-outline text-xs py-1 px-3 cursor-pointer">تغيير كلمة المرور</summary>
+                            <EditForm Model="_reset" OnValidSubmit="() => ResetAsync(u.Id)" FormName="@($"Reset_{u.Id}")" class="mt-2 flex flex-col gap-2">
+                                <DataAnnotationsValidator />
+                                <InputText type="password" class="field-input" @bind-Value="_reset.Password" placeholder="كلمة المرور الجديدة" />
+                                <button type="submit" class="btn-primary text-xs py-1 px-3">حفظ</button>
+                            </EditForm>
+                        </details>
+
+                        <button class="btn-outline text-xs py-1 px-3" @onclick="() => DeleteAsync(u.Id)">حذف</button>
+                    </td>
+                </tr>
+            }
+            @if (_users.Count == 0)
+            {
+                <tr><td colspan="4" class="text-center text-ink-soft py-6">لا مستخدمون.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(_resetError))
+{
+    <div class="field-error mt-4">@_resetError</div>
+}
+
+@code {
+    private IReadOnlyList<UserDto> _users = [];
+    private CreateUserForm _create = new();
+    private string? _createError;
+    private readonly ResetForm _reset = new();
+    private string? _resetError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _users = await AdminUsers.ListAsync();
+    }
+
+    private async Task CreateAsync()
+    {
+        var (ok, error) = await AdminUsers.CreateAsync(_create.Email, _create.Password, _create.IsAdmin);
+        if (ok)
+        {
+            _create = new CreateUserForm();
+            _createError = null;
+            await LoadAsync();
+        }
+        else
+        {
+            _createError = error;
+        }
+    }
+
+    private async Task ToggleAdmin(UserDto user)
+    {
+        await AdminUsers.ToggleAdminAsync(user.Id);
+        await LoadAsync();
+    }
+
+    private async Task ResetAsync(string id)
+    {
+        if (string.IsNullOrWhiteSpace(_reset.Password))
+        {
+            _resetError = "كلمة المرور مطلوبة.";
+            return;
+        }
+        var (ok, error) = await AdminUsers.ResetPasswordAsync(id, _reset.Password);
+        _resetError = ok ? null : error;
+        _reset.Password = "";
+    }
+
+    private async Task DeleteAsync(string id)
+    {
+        var (ok, error) = await AdminUsers.DeleteAsync(id);
+        if (!ok && error is not null)
+            _resetError = error;
+        await LoadAsync();
+    }
+
+    private sealed class ResetForm
+    {
+        public string Password { get; set; } = "";
+    }
+
+    public sealed class CreateUserForm
+    {
+        [Required(ErrorMessage = "البريد مطلوب")]
+        [EmailAddress(ErrorMessage = "بريد غير صالح")]
+        public string Email { get; set; } = "";
+
+        [Required(ErrorMessage = "كلمة المرور مطلوبة")]
+        [StringLength(100, MinimumLength = 8, ErrorMessage = "8 أحرف على الأقل")]
+        public string Password { get; set; } = "";
+
+        public bool IsAdmin { get; set; }
+    }
+}

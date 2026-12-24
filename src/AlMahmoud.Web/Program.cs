@@ -25,7 +25,8 @@ builder.Services.Configure<GzipCompressionProviderOptions>(o => o.Level = System
 
 builder.Services.AddOutputCache(options =>
 {
-    options.AddPolicy("StaticSsr", policy => policy.Expire(TimeSpan.FromMinutes(15)));
+    // Enhanced navigation sends its own Accept value and expects its own response headers.
+    options.AddPolicy("StaticSsr", policy => policy.Expire(TimeSpan.FromMinutes(15)).SetVaryByHeader("Accept"));
 });
 
 builder.Services.AddMemoryCache();
@@ -41,6 +42,7 @@ builder.Services.AddScoped<AlMahmoud.Web.Features.Contact.MessageService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Students.StudentService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Feedback.FeedbackService>();
 builder.Services.AddScoped<AlMahmoud.Web.Features.Asaneed.AsaneedContent>();
+builder.Services.AddScoped<AlMahmoud.Web.Features.Admin.AdminUserService>();
 
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthorization();
@@ -100,6 +102,19 @@ app.Use(async (ctx, next) =>
     await next();
 });
 
+// OutputCache replays "blazor-enhanced-nav: allow" as "Allow", which blazor.web.js rejects
+// (case-sensitive check) and then lands on a blank page for /page#anchor links.
+app.Use(async (ctx, next) =>
+{
+    ctx.Response.OnStarting(() =>
+    {
+        if (ctx.Response.Headers.ContainsKey("blazor-enhanced-nav"))
+            ctx.Response.Headers["blazor-enhanced-nav"] = "allow";
+        return Task.CompletedTask;
+    });
+    await next();
+});
+
 app.UseOutputCache();
 
 app.MapRazorComponents<App>()
@@ -156,9 +171,9 @@ app.MapGet("/llms.txt", (IConfiguration cfg) =>
 ## الصفحات الأساسية
 - [الرئيسية]({baseUrl}/): مدخل الموقع وبطاقات أبوابه.
 - [الترجمة الكاملة]({baseUrl}/biography): السيرة في 11 فصلًا (النشأة، الشيوخ، المشيخة، التلاميذ، المؤلفات، الأراجيز، الحج).
-- [الأسانيد]({baseUrl}/asaneed): تراجم رجال الأسانيد وشيوخ الشيخ، وقائمة كتبه ونماذج صياغة الإجازات.
-- [الإجازات]({baseUrl}/ijazat): نماذج بصيغها الأصلية لإجازات الشيخ العلمية.
-- [التلاميذ]({baseUrl}/students): من أثبت تلقّيه عن الشيخ واعتُمد اسمه.
+- [الأسانيد]({baseUrl}/asaneed): أسانيد الشيخ متصلة إلى مؤلفي الكتب، وتراجم رجالها، والكتب التي أخذها.
+- [الإجازات]({baseUrl}/ijazat): من أجاز الشيخ من شيوخه، ونماذج مرجعية لإجازات علماء آخرين.
+- [التلاميذ]({baseUrl}/students): تلاميذ الشيخ المذكورون في ترجمته بحسب القبائل والبلدان، ومن اعتُمد تلقّيه.
 
 ## المشاركة
 - [إثبات التلقي]({baseUrl}/students/attest): نموذج إثبات تلقّي طالب عن الشيخ للمراجعة.

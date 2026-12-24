@@ -4,14 +4,16 @@ namespace AlMahmoud.Web.Features.Admin;
 
 public static class SeedAdmin
 {
+    public const string AdminRole = "Admin";
+
     public static async Task RunAsync(IServiceProvider services)
     {
         var userManager = services.GetRequiredService<UserManager<IdentityUser>>();
         var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
         var configuration = services.GetRequiredService<IConfiguration>();
 
-        if (!await roleManager.RoleExistsAsync("Admin"))
-            await roleManager.CreateAsync(new IdentityRole("Admin"));
+        if (!await roleManager.RoleExistsAsync(AdminRole))
+            await roleManager.CreateAsync(new IdentityRole(AdminRole));
 
         var email = configuration["Admin:Email"] ?? "admin@almahmoud.local";
         var password = configuration["Admin:Password"] ?? "Admin123!";
@@ -21,8 +23,11 @@ public static class SeedAdmin
         {
             user = new IdentityUser { UserName = email, Email = email, EmailConfirmed = true };
             var result = await userManager.CreateAsync(user, password);
-            if (result.Succeeded)
-                await userManager.AddToRoleAsync(user, "Admin");
+            if (!result.Succeeded)
+                return;
         }
+
+        if (!await userManager.IsInRoleAsync(user, AdminRole))
+            await userManager.AddToRoleAsync(user, AdminRole);
     }
 }

@@ -1,46 +1,75 @@
 @page "/students"
+@using AlMahmoud.Web.Features.Biography
 @inject AlMahmoud.Web.Features.Students.StudentService StudentService
 @inject IConfiguration Config
 
 @{
     var site = AlMahmoud.Web.Shared.SiteOptions.Load(Config);
     var jsonLd = AlMahmoud.Web.Shared.SeoSchema.Combine(
-        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "تلاميذ الشيخ المحمود — من أثبت تلقّيه", "قائمة من أثبت تلقّيه عن الشيخ المحمود واعتُمد اسمه بعد المراجعة، توثيقًا للإسناد.", "/students"),
+        AlMahmoud.Web.Shared.SeoSchema.WebPage(site.BaseUrl, site.Name, "تلاميذ الشيخ المحمود", "تلاميذ الشيخ المحمود الأنصاري من السوقيين والقبائل والنيجر والسعودية ومصر، وما أخذه كل منهم عنه من الكتب والعلوم.", "/students"),
         AlMahmoud.Web.Shared.SeoSchema.Breadcrumb(site.BaseUrl, ("الرئيسية", "/"), ("التلاميذ", "/students")));
 }
 
 <SeoHead
-    Title="تلاميذ الشيخ المحمود — من أثبت تلقّيه"
-    Description="قائمة من أثبت تلقّيه عن الشيخ المحمود واعتُمد اسمه بعد المراجعة، توثيقًا للإسناد."
+    Title="تلاميذ الشيخ المحمود"
+    Description="تلاميذ الشيخ المحمود الأنصاري من السوقيين والقبائل والنيجر والسعودية ومصر، وما أخذه كل منهم عنه من الكتب والعلوم."
     CanonicalPath="/students"
     JsonLd="@jsonLd" />
 
-<PageHero Title="التلاميذ" Subtitle="من أثبت تلقّيه عن الشيخ واعتمد اسمه" />
+<PageHero Title="التلاميذ" Subtitle="من أخذ عن الشيخ من السوقيين والقبائل والبلدان، كما ورد في ترجمته" />
+
+<nav class="page-index" aria-label="مجموعات التلاميذ">
+  @if (_students.Count > 0)
+  {
+    <a href="/students#attested">من أثبت تلقّيه <span>@_students.Count</span></a>
+  }
+  @foreach (var g in BiographyPeople.StudentGroups)
+  {
+    <a href="@($"/students#{g.Id}")">@g.Title <span>@g.People.Count</span></a>
+  }
+</nav>
 
 <div class="stack">
-  @if (_students.Count == 0)
+  @if (_students.Count > 0)
   {
-    <p class="para text-center">لا يوجد طلاب معتمدون حاليًا.</p>
+    <section id="attested" class="section-card">
+      <h2 class="section-title mb-4">من أثبت تلقّيه عن الشيخ</h2>
+      <ul class="people">
+        @foreach (var student in _students)
+        {
+          <li class="person">
+            <div class="person-name">@student.FullName</div>
+            <p class="person-note">@string.Join(" · ", new[] { student.Tribe ?? student.Country, student.SubjectsStudied, student.Period }.Where(v => !string.IsNullOrWhiteSpace(v)))</p>
+          </li>
+        }
+      </ul>
+    </section>
   }
-  else
+
+  @foreach (var g in BiographyPeople.StudentGroups)
   {
-    @foreach (var student in _students)
-    {
-      <article class="card">
-        <h3 class="section-title">@student.FullName</h3>
-        <p class="text-ink-soft text-sm mt-1">@(student.Tribe ?? student.Country ?? "—")</p>
-        @if (!string.IsNullOrWhiteSpace(student.SubjectsStudied))
+    <section id="@g.Id" class="section-card">
+      <header class="group-head">
+        <h2 class="section-title">@g.Title</h2>
+        <a href="@($"/biography#{g.SectionId}")">النص في الترجمة</a>
+      </header>
+      <ul class="people">
+        @foreach (var p in g.People)
         {
-          <p class="para mt-3">@student.SubjectsStudied</p>
+          <PersonEntry Person="p" />
         }
-        @if (!string.IsNullOrWhiteSpace(student.Period))
-        {
-          <p class="text-sm text-ink-soft">الفترة: @student.Period</p>
-        }
-      </article>
-    }
+      </ul>
+    </section>
   }
 </div>
+
+<section class="cta-band">
+  <div>
+    <h2>هل أخذت عن الشيخ؟</h2>
+    <p>أرسل ما تلقّيته عنه، ويُضاف اسمك هنا بعد مراجعته وقبوله.</p>
+  </div>
+  <a class="btn-gold" href="/students/attest">إثبات التلقي</a>
+</section>
 
 @code {
     private IReadOnlyList<Student> _students = [];

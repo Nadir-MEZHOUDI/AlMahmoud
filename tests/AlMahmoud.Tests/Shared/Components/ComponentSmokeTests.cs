@@ -82,6 +82,7 @@ public class IjazatPageSmokeTests : TestContext
 
         Assert.Contains("page-hero", cut.Markup);
         Assert.Contains("نماذج الإجازات", cut.Markup);
+        Assert.Contains("وليست من إجازات الشيخ المحمود", cut.Markup);
 
         foreach (var sample in IjazaSamples.All)
         {
@@ -91,5 +92,19 @@ public class IjazatPageSmokeTests : TestContext
 
         var anchors = cut.FindAll("a.btn-primary");
         Assert.Equal(IjazaSamples.All.Count, anchors.Count);
+    }
+}
+
+public class SeoSchemaTests
+{
+    [Fact]
+    public void Combine_ProducesValidJson()
+    {
+        var json = AlMahmoud.Web.Shared.SeoSchema.Combine(
+            AlMahmoud.Web.Shared.SeoSchema.WebPage("https://x.test", "s", "n", "d", "/p"),
+            AlMahmoud.Web.Shared.SeoSchema.Breadcrumb("https://x.test", ("a", "/")));
+
+        using var doc = System.Text.Json.JsonDocument.Parse(json);
+        Assert.Equal(2, doc.RootElement.GetArrayLength());
     }
 }

@@ -68,8 +68,19 @@
     history.replaceState(null, '', '#' + encodeURIComponent(id));
   }, true);
 
+  // رابط مباشر إلى سند مطويّ (/asaneed#bukhari): افتحه وانتقل إليه.
+  function openTarget() {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target?.matches('details.isnad') && !target.open) {
+      target.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', openTarget);
+
   // التحميل الأول (السكربت في نهاية الصفحة، فالـ DOM جاهز).
   init();
+  openTarget();
   // إعادة التهيئة بعد كل تنقّل محسَّن في Blazor.
-  document.addEventListener('enhancedload', init);
+  window.Blazor?.addEventListener('enhancedload', () => { init(); openTarget(); });
 })();

@@ -1,0 +1,23 @@
+<li class="person">
+    <div class="person-name">
+        @if (Person.Role.Length > 0)
+        {
+            <span class="person-role">@(Person.Role + " ")</span>
+        }
+        @Person.Name
+    </div>
+    @if (Person.Note.Length > 0)
+    {
+        <p class="person-note">@Person.Note</p>
+    }
+    else if (Person.Books.Length > 0)
+    {
+        <p class="person-note">@(string.Join("، ", Person.Books.Take(MaxBooks)))@(Person.Books.Length > MaxBooks ? "، وغيرها" : "")</p>
+    }
+</li>
+
+@code {
+    private const int MaxBooks = 5;
+
+    [Parameter, EditorRequired] public BiographyPeople.Person Person { get; set; } = default!;
+}
