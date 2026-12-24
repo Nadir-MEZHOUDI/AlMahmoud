@@ -12,9 +12,9 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:8080
-      - ConnectionStrings__Default=Host=postgres;Port=5432;Database=almahmoud;Username=postgres;Password=5512;
+      - ConnectionStrings__Default=Host=postgres;Port=5432;Database=almahmoud;Username=almahmoud_app;Password=${ALMAHMOUD_DB_PASSWORD}
       - Admin__Email=admin@al-mahmoud.net
-      - Admin__Password=ChangeMe123!
+      - Admin__Password=${ALMAHMOUD_ADMIN_PASSWORD:-}
     networks:
       - shared-net
     user: "0:0"

@@ -44,8 +44,8 @@ src/
 المتطلبات: .NET 10 SDK، PostgreSQL.
 
 ```powershell
-# 1) اضبط سلسلة الاتصال (appsettings.Development.json أو User Secrets)
-#    "ConnectionStrings:Default": "Host=localhost;Port=5432;Database=almahmoud;Username=postgres;Password=***"
+# 1) اضبط سلسلة الاتصال (User Secrets، لا في الملفات)
+#    "ConnectionStrings:Default": "Host=localhost;Port=5432;Database=almahmoud;Username=postgres;Password=..."
 
 # 2) بناء Tailwind أثناء التطوير (مراقبة مباشرة)
 cd src/AlMahmoud.Web
@@ -72,7 +72,7 @@ dotnet ef database update      --project src/AlMahmoud.Data --startup-project sr
 
 ```
 Admin:Email     (افتراضي admin@almahmoud.local)
-Admin:Password  (افتراضي Admin123!)
+Admin:Password  (بلا قيمة افتراضية؛ لا يُنشأ المدير بدونها)
 ```
 
 استعمل User Secrets محليًّا ومتغيرات البيئة في الإنتاج؛ لا تكتب بيانات المدير في الكود.
@@ -85,7 +85,7 @@ Admin:Password  (افتراضي Admin123!)
 docker compose up -d --build
 ```
 
-يستمع التطبيق على `8080` داخل الحاوية (منشور على `127.0.0.1:8088`). الإعدادات الحساسة (سلسلة الاتصال، بيانات المدير) تُمرَّر عبر متغيرات البيئة في `docker-compose.yml`.
+يستمع التطبيق على `8080` داخل الحاوية (منشور على `127.0.0.1:8088`). الإعدادات الحساسة (سلسلة الاتصال، بيانات المدير) تُقرأ من `.env` بجوار `docker-compose.yml` على الخادم، ومحليًّا من User Secrets (`ConnectionStrings:Default`).
 
 ## نظام الألوان (لوحة المخطوطة)
 

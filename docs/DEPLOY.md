@@ -14,15 +14,18 @@ mkdir -p /opt/AlMahmoude
 # (scp, copy/paste, or any transfer)
 ```
 
-## 2. Set a real admin password
+## 2. Set the secrets
 
-The default in `docker-compose.yml` (`ChangeMe123!`) is a placeholder. Put the
-real one in `/opt/AlMahmoude/.env` (compose auto-loads it):
+No password is stored in the repository. Put them in `/opt/AlMahmoude/.env`
+(compose auto-loads it; readable by `root` and the deploy user only):
 
 ```env
-Admin__Email=admin@al-mahmoud.net
-Admin__Password=YourStrongPassword!
+ALMAHMOUD_DB_PASSWORD=...
+# Only needed when the admin account does not exist yet:
+ALMAHMOUD_ADMIN_PASSWORD=...
 ```
+
+The app connects as `almahmoud_app`, which owns only the `almahmoud` database.
 
 ## 3. First pull + up
 
@@ -164,7 +167,7 @@ Required service connections:
 | Name         | Type            | Purpose                          |
 | ------------ | --------------- | -------------------------------- |
 | `ghcr-login` | Docker Registry | `docker login ghcr.io`           |
-| `vps-ssh`    | SSH             | deploy job to the VPS            |
+| `vps-ssh`    | SSH             | deploy job to the VPS (user `nadir`, key) |
 
 Trigger: push to `master` → `BuildAndPush` (builds + pushes to
 `ghcr.io/nadir-mezhoudi/almahmoud-web`) → `Deploy` (SSH, `docker compose pull && up -d`).

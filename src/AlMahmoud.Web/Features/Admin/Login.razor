@@ -1,10 +1,10 @@
 @page "/admin/login"
-@rendermode InteractiveServer
 @inject SignInManager<IdentityUser> SignInManager
 @inject UserManager<IdentityUser> UserManager
 @inject NavigationManager Navigation
 
 <PageTitle>تسجيل الدخول</PageTitle>
+<HeadContent><meta name="robots" content="noindex,nofollow" /></HeadContent>
 
 <section class="form-card mt-10">
     <h1 class="section-title text-center mb-6">تسجيل الدخول</h1>
@@ -13,13 +13,13 @@
         <DataAnnotationsValidator />
         <div class="field">
             <label class="field-label">البريد الإلكتروني</label>
-            <InputText class="field-input" @bind-Value="_model.Email" placeholder="admin@example.com" />
-            <ValidationMessage For="@(() => _model.Email)" class="field-error" />
+            <InputText class="field-input" @bind-Value="_model!.Email" placeholder="admin@example.com" />
+            <ValidationMessage For="@(() => _model!.Email)" class="field-error" />
         </div>
         <div class="field">
             <label class="field-label">كلمة المرور</label>
-            <InputText type="password" class="field-input" @bind-Value="_model.Password" placeholder="••••••" />
-            <ValidationMessage For="@(() => _model.Password)" class="field-error" />
+            <InputText type="password" class="field-input" @bind-Value="_model!.Password" placeholder="••••••" />
+            <ValidationMessage For="@(() => _model!.Password)" class="field-error" />
         </div>
 
         @if (!string.IsNullOrWhiteSpace(_error))
@@ -32,21 +32,24 @@
 </section>
 
 @code {
-    [SupplyParameterFromForm]
-    private LoginModel _model { get; set; } = default!;
+    // صفحة ساكنة عمدًا: كتابة كوكي الدخول تحتاج استجابة HTTP، ولا تتاح داخل دائرة SignalR.
+    [SupplyParameterFromForm(FormName = "AdminLogin")]
+    private LoginModel? _model { get; set; }
 
     private string? _error;
 
+    protected override void OnInitialized() => _model ??= new();
+
     private async Task Authenticate()
     {
-        var user = await UserManager.FindByEmailAsync(_model.Email);
+        var user = await UserManager.FindByEmailAsync(_model!.Email);
         if (user is null)
         {
             _error = "بيانات الدخول غير صحيحة.";
             return;
         }
 
-        var result = await SignInManager.PasswordSignInAsync(user, _model.Password, isPersistent: true, lockoutOnFailure: false);
+        var result = await SignInManager.PasswordSignInAsync(user, _model.Password, isPersistent: true, lockoutOnFailure: true);
         if (result.Succeeded)
             Navigation.NavigateTo("/admin");
         else

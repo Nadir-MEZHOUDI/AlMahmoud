@@ -35,7 +35,7 @@ public class SeedAdminTests
     [Fact]
     public async Task RunAsync_DoesNotDuplicate_WhenCalledTwice()
     {
-        var (provider, _) = BuildProvider();
+        var (provider, _) = BuildProvider(("Admin:Password", "P@ssw0rd!"));
 
         using (var scope = provider.CreateScope())
             await SeedAdmin.RunAsync(scope.ServiceProvider);
@@ -46,6 +46,18 @@ public class SeedAdminTests
         var verify = verifyScope.ServiceProvider.GetRequiredService<AppDbContext>();
         Assert.Equal(1, await verify.Roles.CountAsync(r => r.Name == "Admin"));
         Assert.Equal(1, await verify.Users.CountAsync());
+    }
+
+    [Fact]
+    public async Task RunAsync_CreatesNoUser_WhenPasswordIsNotConfigured()
+    {
+        var (provider, _) = BuildProvider();
+
+        using (var scope = provider.CreateScope())
+            await SeedAdmin.RunAsync(scope.ServiceProvider);
+
+        using var verifyScope = provider.CreateScope();
+        Assert.False(await verifyScope.ServiceProvider.GetRequiredService<AppDbContext>().Users.AnyAsync());
     }
 
     private static (IServiceProvider provider, string dbName) BuildProvider(params (string key, string value)[] configEntries)
