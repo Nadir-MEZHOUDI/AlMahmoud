@@ -24,11 +24,11 @@
             @foreach (var m in _messages)
             {
                 <tr class="@(!m.IsRead ? "bg-gold/5" : "")">
-                    <td>@m.CreatedAt.ToString("yyyy-MM-dd HH:mm")]</td>
-                    <td>@m.Name<br /><span class="text-xs text-ink-soft">@m.Email</span></td>
-                    <td>@m.Subject</td>
-                    <td>@m.Body</td>
-                    <td>
+                    <td data-label="التاريخ">@m.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td data-label="الاسم" class="cell-contact">@m.Name<br /><span class="text-xs text-ink-soft">@m.Email</span></td>
+                    <td data-label="الموضوع">@m.Subject</td>
+                    <td data-label="الرسالة" class="cell-long">@m.Body</td>
+                    <td data-label="الحالة">
                         @if (m.IsRead)
                         {
                             <span class="badge-ok">مقروءة</span>
@@ -38,7 +38,7 @@
                             <span class="badge-pending">جديدة</span>
                         }
                     </td>
-                    <td>
+                    <td data-label="إجراءات">
                         <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleRead(m)">
                             @(m.IsRead ? "تعليم غير مقروء" : "تعليم مقروء")
                         </button>

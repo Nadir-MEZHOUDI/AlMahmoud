@@ -225,8 +225,18 @@
   /* الجداول (الإدارة) */
   .table-wrap   { border-radius: var(--radius-card); @apply border border-line bg-surface overflow-x-auto p-0; }
   .data-table   { @apply w-full text-right border-collapse; }
-  .data-table th{ @apply font-kufi text-sm text-paper-soft bg-brand px-4 py-3; }
-  .data-table td{ @apply px-4 py-3 border-b border-line align-top; }
+  .data-table th{ @apply font-kufi text-sm text-paper-soft bg-brand px-3 py-3; }
+  .data-table td{ @apply px-3 py-3 text-sm border-b border-line align-top; }
+  .data-table .cell-long { @apply whitespace-pre-line break-words xl:min-w-44; }
+  .data-table .cell-contact { @apply [overflow-wrap:anywhere] xl:min-w-32; }
+  /* دون xl: كل صف بطاقة، وعنوان العمود فوق قيمته */
+  @media (width < 80rem) {
+    .data-table, .data-table tbody, .data-table tr, .data-table td { @apply block w-full; }
+    .data-table thead { @apply sr-only; }
+    .data-table tr { @apply py-3 border-b-4 border-line last:border-b-0; }
+    .data-table td { @apply px-4 py-1.5 border-b-0 [overflow-wrap:anywhere]; }
+    .data-table td[data-label]::before { content: attr(data-label); @apply block font-kufi text-xs text-ink-faint; }
+  }
 
   /* شارات */
   .badge        { @apply inline-block rounded-full px-3 py-0.5 text-xs font-kufi; }

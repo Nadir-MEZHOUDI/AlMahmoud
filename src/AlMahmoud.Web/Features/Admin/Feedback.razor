@@ -35,15 +35,15 @@
             @foreach (var item in _feedback)
             {
                 <tr>
-                    <td>@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
-                    <td>@TypeLabel(item.Type)</td>
-                    <td>@(item.Name ?? "—")<br /><span class="text-xs text-ink-soft">@(item.Contact ?? "—")</span></td>
-                    <td>
+                    <td data-label="التاريخ">@item.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td data-label="النوع">@TypeLabel(item.Type)</td>
+                    <td data-label="الاسم/التواصل" class="cell-contact">@(item.Name ?? "—")<br /><span class="text-xs text-ink-soft">@(item.Contact ?? "—")</span></td>
+                    <td data-label="الموضع/النص">
                         <div class="text-xs font-kufi text-brand">@(item.SectionRef ?? "—")</div>
                         <div class="text-xs text-ink-soft">@(item.Quote ?? "—")</div>
                     </td>
-                    <td>@item.Content</td>
-                    <td>
+                    <td data-label="المحتوى" class="cell-long">@item.Content</td>
+                    <td data-label="الحالة">
                         @switch (item.Status)
                         {
                             case ReviewStatus.Pending:
@@ -57,7 +57,7 @@
                                 break;
                         }
                     </td>
-                    <td class="space-y-2">
+                    <td data-label="إجراءات" class="space-y-2">
                         @if (item.Status == ReviewStatus.Pending)
                         {
                             <div class="field mb-0">

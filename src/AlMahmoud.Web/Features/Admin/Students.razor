@@ -26,13 +26,13 @@
             @foreach (var s in _students)
             {
                 <tr>
-                    <td>@s.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
-                    <td>@s.FullName</td>
-                    <td>@(s.Tribe ?? s.Country)</td>
-                    <td>@s.SubjectsStudied</td>
-                    <td>@s.Period</td>
-                    <td>@s.Contact</td>
-                    <td>
+                    <td data-label="التاريخ">@s.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td data-label="الاسم">@s.FullName</td>
+                    <td data-label="القبيلة/البلد">@(s.Tribe ?? s.Country)</td>
+                    <td data-label="ما تلقّاه" class="cell-long">@s.SubjectsStudied</td>
+                    <td data-label="الفترة">@s.Period</td>
+                    <td data-label="التواصل" class="cell-contact">@s.Contact</td>
+                    <td data-label="الحالة">
                         @switch (s.Status)
                         {
                             case ReviewStatus.Pending:
@@ -46,7 +46,7 @@
                                 break;
                         }
                     </td>
-                    <td class="space-y-2">
+                    <td data-label="إجراءات" class="space-y-2">
                         @if (s.Status == ReviewStatus.Pending)
                         {
                             <div class="field mb-0">

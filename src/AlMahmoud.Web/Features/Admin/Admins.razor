@@ -51,8 +51,8 @@
             @foreach (var u in _users)
             {
                 <tr class="@(u.IsAdmin ? "bg-gold/5" : "")">
-                    <td>@u.Email</td>
-                    <td>
+                    <td data-label="البريد">@u.Email</td>
+                    <td data-label="الدور">
                         @if (u.IsAdmin)
                         {
                             <span class="badge-ok">مدير</span>
@@ -62,7 +62,7 @@
                             <span class="badge">مستخدم</span>
                         }
                     </td>
-                    <td>
+                    <td data-label="الحالة">
                         @if (u.IsLocked)
                         {
                             <span class="badge-pending">موقوف</span>
@@ -72,7 +72,7 @@
                             <span class="badge-ok">فعّال</span>
                         }
                     </td>
-                    <td class="space-y-2 align-top">
+                    <td data-label="إجراءات" class="space-y-2 align-top">
                         <button class="btn-outline text-xs py-1 px-3" @onclick="() => ToggleAdmin(u)">
                             @(u.IsAdmin ? "إزالة المديرية" : "ترقية لمدير")
                         </button>
